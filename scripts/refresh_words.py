@@ -193,6 +193,28 @@ class FrenchSenses(HTMLParser):
                 return
 
 
+# Preserve attribution when revising a gloss already distributed to readers.
+REVIEWED = {
+    'lare': ('nom masculin · Antiquité', 'Divinité romaine qui veillait sur un foyer ou un lieu.'),
+    'aqualique': ('nom · rare', 'Personne qui ne boit que de l’eau ou qui en boit en quantité excessive.'),
+    'boulonnabilité': ('nom féminin · technique', 'Aptitude d’une pièce à être assemblée au moyen de boulons.'),
+    'souvenir': ('verbe · littéraire', 'Dans « il me souvient de… », revenir à la mémoire.'),
+    'bord': ('nom masculin · poétique', 'Au pluriel, terres baignées par une mer ou un fleuve, comme dans « des bords lointains ».'),
+    'méduse': ('nom féminin · figuré, péjoratif', 'Personne dont l’apparence inspire de la répulsion.'),
+    'république': ('nom féminin · sens ancien', 'Communauté politique envisagée indépendamment de son mode de gouvernement.'),
+    'initiale': ('nom féminin', 'Première lettre d’un mot ou d’un nom.'),
+    'duochrome': ('adjectif', 'Qui présente deux couleurs.'),
+    'planète vagabonde': ('locution nominale', 'Planète qui voyage dans l’espace sans être liée à une étoile.'),
+    'frimas': ('nom masculin', 'Brouillard qui gèle en se déposant. Au pluriel, les rigueurs de l’hiver.'),
+    'marcher': ('verbe · technique', 'Fouler aux pieds une matière malléable pour la pétrir.'),
+    'azur': ('nom masculin · poétique', 'Le ciel envisagé dans la pureté de son bleu.'),
+    'guéret': ('nom masculin', 'Terre labourée qui attend les semailles. En poésie, champ cultivé.'),
+    'compter ses abattis': ('locution verbale · familier', 'Vérifier après une épreuve que l’on est encore entier.'),
+    'avoir par-dessus la tête': ('locution verbale · familier', 'Dans « en avoir par-dessus la tête », ne plus pouvoir supporter une situation.'),
+    'billard électrique': ('locution nominale', 'Jeu aussi appelé flipper où l’on renvoie une bille sur un plateau incliné.'),
+}
+
+
 def make_word(entry, candidate):
     title, _, category = candidate
     if entry.get('title') != title or not is_headword(title):
@@ -206,11 +228,20 @@ def make_word(entry, candidate):
         if not (tags & REGISTERS or category == 'Expressions en français' and
                 (kind.startswith('locution') or kind in {'expression', 'proverbe'})):
             continue
-        if not (24 <= len(definition) <= 180) or len(definition.split()) < 4:
+        if definition.startswith('(') or re.search(
+            r'définition manquante|à compléter|ajouter une|\(ajouter\)|ébauche|'
+            r'orthographe de|conjugaison de|synonyme de|voir aussi|https?://',
+            definition, re.IGNORECASE
+        ):
+            continue
+        if not (24 <= len(definition) <= 145) or len(definition.split()) < 4:
             continue
         if (definition.startswith(('→', 'Variante', 'Pluriel de', 'Féminin de', 'Voir ', 'Forme de')) or
                 re.search(r'[{}\[\]<>#=]', definition)):
             continue
+        registers = sorted(tags & REGISTERS)
+        if registers:
+            kind += ' · ' + registers[0]
         revision = entry.get('revid')
         if not isinstance(revision, int) or revision < 1:
             return None
@@ -287,6 +318,9 @@ def main():
     words = list(by_term.values())
     additions, error = refresh(words, Wiktionnaire(args.contact), args.add)
     words.extend(additions)
+    for word in words:
+        if word.get("adapted") and word["term"] in REVIEWED:
+            word["kind"], word["definition"] = REVIEWED[word["term"]]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temp = args.output.with_name(f'.{args.output.name}.tmp')
     temp.write_text(json.dumps(words, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
