@@ -1,5 +1,9 @@
 # Mot et Toile
 
+ 
+[Installer la dernière version Android](https://github.com/adrienorue/mot-et-toile/releases/latest/download/Mot-et-Toile.apk) · [Toutes les versions](https://github.com/adrienorue/mot-et-toile/releases)
+
+Pour une nouvelle publication, augmenter versionCode et versionName, configurer les quatre secrets APK avec la clé historique puis lancer Actions → Publier une version Android → Run workflow sur main. La version 1.0.4 utilise un APK déjà signé. Les mises à jour du catalogue sont indépendantes.
 À chaque réveil de l’écran, découvrez un mot ou une tournure sur un tableau. Une définition courte accompagne le mot. Le titre du tableau et le nom de l’artiste figurent en gris italique au bas du cartouche.
 
 ## Sur le téléphone
