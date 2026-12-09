@@ -54,7 +54,7 @@ public final class MotEtToileService extends WallpaperService {
                 settings.edit().putString(KEY_LAST_DAY, LocalDate.now().toString()).apply();
             }
             loadPair(false, false);
-        } else if (SettingsKeys.KEY_LOCK_LAYOUT.equals(key) || SettingsKeys.KEY_LOW_LAYOUT.equals(key)) {
+        } else if (SettingsKeys.KEY_FIT.equals(key) || SettingsKeys.KEY_LOCK_LAYOUT.equals(key) || SettingsKeys.KEY_LOW_LAYOUT.equals(key)) {
             for (ArtEngine engine : engines) {
                 engine.redrawIfVisible();
             }
@@ -316,7 +316,7 @@ public final class MotEtToileService extends WallpaperService {
                     } else {
                         WallpaperRenderer.draw(canvas, drawnImage, displayed.word.term,
                                 displayed.word.kind, displayed.word.definition, displayed.art.title,
-                                displayed.art.artist, lockLayout, settings.getBoolean(SettingsKeys.KEY_LOW_LAYOUT, false));
+                                displayed.art.artist, lockLayout, settings.getBoolean(SettingsKeys.KEY_LOW_LAYOUT, false), settings.getBoolean(SettingsKeys.KEY_FIT, true));
                     }
                 }
             } catch (IllegalStateException | IllegalArgumentException error) {

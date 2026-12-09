@@ -29,25 +29,26 @@ public final class WallpaperRenderer {
     private WallpaperRenderer() { }
 
     public static void draw(Canvas canvas, Bitmap artImage, String word, String category,
-                            String definition, String artwork, String artist, boolean lockLayout, boolean lowLayout) {
+                            String definition, String artwork, String artist, boolean lockLayout, boolean lowLayout, boolean fit) {
         draw(canvas, canvas.getWidth(), canvas.getHeight(), artImage, word, category,
-                definition, artwork, artist, lockLayout, lowLayout);
+                definition, artwork, artist, lockLayout, lowLayout, fit);
     }
 
     public static void draw(Canvas canvas, int width, int height, Bitmap artImage, String word,
                             String category, String definition, String artwork, String artist,
-                            boolean lockLayout, boolean lowLayout) {
+                            boolean lockLayout, boolean lowLayout, boolean fit) {
         if (width <= 0 || height <= 0) {
             return;
         }
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-        drawBackdrop(canvas, width, height, paint, artImage);
+        if (fit) canvas.drawColor(0xff20231f);
+        else drawBackdrop(canvas, width, height, paint, artImage);
 
         float designWidth = Math.min(width, height * 0.66f);
         float unit = designWidth / 420f;
         if (lowLayout && height > width) {
             drawLowLabel(canvas, width, height, paint, safe(word), safe(definition),
-                    safe(artwork), safe(artist));
+                    safe(artwork), safe(artist), fit ? artImage : null);
             return;
         }
         float cardWidth = designWidth * 0.85f;
@@ -74,6 +75,7 @@ public final class WallpaperRenderer {
         float preferredTop = height * (lockLayout ? 0.56f : 0.45f);
         float bottomInset = height * (lockLayout ? 0.15f : 0.09f);
         float top = Math.max(12f * unit, Math.min(preferredTop, height - bottomInset - cardHeight));
+        if (fit) fitAbove(canvas, paint, artImage, width, top);
         RectF card = new RectF(left, top, left + cardWidth, top + cardHeight);
 
         paint.setColor(PAPER);
@@ -103,7 +105,7 @@ public final class WallpaperRenderer {
 
     // Keep the text below a tall two-line clock. Reflow before reducing type.
     private static void drawLowLabel(Canvas canvas, int width, int height, Paint paint,
-                                     String word, String definition, String title, String artist) {
+                                     String word, String definition, String title, String artist, Bitmap whole) {
         float unit = width / 360f;
         float inner = width - 48 * unit;
         float bottom = height * 0.96f;
@@ -116,6 +118,7 @@ public final class WallpaperRenderer {
             for (StaticLayout line : credits) total += line.getHeight();
             if (total > height * 0.17f && step < 8) continue;
             float y = bottom - total;
+            fitAbove(canvas, paint, whole, width, y);
             float center = width / 2f;
             paint.setColor(PAPER);
             canvas.drawRoundRect(12 * unit, y, width - 12 * unit, bottom, 2 * unit, 2 * unit, paint);
@@ -151,6 +154,19 @@ public final class WallpaperRenderer {
                 textLayout(artwork, ITALIC, size, ATTRIBUTION, width, 2, 1.05f),
                 textLayout(artist, ITALIC, size, ATTRIBUTION, width, 2, 1.05f)
         };
+    }
+
+    private static void fitAbove(Canvas canvas, Paint paint, Bitmap image, int width, float bottom) {
+        if (image == null || image.isRecycled() || bottom <= 0) return;
+        float gap = Math.min(width * 0.035f, bottom * 0.04f);
+        float available = bottom - gap;
+        float scale = Math.min((float) width / image.getWidth(), available / image.getHeight());
+        float w = image.getWidth() * scale;
+        float h = image.getHeight() * scale;
+        float x = (width - w) / 2f;
+        // Leave surplus space above the painting for the system clock.
+        float y = available - h;
+        canvas.drawBitmap(image, null, new RectF(x, y, x + w, y + h), paint);
     }
 
     private static void drawBackdrop(Canvas canvas, int width, int height, Paint paint, Bitmap image) {

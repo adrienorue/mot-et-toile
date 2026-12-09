@@ -23,7 +23,7 @@ La première version référence 4 482 œuvres, dont 41 reproductions intégrée
 
 La sélection embarquée fonctionne dès la première ouverture en mode avion. Le téléphone conserve aussi des images téléchargées récemment. Il charge progressivement les reproductions pour limiter le stockage et éviter un téléchargement à chaque réveil.
 
-Le [catalogue](catalog/latest.json) contient les notices et les liens vers les reproductions. Les tableaux proviennent du [Met Open Access](https://www.metmuseum.org/policies/image-resources) et du [Cleveland Museum of Art](https://www.clevelandart.org/open-access). Les musées conservent leurs titres de catalogue, souvent en anglais. Le recadrage vertical peut couper les bords des compositions horizontales. Les mots et les tableaux sont tirés indépendamment.
+Le [catalogue](catalog/latest.json) contient les notices et les liens vers les reproductions. Les tableaux proviennent du [Met Open Access](https://www.metmuseum.org/policies/image-resources) et du [Cleveland Museum of Art](https://www.clevelandart.org/open-access). Les musées conservent leurs titres de catalogue, souvent en anglais. Par défaut, le tableau entier apparaît au-dessus du texte sur fond sombre. Désactivez « Afficher le tableau en entier » pour retrouver le plein écran recadré. Les mots et les tableaux sont tirés indépendamment.
 
 La tâche GitHub de renouvellement tente chaque jour d’enrichir les deux collections. Une source indisponible peut retarder les ajouts. La synchronisation du téléphone est distincte, selon le réseau et les contraintes de batterie. Une nouvelle notice ne nécessite aucune réinstallation.
 

@@ -198,6 +198,8 @@ public final class MainActivity extends Activity {
         rotationValue.setTag(rotationRow);
         append(settingsPanel, rotationRow, 0);
 
+        append(settingsPanel, toggle("Afficher le tableau en entier",
+                SettingsKeys.KEY_FIT, true, preview::invalidate), 4);
         append(settingsPanel, toggle("Réserver la place de l’horloge",
                 SettingsKeys.KEY_LOCK_LAYOUT, true, preview::invalidate), 4);
 
@@ -556,7 +558,7 @@ public final class MainActivity extends Activity {
             WallpaperRenderer.draw(canvas, getWidth(), getHeight(), artwork, displayed.word.term,
                     displayed.word.kind, displayed.word.definition, displayed.art.title,
                     displayed.art.artist, settings.getBoolean(SettingsKeys.KEY_LOCK_LAYOUT, true),
-                    settings.getBoolean(SettingsKeys.KEY_LOW_LAYOUT, false));
+                    settings.getBoolean(SettingsKeys.KEY_LOW_LAYOUT, false), settings.getBoolean(SettingsKeys.KEY_FIT, true));
         }
     }
 }

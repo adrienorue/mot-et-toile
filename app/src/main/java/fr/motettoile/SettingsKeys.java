@@ -12,5 +12,7 @@ public final class SettingsKeys {
 
     public static final String KEY_LOW_LAYOUT = "low_layout";
 
+    public static final String KEY_FIT = "fit_art";
+
     private SettingsKeys() { }
 }
