@@ -75,7 +75,7 @@ public final class WallpaperRenderer {
         float preferredTop = height * (lockLayout ? 0.56f : 0.45f);
         float bottomInset = height * (lockLayout ? 0.15f : 0.09f);
         float top = Math.max(12f * unit, Math.min(preferredTop, height - bottomInset - cardHeight));
-        if (fit) fitAbove(canvas, paint, artImage, width, top);
+        if (fit) fitAbove(canvas, paint, artImage, width, top, lockLayout);
         RectF card = new RectF(left, top, left + cardWidth, top + cardHeight);
 
         paint.setColor(PAPER);
@@ -118,7 +118,7 @@ public final class WallpaperRenderer {
             for (StaticLayout line : credits) total += line.getHeight();
             if (total > height * 0.17f && step < 8) continue;
             float y = bottom - total;
-            fitAbove(canvas, paint, whole, width, y);
+            fitAbove(canvas, paint, whole, width, y, true);
             float center = width / 2f;
             paint.setColor(PAPER);
             canvas.drawRoundRect(12 * unit, y, width - 12 * unit, bottom, 2 * unit, 2 * unit, paint);
@@ -156,16 +156,19 @@ public final class WallpaperRenderer {
         };
     }
 
-    private static void fitAbove(Canvas canvas, Paint paint, Bitmap image, int width, float bottom) {
+    private static void fitAbove(Canvas canvas, Paint paint, Bitmap image, int width, float bottom, boolean reserveClock) {
         if (image == null || image.isRecycled() || bottom <= 0) return;
         float gap = Math.min(width * 0.035f, bottom * 0.04f);
-        float available = bottom - gap;
+        float height = canvas.getHeight();
+        float start = reserveClock && height > width ? height * 0.25f : 0f;
+        float available = bottom - gap - start;
+        if (available <= 0f) return;
         float scale = Math.min((float) width / image.getWidth(), available / image.getHeight());
         float w = image.getWidth() * scale;
         float h = image.getHeight() * scale;
         float x = (width - w) / 2f;
         // Leave surplus space above the painting for the system clock.
-        float y = available - h;
+        float y = start + available - h;
         canvas.drawBitmap(image, null, new RectF(x, y, x + w, y + h), paint);
     }
 
