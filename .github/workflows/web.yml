@@ -1,0 +1,31 @@
+name: Galerie iPhone
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', 'scripts/iphone.cjs', '.github/workflows/web.yml']
+  schedule:
+    - cron: '12 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: galerie
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save sharp@0.34.5
+          node scripts/iphone.cjs
+          cd web
+          zip -q daily.zip daily/*
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - uses: actions/deploy-pages@v4
