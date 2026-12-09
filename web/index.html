@@ -36,6 +36,13 @@
     .clock small { display: block; font-size: 11px }
     .clock strong { font-weight: 400; font-size: clamp(34px, 11vw, 48px); line-height: 1.15 }
     .preview figcaption { margin-top: 12px; color: var(--muted); font-size: 13px; text-align: center }
+    #custom {padding:12px 0;border-block:1px solid var(--rule);min-width:0}
+    .generator > div {min-width:0}
+    #custom summary {cursor:pointer;font-weight:600}
+    #custom label {display:block;margin:16px 0 4px}
+    #custom input,#custom select {display:block;width:100%;min-width:0;font:inherit;color:inherit;background:white;border:1px solid #938b7c;border-radius:4px;padding:10px;margin-bottom:8px}
+    #custom small {display:block;margin:8px 0;color:var(--muted)}
+    #custom button {margin:8px 0}
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 12px }
     .action { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--rule); border-radius: 5px; padding: 10px 15px; background: transparent; color: var(--ink); font: 600 14px/1.3 var(--sans); text-decoration: none; text-align: center; cursor: pointer }
     .primary { background: var(--ink); border-color: var(--ink); color: var(--paper) }
@@ -91,6 +98,26 @@
       <div>
         <h2 id="wallpaper-title">Composer un fond d’écran</h2>
         <p>Associe un tableau à un mot, une expression ou une maxime. Puis ajoute l’image à l’album que tu veux faire défiler sur ton iPhone.</p>
+        <details id="custom">
+          <summary>Choisir mon mot et mon tableau</summary>
+          <small>Recherche un titre, un artiste ou un mot, puis sélectionne le résultat. Laisse un choix au hasard si tu préfères.</small>
+          <label for="qword">Mot, expression ou maxime</label>
+          <input type="search" id="qword" placeholder="Par exemple, céruléen">
+          <select id="wordPick" aria-label="Choisir le mot"></select>
+          <label for="qart">Tableau ou artiste</label>
+          <input type="search" id="qart" placeholder="Par exemple, Monet">
+          <select id="artPick" aria-label="Choisir le tableau"></select>
+          <small>Les œuvres indiquées par un ✓ sont disponibles directement. Pour les autres, le musée peut demander un téléchargement manuel.</small>
+          <div id="importBox" hidden>
+            <a id="original" target="_blank" rel="noopener">Ouvrir la reproduction pour l’enregistrer</a>
+            <label for="localArt">Importer cette reproduction depuis ton appareil</label>
+            <input id="localArt" type="file" accept="image/*">
+            <small>Le fichier reste sur ton appareil.</small>
+          </div>
+          <button class="action primary" id="make" disabled>Composer mon fond</button>
+          <button class="action" id="reuse" disabled>Reprendre le duo affiché</button>
+          <p id="feedback" role="status"></p>
+        </details>
         <div class="actions">
           <button type="button" class="action primary" id="save" disabled>Enregistrer l’image</button>
           <button type="button" class="action" id="next" disabled>Changer de duo</button>
@@ -333,7 +360,40 @@
       });
     }
 
-    async function compose(first = false) {
+    const el=id=>document.getElementById(id);
+    const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('œ','oe').replaceAll('’',"'");
+    let displayed=null, imported=null;
+    function populate(type,selected=''){
+      const art=type==='art', box=el(type+'Pick'), q=norm(el('q'+type).value.trim());
+      const rows=(art?catalog.artworks:catalog.words).filter(r=>norm(art?r.title+' '+r.artist:r.term+' '+r.definition).includes(q));
+      rows.sort((a,b)=>(art?Number(bundledArtIds.has(b.id))-Number(bundledArtIds.has(a.id)):0) || (a.term||a.title).localeCompare(b.term||b.title,'fr'));
+      box.replaceChildren(new Option('Au hasard',''));
+      for(const r of rows.slice(0,200).concat(rows.slice(200).filter(r=>r.id===selected))){
+        box.add(new Option(art?(bundledArtIds.has(r.id)?'✓ ':'')+r.title+' · '+r.artist:r.term,r.id));
+      }
+      box.value=selected || (q && rows.length?rows[0].id:'');
+      el('feedback').textContent=rows.length>200?'Affichage des 200 premiers résultats. Affine ta recherche.':rows.length+(rows.length>1?' résultats':' résultat');
+      if(art) resetImport();
+    }
+    function resetImport(){imported=null;el('localArt').value='';el('importBox').hidden=true}
+    for(const type of ['word','art']) el('q'+type).oninput=()=>{if(catalog)populate(type)};
+    el('artPick').onchange=resetImport;
+    el('localArt').onchange=async()=>{
+      const f=el('localArt').files[0];if(!f)return;
+      const id=el('artPick').value,url=URL.createObjectURL(f);
+      try{const photo=new Image();photo.src=url;await photo.decode();imported={id,photo};el('feedback').textContent='Image prête. Compose ton fond.'}
+      catch{el('feedback').textContent='Essaie une image JPEG ou PNG.'}finally{URL.revokeObjectURL(url)}
+    };
+    el('reuse').onclick=()=>{if(!displayed)return;for(const k of ['word','art']){el('q'+k).value='';populate(k,displayed[k])}el('feedback').textContent='Modifie le mot ou le tableau de ton choix.'};
+    el('make').onclick=()=>{
+      if(composing)return;
+      for(const k of ['word','art'])if(el('q'+k).value.trim() && el(k+'Pick').options.length===1){el('feedback').textContent='Aucun résultat. Modifie ou efface ta recherche.';return}
+      if(previewTimer)playButton.click();
+      requested.delete('word');requested.delete('art');
+      for(const k of ['word','art'])if(el(k+'Pick').value)requested.set(k,el(k+'Pick').value);
+      el('feedback').textContent='Composition en cours…';compose(false,true);
+    };
+    async function compose(first = false, manual=false) {
       if (composing) return;
       composing = true;
       saveButton.disabled = true;
@@ -343,12 +403,15 @@
       try {
         let word = catalog ? catalog.words.find(w=>w.id===requested.get("word")) || nextWord() : starterWord;
         const chosen = catalog?.artworks.find(a=>a.id===requested.get("art"));
-        const selection = chosen ? {artwork:chosen,photo:await imageFor(chosen)} : await nextPainting(word);
+        const selection = chosen ? {artwork:chosen,photo:imported?.id===chosen.id?imported.photo:await imageFor(chosen)} : await nextPainting(word);
         if (!selection.photo && chosen) {
-          status.textContent = "Le musée ne permet pas cet export ou l’image est indisponible. Choisis une autre œuvre.";
-          requested.delete("art"); return;
+          status.textContent = "Le musée ne permet pas cet export ou l’image est indisponible. Importe la reproduction ou choisis une autre œuvre.";
+          el('custom').open=true;el('importBox').hidden=false;
+          el('original').href=secureUrl(chosen.imageUrl)||secureUrl(chosen.sourceUrl);
+          el('feedback').textContent='Enregistre la reproduction puis importe-la ci-dessus pour terminer ce duo.';
+          requested.delete("art"); requested.delete("word"); return;
         }
-        if (catalog && historyIds.has(pairKey(word,selection.artwork))) {
+        if (catalog && !manual && historyIds.has(pairKey(word,selection.artwork))) {
           if(requested.has("word")) throw Error("Déjà vu");
           word=shuffle(catalog.words).find(w=>!historyIds.has(pairKey(w,selection.artwork)));
           if(!word) throw Error("Combinaisons épuisées");
@@ -357,6 +420,9 @@
         if (!selection.photo) throw new Error('Pas de tableau disponible');
         paint(word, selection.artwork, selection.photo);
         imageFile = await generateFile();
+        displayed={word:word.id,art:selection.artwork.id};
+        el('reuse').disabled=!catalog;
+        if(manual){el('feedback').textContent='Ton fond est prêt à enregistrer.';canvas.scrollIntoView({block:'center'})}
         historyIds.add(pairKey(word,selection.artwork));
         try { localStorage.setItem('duos',JSON.stringify([...historyIds])); } catch {}
         const credits = cleanArtist(selection.artwork.artist) + ' · ' + selection.artwork.title;
@@ -464,7 +530,12 @@
     context.fillStyle = '#222820';
     context.fillRect(0, 0, canvas.width, canvas.height);
 
-    readCatalog().then(result => { catalog = result; compose(); }).catch(() => {
+    readCatalog().then(result => { catalog = result;
+      for(const k of ['word','art'])populate(k,requested.get(k)||'');
+      el('feedback').textContent='';el('make').disabled=false;
+      const fromCard=requested.has('word')||requested.has('art');
+      el('custom').open=el('custom').open||fromCard||location.hash==='#custom';
+      compose(false,fromCard); }).catch(() => {
       compose(true);
       status.textContent = 'Catalogue complet indisponible. Le premier fond et la sélection du jour restent accessibles.';
     });
