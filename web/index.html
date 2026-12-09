@@ -131,7 +131,7 @@
     .portrait {
       position: relative;
       width: min(100%, clamp(12.5rem, 20.25vw, 16.25rem));
-      aspect-ratio: 1170 / 2532;
+      aspect-ratio: 1179 / 2556;
       overflow: hidden;
       isolation: isolate;
       border: 4px solid #252b23;
@@ -216,7 +216,7 @@
     }
     .daily a { display: block; text-decoration: none }
     .daily a:hover span { text-decoration: underline }
-    .daily img { display: block; width: 100%; aspect-ratio: 1170 / 2532; object-fit: cover; background: #222820 }
+    .daily img { display: block; width: 100%; aspect-ratio: 1179 / 2556; object-fit: cover; background: #222820 }
     .daily span {
       display: flex;
       min-height: 2rem;
@@ -262,7 +262,7 @@
       .intro h1 { font-size: clamp(2.9rem, 10.1vw, 4.5rem) }
       .intro p { display: none }
       .preview-stage { aspect-ratio: auto; padding: 1rem }
-      .portrait { width: min(100%, 11.25rem); border-width: 3px }
+      .portrait { width: min(100%, 12.5rem); border-width: 3px }
       .clock { font-size: 2.4rem }
       .controls { margin-top: .9rem }
       .daily { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem }
@@ -277,6 +277,12 @@
     #batch-count {width:5.5rem;min-height:2.8rem;padding:.5rem;border:1px solid var(--edge);background:transparent;color:inherit;font:inherit;border-radius:.2rem}
     #batch-reset {background:none;border:0;text-decoration:underline;text-underline-offset:.2em;color:var(--olive);padding:.7rem 0;cursor:pointer;font:inherit;font-size:.85rem}
     #batch-reset:disabled {display:none}
+    #wallpaper { touch-action:pan-y; user-select:none }
+    .framing { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; margin:.6rem 0 }
+    .framing input { flex:1; min-width:6rem; width:auto; padding:0; accent-color:var(--olive); min-height:44px }
+    .framing output { min-width:4ch; font-variant-numeric:tabular-nums }
+    #old-wall { max-width:100%; margin:.5rem 0 }
+    #framing {scroll-margin-top:1rem}
   </style>
 </head>
 <body>
@@ -299,14 +305,22 @@
         <p>Associe un tableau à un mot ou à une expression pour composer ton fond d’écran.</p>
       </div>
 
-      <figure class="preview">
+      <figure class="preview" id="framing">
         <div class="preview-stage">
           <div class="portrait">
-            <canvas id="wallpaper" width="1170" height="2532" role="img" aria-label="Aperçu du fond d’écran"></canvas>
+            <canvas id="wallpaper" width="1179" height="2556" role="img" aria-label="Aperçu du fond d’écran"></canvas>
             <div class="clock" aria-hidden="true">9:41</div>
           </div>
         </div>
-        <figcaption>Aperçu de l’écran verrouillé</figcaption>
+        <figcaption>
+          <div class="framing">
+            <label for="zoom">Taille</label>
+            <input id="zoom" type="range" min="60" max="120" value="100">
+            <output id="percent" for="zoom">100 %</output>
+            <button type="button" class="action" id="fit">Recentrer</button>
+          </div>
+          Pince l’aperçu ou règle la taille avant d’enregistrer. L’heure est simulée.
+        </figcaption>
       </figure>
 
       <div class="controls">
@@ -316,6 +330,19 @@
           <button type="button" class="action text-action" id="play" aria-pressed="false" disabled>Faire défiler l’aperçu</button>
         </div>
         <p class="status" id="status" role="status">Préparation du premier fond…</p>
+          <details>
+            <summary>Décaler le fond en hauteur</summary>
+            <div class="framing">
+              <label for="offset">Haut</label>
+              <input id="offset" type="range" min="-10" max="10" value="0" aria-label="Décalage vertical en pourcentage de l’écran">
+              <span>Bas</span>
+            </div>
+          </details>
+          <details id="repair">
+            <summary>Recadrer un ancien fond</summary>
+            <label for="old-wall">Choisis le JPEG original de Mot &amp; Toile. Il reste sur ton appareil.</label>
+            <input type="file" id="old-wall" accept="image/*">
+          </details>
         <details id="custom">
           <summary>Choisir le mot et le tableau</summary>
           <div class="custom-body">
@@ -375,7 +402,13 @@
           <button type="button" id="batch-reset" disabled>Effacer l’historique des lots</button>
         </div>
         <div>
-          <label for="batch-count">Nombre de fonds</label>
+          <label for="batch-size">Cadrage du lot</label>
+          <select id="batch-size">
+            <option value="100">iPhone 15, cadrage standard</option>
+            <option value="88">Plus de marge (88 %)</option>
+            <option value="76">Marge maximale (76 %)</option>
+          </select>
+          <label for="batch-count" style="margin-top:.75rem">Nombre de fonds</label>
           <div class="actions">
             <input id="batch-count" type="number" inputmode="numeric" min="1" max="200" value="20" required disabled>
             <button type="button" class="action" id="batch-prepare" disabled>Préparer le lot</button>
@@ -570,31 +603,37 @@
       const paper = '#f9f5e9';
       const ink = '#262b23';
       const serif = 'Georgia, serif';
-      const kind = wrap(word.kind || 'vocabulaire', 890, 32, 1, 'Arial, sans-serif');
-      const title = wrap(word.term, 910, 98, 3, serif);
-      const definition = wrap(word.definition, 886, 53, 5, serif);
-      const credit = wrap(artwork.title + ' · ' + cleanArtist(artwork.artist), 900, 35, 3, serif, 'italic ');
+      const cardWidth = Math.floor(width * .80);
+      const inner = cardWidth - 80;
+      const kind = wrap(word.kind || 'vocabulaire', inner, 32, 1, 'Arial, sans-serif');
+      const title = wrap(word.term, inner, 82, 3, serif);
+      const definition = wrap(word.definition, inner, 49, 5, serif);
+      const credit = wrap(artwork.title + ' · ' + cleanArtist(artwork.artist), inner, 33, 3, serif, 'italic ');
       const attribution = word.attribution && word.license
-        ? wrap(word.attribution + ' · ' + word.license + (word.adapted ? ' · adaptation' : ''), 900, 24, 2, 'Arial, sans-serif')
+        ? wrap(word.attribution + ' · ' + word.license + (word.adapted ? ' · adaptation' : ''), inner, 24, 2, 'Arial, sans-serif')
         : null;
-      const captionHeight = [kind, title, definition, credit].reduce((total, block) =>
-        total + block.lines.length * block.lineHeight, 0) + 171
-        + (attribution ? 8 + attribution.lines.length * attribution.lineHeight : 0);
-      const cardWidth = width - 160;
-      const cardBottom = height * .84;
-      const cardTop = cardBottom - captionHeight;
-      const artTop = height * .255;
-      const available = Math.max(100, cardTop - 34 - artTop);
-      const scale = Math.min((width - 72) / photo.naturalWidth, available / photo.naturalHeight);
-      const paintingWidth = photo.naturalWidth * scale;
-      const paintingHeight = photo.naturalHeight * scale;
-      const paintingTop = artTop + (available - paintingHeight) / 2;
-
+      const blocks = [kind,title,definition,credit,attribution].filter(Boolean);
+      const captionHeight = blocks.reduce((sum,b)=>sum+b.lines.length*b.lineHeight,0)+171+(attribution?8:0);
+      const widest = Math.max(...blocks.map(b=>{
+        context.font=b.font;
+        return Math.max(...b.lines.map(line=>context.measureText(line).width));
+      }));
+      const shrink = Math.min(1,600/captionHeight,inner/widest);
+      const panel = captionHeight*shrink;
+      const scale = Math.min(cardWidth/photo.naturalWidth,(height*.47-panel-28)/photo.naturalHeight);
+      const paintingWidth = photo.naturalWidth*scale, paintingHeight = photo.naturalHeight*scale;
+      const paintingTop = height*.505-(paintingHeight+28+panel)/2;
+      const cardTop = paintingTop+paintingHeight+28;
+      context.setTransform(1,0,0,1,0,0);
       context.fillStyle = '#222820';
-      context.fillRect(0, 0, width, height);
-      context.drawImage(photo, (width - paintingWidth) / 2, paintingTop, paintingWidth, paintingHeight);
+      context.fillRect(0,0,width,height);
+      context.drawImage(photo,(width-paintingWidth)/2,paintingTop,paintingWidth,paintingHeight);
       context.fillStyle = paper;
-      context.fillRect((width - cardWidth) / 2, cardTop, cardWidth, captionHeight);
+      context.fillRect((width - cardWidth) / 2, cardTop, cardWidth, panel);
+      context.save();
+      context.translate(width/2,cardTop);
+      context.scale(shrink,shrink);
+      context.translate(-width/2,-cardTop);
       context.textAlign = 'center';
       let y = paintText(kind, cardTop + 43, '#7b5428');
       y = paintText(title, y + 15, ink);
@@ -603,6 +642,7 @@
       context.fillRect(width / 2 - 42, y + 22, 84, 2);
       y = paintText(credit, y + 43, '#54554d');
       if (attribution) paintText(attribution, y + 8, '#54554d');
+      context.restore();
     }
 
     function generateFile() {
@@ -619,6 +659,102 @@
 
     const el=id=>document.getElementById(id);
     const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('œ','oe').replaceAll('’',"'");
+    const zoom=el('zoom'), base=document.createElement('canvas');
+    base.width=canvas.width; base.height=canvas.height;
+    const original=base.getContext('2d');
+    let ready=false, encoding=false, revision=0, timer;
+    function captureBase(){
+      original.drawImage(canvas,0,0);
+      ready=true;
+    }
+    function redraw(delay=0){
+      el('percent').textContent=zoom.value+' %';
+      if(!ready)return;
+      const factor=Number(zoom.value)/100, w=canvas.width, h=canvas.height;
+      context.fillStyle='rgb('+Array.from(original.getImageData(0,0,1,1).data.slice(0,3)).join(',')+')';
+      context.fillRect(0,0,w,h);
+      context.imageSmoothingQuality='high';
+      context.drawImage(base,w*(1-factor)/2,h*((1-factor)/2+Number(el('offset').value)/100),w*factor,h*factor);
+      const current=++revision;
+      encoding=true;saveButton.disabled=true;imageFile=null;
+      clearTimeout(timer);
+      async function encode(){
+        try{
+          const file=await generateFile();
+          if(current===revision)imageFile=file;
+        }catch{if(current===revision)status.textContent='Impossible de préparer le JPEG. Réessaie.'}
+        finally{if(current===revision){encoding=false;saveButton.disabled=composing||!imageFile}}
+      }
+      if(delay)timer=setTimeout(encode,delay);
+      else return encode();
+    }
+    function resize(value){
+      if(previewTimer)playButton.click();
+      zoom.value=String(Math.round(value));redraw(90);
+    }
+    zoom.oninput=()=>resize(zoom.value);
+    el('offset').oninput=()=>resize(zoom.value);
+    el('fit').onclick=()=>{el('offset').value='0';resize(100)};
+    let pinch=null;
+    const distance=t=>Math.max(1,Math.hypot(t[1].clientX-t[0].clientX,t[1].clientY-t[0].clientY));
+    const stage=document.querySelector('.preview-stage');
+    stage.addEventListener('gesturestart',event=>event.preventDefault(),{passive:false});
+    stage.addEventListener('touchstart',event=>{
+      if(event.touches.length!==2)return;
+      event.preventDefault();
+      pinch=Number(zoom.value)/distance(event.touches);
+    },{passive:false});
+    stage.addEventListener('touchmove',event=>{
+      if(!pinch||event.touches.length!==2)return;
+      event.preventDefault();resize(pinch*distance(event.touches));
+    },{passive:false});
+    for(const type of ['touchend','touchcancel'])stage.addEventListener(type,()=>{pinch=null});
+    // Detect the uniform border of older exports, ignoring JPEG noise.
+    function fitJPEG(photo){
+      const probe=document.createElement('canvas');
+      probe.width=240;probe.height=Math.round(240*photo.naturalHeight/photo.naturalWidth);
+      if(probe.height<120||probe.height>1000)throw Error();
+      const ctx=probe.getContext('2d');
+      ctx.drawImage(photo,0,0,probe.width,probe.height);
+      const px=ctx.getImageData(0,0,probe.width,probe.height).data;
+      let left=probe.width,right=-1,top=probe.height,bottom=-1;
+      for(let y=0;y<probe.height;y++)for(let x=0;x<probe.width;x++){
+        const i=4*(y*probe.width+x);
+        if(Math.max(...[0,1,2].map(c=>Math.abs(px[i+c]-px[c])))<32)continue;
+        left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+      }
+      if(right<=left||bottom<=top)throw Error();
+      const sx=photo.naturalWidth/probe.width, sy=photo.naturalHeight/probe.height;
+      const w=base.width,h=base.height;
+      const scale=Math.min(.8*w/((right-left+3)*sx),.47*h/((bottom-top+3)*sy));
+      original.fillStyle='rgb('+Array.from(px.slice(0,3)).join(',')+')';
+      original.fillRect(0,0,w,h);
+      original.imageSmoothingQuality='high';
+      original.drawImage(photo,w/2-(left+right+1)*sx*scale/2,h*.505-(top+bottom+1)*sy*scale/2,
+        photo.naturalWidth*scale,photo.naturalHeight*scale);
+      ready=true;
+    }
+    async function openJPEG(url){
+      if(composing){status.textContent='Attends la fin du chargement puis réessaie.';return}
+      if(previewTimer)playButton.click();
+      composing=true;saveButton.disabled=true;nextButton.disabled=true;playButton.disabled=true;
+      try{
+        fitJPEG(await loadImage(url));
+        zoom.value='100';el('offset').value='0';await redraw();
+        displayed=null;el('reuse').disabled=true;el('info').hidden=true;
+        canvas.setAttribute('aria-label','Fond recentré pour l’iPhone 15');
+        el('feedback').textContent='';
+        if(imageFile)status.textContent='Fond recentré. Ajuste sa taille puis enregistre la nouvelle image.';
+        el('framing').scrollIntoView({block:'start'});
+      }catch{status.textContent='Impossible de recadrer cette image. Choisis le JPEG original.'}
+      finally{composing=false;saveButton.disabled=!imageFile||encoding;nextButton.disabled=false;playButton.disabled=false}
+    }
+    el('old-wall').onchange=async event=>{
+      const file=event.target.files[0];if(!file)return;
+      const url=URL.createObjectURL(file);
+      try{await openJPEG(url)}finally{URL.revokeObjectURL(url);event.target.value=''}
+    };
+
     let displayed=null, imported=null;
     function populate(type,selected=''){
       const art=type==='art', box=el(type+'Pick'), q=norm(el('q'+type).value.trim());
@@ -679,7 +815,8 @@
         requested.delete("word"); requested.delete("art");
         if (!selection.photo) throw new Error('Pas de tableau disponible');
         paint(word, selection.artwork, selection.photo);
-        imageFile = await generateFile();
+        captureBase();
+        await redraw();
         displayed={word:word.id,art:selection.artwork.id};
         el('reuse').disabled=!catalog;
         if (manual) {
@@ -705,7 +842,7 @@
         status.textContent = 'Image momentanément indisponible. Réessaie ou ouvre un fond de la sélection du jour.';
       } finally {
         composing = false;
-        saveButton.disabled = !imageFile;
+        saveButton.disabled = !imageFile || encoding;
         nextButton.disabled = false;
         playButton.disabled = false;
       }
@@ -784,7 +921,14 @@
       const label = document.createElement('span');
       label.textContent = 'Fond ' + number;
       link.append(picture, label);
-      li.append(link);
+      const adjust=document.createElement('button');
+      adjust.type='button';
+      adjust.className='action text-action';
+      adjust.style.cssText='padding-inline:0;width:100%';
+      adjust.textContent='Ajuster';
+      adjust.setAttribute('aria-label','Ajuster le fond '+number);
+      adjust.onclick=()=>openJPEG(link.href);
+      li.append(link,adjust);
       gallery.append(li);
     }
 

@@ -3,6 +3,7 @@ import {archive} from './zip.js';
 const byId=id=>document.getElementById(id);
 const count=byId('batch-count'), prepare=byId('batch-prepare'), save=byId('batch-save');
 const reset=byId('batch-reset'), note=byId('batch-note'), stock=byId('batch-stock');
+const framing=byId('batch-size');
 const key='mot-toile.downloads.v1';
 let rows=[], pending=null, busy=false;
 const memory={words:[],art:[]};
@@ -41,6 +42,22 @@ function refresh(){
   prepare.disabled=busy||!n;
   reset.disabled=busy||!history().words.length;
   count.disabled=busy||!n;
+  framing.disabled=busy;
+}
+async function withMargins(blob,factor){
+  if(factor===1)return blob;
+  const url=URL.createObjectURL(blob), photo=new Image(), stage=document.createElement('canvas');
+  try{
+    photo.src=url;await photo.decode();
+    const w=stage.width=photo.naturalWidth,h=stage.height=photo.naturalHeight;
+    const ctx=stage.getContext('2d');
+    ctx.drawImage(photo,0,0,1,1,0,0,1,1);
+    ctx.fillStyle='rgb('+Array.from(ctx.getImageData(0,0,1,1).data.slice(0,3)).join(',')+')';
+    ctx.fillRect(0,0,w,h);
+    ctx.imageSmoothingQuality='high';
+    ctx.drawImage(photo,w*(1-factor)/2,h*(1-factor)/2,w*factor,h*factor);
+    return await new Promise((resolve,reject)=>stage.toBlob(b=>b?resolve(b):reject(Error()),'image/jpeg',.94));
+  }finally{URL.revokeObjectURL(url);stage.width=stage.height=1;photo.removeAttribute('src')}
 }
 async function build(){
   if(busy||!count.reportValidity())return;
@@ -56,6 +73,7 @@ async function build(){
     note.textContent='Il reste '+selected.length+' fonds distincts. Réduis la quantité.';
     refresh();return;
   }
+  const factor=Number(framing.value)/100;
   busy=true;refresh();
   const abort=new AbortController();
   try{
@@ -70,12 +88,12 @@ async function build(){
         const blob=await response.blob();
         if(blob.type!=='image/jpeg'||!blob.size)throw Error();
         const name=String(i+1).padStart(3,'0')+'.jpg';
-        files[i]=[name,blob];
+        files[i]=[name,await withMargins(blob,factor)];
         credits[i]=name+' '+item.credit;
         if(!abort.signal.aborted)note.textContent=(++done)+' sur '+selected.length;
       }
     }
-    await Promise.all(Array.from({length:4},worker));
+    await Promise.all(Array.from({length:factor===1?4:1},worker));
     files.push(['sources.txt',new Blob([credits.join('\n')])]);
     const zip=await archive(files);
     pending={selected,url:URL.createObjectURL(zip)};
@@ -104,7 +122,7 @@ save.addEventListener('click',event=>{
   refresh();
 });
 prepare.onclick=build;
-count.oninput=()=>{discard();note.textContent=''};
+framing.onchange=count.oninput=()=>{discard();note.textContent=''};
 reset.onclick=()=>{
   if(!confirm('Autoriser de nouveau les mots et tableaux des lots précédents sur ce navigateur ?'))return;
   remember([],true);discard();refresh();note.textContent='Historique des lots effacé.';

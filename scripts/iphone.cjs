@@ -3,7 +3,15 @@ const path = require('node:path');
 
 const ALBUM_SIZE = 200;
 const DAILY_SIZE = 20;
+const LAYOUT_VERSION = 2;
 const ALBUM_FILENAME = /^(\d{4}-\d{2}-\d{2})-\d{2,3}\.jpg$/;
+const WIDTH = 1179;
+const HEIGHT = 2556;
+const SIDE = Math.ceil(WIDTH * .10);
+const SAFE_WIDTH = WIDTH - 2 * SIDE;
+const SAFE_TOP = Math.ceil(HEIGHT * .27);
+const SAFE_BOTTOM = Math.floor(HEIGHT * .74);
+const SAFE_HEIGHT = SAFE_BOTTOM - SAFE_TOP;
 const MUSEUM_HOSTS = new Set(['images.metmuseum.org', 'openaccess-cdn.clevelandart.org']);
 const DOWNLOADS_PER_BATCH = 5;
 const SOURCE_FAILURE_LIMIT = 5;
@@ -62,7 +70,8 @@ function planAlbum(previous, previousHistory, catalog, local, day, hasImage) {
     if (target === daily && entry.day !== day) continue;
     if (!word || !artwork || !validCredit || typeof entry.file !== 'string' || ALBUM_FILENAME.exec(entry.file)?.[1] !== entry.day) continue;
     if (target === retained && retained.length >= retainLimit) continue;
-    if (keptWords.has(word) || keptArtworks.has(artwork) || keptFiles.has(entry.file) || !hasImage(entry.file)) continue;
+    if (keptWords.has(word) || keptArtworks.has(artwork) || keptFiles.has(entry.file)) continue;
+    if (entry.layoutVersion === LAYOUT_VERSION && !hasImage(entry.file)) continue;
     keptWords.add(word);
     keptArtworks.add(artwork);
     keptFiles.add(entry.file);
@@ -93,7 +102,8 @@ function museumUrl(artwork) {
 
 function artworkLoader(sharp, assetDirectory, local, request) {
   const localPaths = new Map(local.map(artwork => [artwork.id, path.join(assetDirectory, artwork.assetPath)]));
-  const resize = image => sharp(image).resize(1100, 760, {fit: 'inside'}).png().toBuffer();
+  const resize = image => sharp(image).autoOrient()
+    .resize(SAFE_WIDTH, SAFE_HEIGHT, {fit: 'inside', withoutEnlargement: true}).png().toBuffer();
   return async (artwork, url) => {
     if (localPaths.has(artwork.id)) {
       try {
@@ -179,39 +189,98 @@ async function* newPairs(catalog, local, state, count, day, loadArtwork) {
 
 const escapeXml = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
-function lines(text, length) {
-  const result = [''];
-  for (const word of text.split(/\s+/)) {
-    const index = result.length - 1;
-    if (result[index] && result[index].length + word.length >= length) result.push(word);
-    else result[index] = `${result[index]} ${word}`.trim();
+async function render(sharp, {word, artwork, image}, file) {
+  const padding = 34;
+  const gap = 28;
+  const groups = [
+    {content: word.kind, size: 31, compactSize: 28, color: '#795738', after: 12},
+    {content: word.term, size: 74, compactSize: 65, color: '#251f19', after: 19},
+    {content: word.definition, size: 47, compactSize: 42, color: '#251f19', after: 22},
+    {content: [artwork.title, artwork.artist].filter(Boolean).join(' · '), size: 33, compactSize: 29, color: '#615f5b', after: 0, italic: true},
+  ];
+  async function caption(compact) {
+    let top = padding;
+    const layers = [];
+    for (const {content, size, compactSize, color, after, italic} of groups) {
+      if (!content?.trim()) continue;
+      const {data, info} = await sharp({text: {
+        text: `<span foreground="${color}">${escapeXml(content.trim())}</span>`,
+        font: `DejaVu Serif${italic ? ' Italic' : ''} ${compact ? compactSize : size}`,
+        width: SAFE_WIDTH - 2 * padding,
+        align: 'centre',
+        spacing: 3,
+        wrap: 'word-char',
+        rgba: true,
+      }}).png().toBuffer({resolveWithObject: true});
+      layers.push({input: data, left: Math.floor((SAFE_WIDTH - info.width) / 2), top});
+      top += info.height + after;
+    }
+    return {layers, height: top + padding};
   }
-  return result;
+  let card = await caption(false);
+  if (card.height > SAFE_HEIGHT - gap - 440) card = await caption(true);
+  const availableArtHeight = SAFE_HEIGHT - gap - card.height;
+  if (availableArtHeight < 1) throw new Error(`La légende de « ${word.term} » dépasse la zone de composition.`);
+  const painting = await sharp(image)
+    .resize(SAFE_WIDTH, availableArtHeight, {fit: 'inside'}).png().toBuffer({resolveWithObject: true});
+  const top = SAFE_TOP + Math.floor((SAFE_HEIGHT - painting.info.height - gap - card.height) / 2);
+  const panel = await sharp({create: {
+    width: SAFE_WIDTH, height: card.height, channels: 3, background: '#faf7ef',
+  }}).composite(card.layers).png().toBuffer();
+  await sharp({create: {width: WIDTH, height: HEIGHT, channels: 3, background: '#20231f'}}).composite([
+    {input: painting.data, left: Math.floor((WIDTH - painting.info.width) / 2), top},
+    {input: panel, left: SIDE, top: top + painting.info.height + gap},
+  ]).jpeg({quality: 92}).toFile(file);
 }
 
-async function render(sharp, {word, artwork, image}, file) {
-  const {width, height} = await sharp(image).metadata();
-  let y = 0;
-  let text = '';
-  function group(content, size, length, color, style = 'normal') {
-    for (const line of lines(content, length)) {
-      y += size * 1.22;
-      text += `<text x="585" y="${y}" text-anchor="middle" font-family="DejaVu Serif" font-size="${size}" fill="${color}" font-style="${style}">${escapeXml(line)}</text>`;
+function albumFilenames(previous) {
+  const filenames = new Set(previous.map(entry => entry.file));
+  const nextSlots = new Map();
+  return day => {
+    let slot = nextSlots.get(day) ?? 1;
+    while (filenames.has(`${day}-${numberedImage(slot)}`)) slot++;
+    if (slot > 999) throw new Error(`Plus de nom de fichier disponible pour le ${day}.`);
+    nextSlots.set(day, slot + 1);
+    return `${day}-${numberedImage(slot)}`;
+  };
+}
+
+async function buildAlbum(previous, previousHistory, catalog, local, day, {hasImage, copyImage, renderImage, loadArtwork}) {
+  const state = planAlbum(previous, previousHistory, catalog, local, day, hasImage);
+  const nextFilename = albumFilenames(previous);
+  const keep = [...state.daily, ...state.retained];
+  const refreshed = new Map();
+  const stale = new Map();
+  const words = new Map(catalog.words.map(word => [word.id, word]));
+  const artworks = new Map([...local, ...catalog.artworks].map(artwork => [artwork.id, artwork]));
+  for (const entry of keep) {
+    if (entry.layoutVersion === LAYOUT_VERSION) {
+      copyImage(entry.file);
+      refreshed.set(entry.file, entry);
+    } else if (words.has(entry.word) && artworks.has(entry.artwork)) {
+      stale.set(entry.artwork, entry);
     }
-    y += 18;
   }
-  group(word.kind, 31, 43, '#795738');
-  group(word.term, 68, 22, '#251f19');
-  group(word.definition, 43, 37, '#251f19');
-  group(`${artwork.title} · ${artwork.artist}`, 31, 50, '#615f5b', 'italic');
-  const scale = Math.min(1, 670 / y);
-  const panelHeight = Math.ceil(y * scale + 84);
-  const panelTop = 2140 - panelHeight;
-  const panel = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="${panelHeight}"><rect x="60" width="1050" height="${panelHeight}" fill="#faf7ef"/><g transform="translate(585 34) scale(${scale}) translate(-585 0)">${text}</g></svg>`);
-  await sharp({create: {width: 1170, height: 2532, channels: 3, background: '#20231f'}}).composite([
-    {input: image, left: Math.floor((1170 - width) / 2), top: Math.max(635, panelTop - height - 36)},
-    {input: panel, left: 0, top: panelTop},
-  ]).jpeg({quality: 92}).toFile(file);
+  const candidates = [...stale.keys()].map(id => artworks.get(id));
+  for await (const {artwork, image} of availableArtworks(candidates, local, loadArtwork, () => DOWNLOADS_PER_BATCH)) {
+    const entry = stale.get(artwork.id);
+    const file = nextFilename(entry.day);
+    await renderImage({word: words.get(entry.word), artwork, image}, file);
+    refreshed.set(entry.file, {...entry, file, layoutVersion: LAYOUT_VERSION});
+  }
+
+  const current = state.daily.map(entry => refreshed.get(entry.file)).filter(Boolean);
+  const retained = state.retained.map(entry => refreshed.get(entry.file)).filter(Boolean);
+  const count = ALBUM_SIZE - current.length - retained.length;
+  const generated = [];
+  for await (const pair of newPairs(catalog, local, state, count, day, loadArtwork)) {
+    const file = nextFilename(day);
+    const {word, artwork} = pair;
+    await renderImage(pair, file);
+    const credit = [word.term, word.attribution, word.license, word.sourceUrl, artwork.title, artwork.artist, artwork.sourceUrl].filter(Boolean).join(' — ');
+    generated.push({day, file, word: word.id, artwork: artwork.id, credit, layoutVersion: LAYOUT_VERSION});
+  }
+  return {entries: [...current, ...generated, ...retained], history: [...state.history]};
 }
 
 async function run() {
@@ -222,8 +291,6 @@ async function run() {
   const local = read(path.join(assets, 'artworks.json')).artworks.filter(artwork => artwork.assetPath);
   const previous = fs.existsSync('previous/list.json') ? read('previous/list.json') : [];
   const previousHistory = fs.existsSync('previous/history.json') ? read('previous/history.json') : [];
-  const state = planAlbum(previous, previousHistory, catalog, local, day, file => fs.existsSync(path.join('previous', file)));
-  const filenames = new Set(previous.map(entry => entry.file));
   fs.mkdirSync('web', {recursive: true});
   const staging = fs.mkdtempSync(path.join('web', '.iphone-'));
   const album = path.join(staging, 'album');
@@ -232,25 +299,13 @@ async function run() {
   fs.mkdirSync(daily);
 
   try {
-    const count = ALBUM_SIZE - state.daily.length - state.retained.length;
-    const loadArtwork = artworkLoader(sharp, assets, local, fetch);
-    const generated = [];
-    let slot = 1;
-    for await (const pair of newPairs(catalog, local, state, count, day, loadArtwork)) {
-      while (filenames.has(`${day}-${numberedImage(slot)}`)) slot++;
-      if (slot > 999) throw new Error(`Plus de nom de fichier disponible pour le ${day}.`);
-      const file = `${day}-${numberedImage(slot++)}`;
-      const {word, artwork} = pair;
-      await render(sharp, pair, path.join(album, file));
-      const credit = [word.term, word.attribution, word.license, word.sourceUrl, artwork.title, artwork.artist, artwork.sourceUrl].filter(Boolean).join(' — ');
-      generated.push({day, file, word: word.id, artwork: artwork.id, credit});
-    }
-
-    const entries = [...state.daily, ...generated, ...state.retained];
-    for (const {file} of [...state.daily, ...state.retained]) {
-      fs.copyFileSync(path.join('previous', file), path.join(album, file));
-    }
-    fs.writeFileSync(path.join(album, 'history.json'), JSON.stringify([...state.history]));
+    const {entries, history} = await buildAlbum(previous, previousHistory, catalog, local, day, {
+      hasImage: file => fs.existsSync(path.join('previous', file)),
+      copyImage: file => fs.copyFileSync(path.join('previous', file), path.join(album, file)),
+      renderImage: (pair, file) => render(sharp, pair, path.join(album, file)),
+      loadArtwork: artworkLoader(sharp, assets, local, fetch),
+    });
+    fs.writeFileSync(path.join(album, 'history.json'), JSON.stringify(history));
     fs.writeFileSync(path.join(album, 'list.json'), JSON.stringify(entries));
     const credits = entries.slice(0, DAILY_SIZE).map((entry, index) => {
       const name = numberedImage(index + 1);
@@ -270,7 +325,7 @@ async function run() {
   }
 }
 
-module.exports = {planAlbum, newPairs};
+module.exports = {planAlbum, newPairs, buildAlbum, render, LAYOUT_VERSION};
 
 if (require.main === module) {
   run().catch(error => {

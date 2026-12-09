@@ -1,6 +1,10 @@
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 const test = require('node:test');
-const {newPairs, planAlbum} = require('./iphone.cjs');
+const sharp = require('sharp');
+const {buildAlbum, LAYOUT_VERSION, newPairs, planAlbum, render} = require('./iphone.cjs');
 
 const today = '2026-12-09';
 const yesterday = '2026-12-08';
@@ -40,6 +44,7 @@ test('la migration récupère les identifiants dans les crédits et conserve 180
   catalog.words[2].term = '  L’ŒIL ';
   catalog.words[3].term = "l'œil";
   const previous = Array.from({length: 200}, (_, index) => entry(catalog, index, yesterday, index === 1 ? 0 : index));
+  previous[12].layoutVersion = LAYOUT_VERSION;
   const state = planAlbum(previous, [], catalog, [], today, file => file !== previous[12].file);
   assert.equal(state.daily.length, 0);
   assert.equal(state.retained.length, 180);
@@ -112,4 +117,114 @@ test('les remplacements réseau épuisent les fichiers locaux distincts une seul
   assert.equal(selected.length, 41);
   assert.equal(new Set(selected).size, 41);
   assert(requests > 5 && requests < 25);
+});
+
+test('le nouveau cadrage régénère une seule fois les 200 duos et préserve la rotation et l’historique', async () => {
+  const catalog = fixture(250);
+  const previous = Array.from({length: 200}, (_, index) => entry(catalog, index, index < 20 ? today : yesterday));
+  const priorFiles = new Set(previous.map(item => item.file));
+  const rendered = [];
+  const first = await buildAlbum(previous, ['w249/a249'], catalog, [], today, {
+    hasImage: () => assert.fail('Le rendu repart de l’œuvre d’origine'),
+    copyImage: () => assert.fail('Le JPEG de l’ancien cadrage ne doit pas revenir'),
+    renderImage: ({word, artwork}, file) => rendered.push({word: word.id, artwork: artwork.id, file}),
+    loadArtwork: loaded,
+  });
+  assert.equal(first.entries.length, 200);
+  assert.equal(first.history.length, 201);
+  assert(first.history.includes('w249/a249'));
+  assert.deepEqual(first.entries.map(item => item.day), previous.map(item => item.day));
+  assert.deepEqual(first.entries.map(item => item.word), previous.map(item => item.word));
+  assert.deepEqual(first.entries.map(item => item.credit), previous.map(item => item.credit));
+  assert.deepEqual(
+    first.entries.map(({word, artwork, file}) => ({word, artwork, file})),
+    rendered,
+  );
+  assert(first.entries.every(item => item.layoutVersion === LAYOUT_VERSION && !priorFiles.has(item.file)));
+
+  const copied = [];
+  const io = {
+    hasImage: anyImage,
+    copyImage: file => copied.push(file),
+    renderImage: () => assert.fail('Pas de régénération du même cadrage'),
+    loadArtwork: () => assert.fail('Pas de chargement du même cadrage'),
+  };
+  assert.deepEqual(await buildAlbum(first.entries, first.history, catalog, [], today, io), first);
+  assert.deepEqual(copied, first.entries.map(item => item.file));
+
+  copied.length = 0;
+  const next = await buildAlbum(first.entries, first.history, catalog, [], '2026-12-10', {
+    ...io, loadArtwork: loaded, renderImage: () => {},
+  });
+  assert.deepEqual(copied, first.entries.slice(0, 180).map(item => item.file));
+  assert.deepEqual(next.entries.slice(20), first.entries.slice(0, 180));
+  assert.equal(next.history.length, 221);
+  assert(first.history.every(pair => next.history.includes(pair)));
+});
+
+test('une œuvre ancienne indisponible est remplacée et reste dans l’historique', async () => {
+  const catalog = fixture(220);
+  const previous = Array.from({length: 200}, (_, index) => entry(catalog, index, today));
+  const result = await buildAlbum(previous, [], catalog, [], today, {
+    hasImage: anyImage,
+    copyImage: () => assert.fail('Le JPEG de l’ancien cadrage ne doit pas revenir'),
+    renderImage: () => {},
+    loadArtwork: async artwork => artwork.id === 'a6' ? {} : loaded(),
+  });
+  assert.equal(result.entries.length, 200);
+  assert.equal(result.entries.filter(item => Number(item.word.slice(1)) < 200).length, 199);
+  assert(!result.entries.some(item => item.artwork === 'a6' || item.word === 'w6'));
+  assert(result.history.includes('w6/a6'));
+  assert.equal(result.history.length, 201);
+});
+
+test('les JPEG iPhone contiennent les œuvres entières et la légende dans la zone centrale', async t => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'iphone-cadrage-'));
+  t.after(() => fs.rmSync(directory, {recursive: true, force: true}));
+  const word = {
+    kind: 'locution adverbiale · littéraire',
+    term: 'La confiance est silencieuse, l’insécurité est bruyante',
+    definition: 'S’apprêter à raccrocher lors d’une conversation téléphonique, généralement parce qu’elle s’éternise ou ennuie, en prétextant une cause externe.',
+  };
+  const artwork = {
+    title: 'Vue & perspective du château avec les enfants, les gardiens, une mère et un passant qui revient de la ville à la tombée de la nuit',
+    artist: 'Atelier <anonyme>, École française du XIXe siècle, attribution provisoire',
+  };
+  for (const [sourceWidth, sourceHeight] of [[1600, 500], [500, 1600]]) {
+    const image = await sharp({create: {
+      width: sourceWidth, height: sourceHeight, channels: 3, background: '#c83c22',
+    }}).png().toBuffer();
+    const file = path.join(directory, `${sourceWidth}.jpg`);
+    await render(sharp, {word, artwork, image}, file);
+    const {data, info} = await sharp(file).raw().toBuffer({resolveWithObject: true});
+    assert.deepEqual([info.width, info.height], [1179, 2556]);
+
+    const figure = {left: info.width, right: -1, top: info.height, bottom: -1};
+    const caption = {...figure};
+    for (let y = 0; y < info.height; y++) {
+      for (let x = 0; x < info.width; x++) {
+        const index = (y * info.width + x) * info.channels;
+        const red = data[index], green = data[index + 1], blue = data[index + 2];
+        const bounds = red > 165 && green < 85 && blue < 60 ? figure
+          : red > 225 && green > 225 && blue > 210 ? caption : null;
+        if (!bounds) continue;
+        bounds.left = Math.min(bounds.left, x);
+        bounds.right = Math.max(bounds.right, x);
+        bounds.top = Math.min(bounds.top, y);
+        bounds.bottom = Math.max(bounds.bottom, y);
+      }
+    }
+
+    for (const bounds of [figure, caption]) {
+      assert(bounds.left >= Math.ceil(info.width * .1));
+      assert(bounds.right < Math.floor(info.width * .9));
+      assert(bounds.top >= Math.ceil(info.height * .27));
+      assert(bounds.bottom < Math.floor(info.height * .74));
+      assert(Math.abs(bounds.left + bounds.right - (info.width - 1)) <= 2);
+    }
+    assert(figure.bottom < caption.top - 20);
+    const width = figure.right - figure.left + 1;
+    const height = figure.bottom - figure.top + 1;
+    assert(Math.abs(width - height * sourceWidth / sourceHeight) < 4);
+  }
 });

@@ -2,6 +2,18 @@
 
 [Ouvrir la galerie](https://adrienorue.github.io/mot-et-toile/) · [Dictionnaire](https://adrienorue.github.io/mot-et-toile/explore.html) · [Crédits du jour](https://adrienorue.github.io/mot-et-toile/daily/sources.txt)
 
+## Ajuster le cadrage sur iPhone 15
+
+Les nouveaux JPEG mesurent 1 179 × 2 556 pixels. Le tableau et la définition sont centrés avec des marges pour l’horloge et les commandes. La place réellement disponible dépend des widgets et du cadrage choisi par iOS.
+
+Exemple à enregistrer directement, [Persiflage](https://adrienorue.github.io/mot-et-toile/persiflage.jpg), avec [L’Adoration des bergers](https://www.clevelandart.org/art/1916.781) du Cleveland Museum of Art.
+
+Dans [l’aperçu](https://adrienorue.github.io/mot-et-toile/#framing), pince à deux doigts ou utilise le curseur **Taille**. Tu peux aussi décaler le contenu vers le haut ou le bas. **Recentrer** rétablit les réglages initiaux. Choisis ensuite **Enregistrer l’image**.
+
+Pour une image déjà dans Photos, ouvre **Recadrer un ancien fond** et sélectionne le JPEG original, sans les commandes de l’écran verrouillé. Le site repère les marges unies et recentre le contenu sur ton appareil. Enregistre le résultat et remplace l’ancienne image dans ton album.
+
+Pour plusieurs images, le menu **Cadrage du lot** permet de réduire toutes les fiches à 88 % ou 76 %. Les archives fixes utilisent le cadrage standard.
+
 ## Télécharger un lot au hasard
 
 Dans [Un lot au hasard](https://adrienorue.github.io/mot-et-toile/#batch), choisis une quantité, touche **Préparer le lot** puis **Télécharger le ZIP**. Décompresse le fichier dans Fichiers et ajoute les JPEG à Photos. Les références figurent dans `sources.txt`.
