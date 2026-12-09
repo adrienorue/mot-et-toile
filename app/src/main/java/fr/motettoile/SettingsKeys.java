@@ -10,5 +10,7 @@ public final class SettingsKeys {
     public static final String ROTATION_DAILY = "daily";
     public static final String ROTATION_MANUAL = "manual";
 
+    public static final String KEY_LOW_LAYOUT = "low_layout";
+
     private SettingsKeys() { }
 }

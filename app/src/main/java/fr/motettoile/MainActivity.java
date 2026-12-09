@@ -201,6 +201,10 @@ public final class MainActivity extends Activity {
         append(settingsPanel, toggle("Réserver la place de l’horloge",
                 SettingsKeys.KEY_LOCK_LAYOUT, true, preview::invalidate), 4);
 
+        append(settingsPanel, toggle("Grande horloge · placer le texte tout en bas",
+                SettingsKeys.KEY_LOW_LAYOUT, false, preview::invalidate), 4);
+        append(settingsPanel, label("Si l’heure masque le mot, active cette option ou choisis une horloge plus petite dans Android.", 13, MUTED, null), 4);
+
         append(settingsPanel, toggle("Téléchargements en Wi-Fi uniquement",
                 SettingsKeys.KEY_WIFI_ONLY, true,
                 () -> {
@@ -551,7 +555,8 @@ public final class MainActivity extends Activity {
             }
             WallpaperRenderer.draw(canvas, getWidth(), getHeight(), artwork, displayed.word.term,
                     displayed.word.kind, displayed.word.definition, displayed.art.title,
-                    displayed.art.artist, settings.getBoolean(SettingsKeys.KEY_LOCK_LAYOUT, true));
+                    displayed.art.artist, settings.getBoolean(SettingsKeys.KEY_LOCK_LAYOUT, true),
+                    settings.getBoolean(SettingsKeys.KEY_LOW_LAYOUT, false));
         }
     }
 }

@@ -9,6 +9,8 @@
 3. Lancez l’aperçu système du fond animé. Choisissez **Écran de verrouillage** si Android le propose, ou **Accueil et verrouillage**.
 4. Éteignez puis rallumez l’écran deux fois pour vérifier la rotation.
 
+Si une grande horloge sur deux lignes masque la définition, activez **Grande horloge** dans les réglages. Le cartel compact privilégie le mot, la définition et les crédits. Si les raccourcis du bas le recouvrent, choisissez une petite horloge Android et conservez la disposition normale.
+
 Le téléphone décide des destinations disponibles. Certains modèles réservent les fonds animés à l’accueil. Si un carrousel du constructeur remplace le fond de verrouillage, désactivez ce carrousel. L’horloge et les notifications restent sous le contrôle du système et peuvent recouvrir une partie du texte.
 
 Le changement se fait lorsque le fond redevient visible après extinction. Le déverrouillage qui suit conserve la même association. Le mode quotidien et le passage manuel sont également disponibles.

@@ -29,14 +29,14 @@ public final class WallpaperRenderer {
     private WallpaperRenderer() { }
 
     public static void draw(Canvas canvas, Bitmap artImage, String word, String category,
-                            String definition, String artwork, String artist, boolean lockLayout) {
+                            String definition, String artwork, String artist, boolean lockLayout, boolean lowLayout) {
         draw(canvas, canvas.getWidth(), canvas.getHeight(), artImage, word, category,
-                definition, artwork, artist, lockLayout);
+                definition, artwork, artist, lockLayout, lowLayout);
     }
 
     public static void draw(Canvas canvas, int width, int height, Bitmap artImage, String word,
                             String category, String definition, String artwork, String artist,
-                            boolean lockLayout) {
+                            boolean lockLayout, boolean lowLayout) {
         if (width <= 0 || height <= 0) {
             return;
         }
@@ -45,6 +45,11 @@ public final class WallpaperRenderer {
 
         float designWidth = Math.min(width, height * 0.66f);
         float unit = designWidth / 420f;
+        if (lowLayout && height > width) {
+            drawLowLabel(canvas, width, height, paint, safe(word), safe(definition),
+                    safe(artwork), safe(artist));
+            return;
+        }
         float cardWidth = designWidth * 0.85f;
         float margin = 24f * unit;
         float textWidth = cardWidth - 2f * margin;
@@ -93,6 +98,37 @@ public final class WallpaperRenderer {
                 drawLayout(canvas, credit, center, cursor);
                 cursor += credit.getHeight();
             }
+        }
+    }
+
+    // Keep the text below a tall two-line clock. Reflow before reducing type.
+    private static void drawLowLabel(Canvas canvas, int width, int height, Paint paint,
+                                     String word, String definition, String title, String artist) {
+        float unit = width / 360f;
+        float inner = width - 48 * unit;
+        float bottom = height * 0.96f;
+        for (int step = 0; step <= 8; step++) {
+            float scale = unit * (1f - step * 0.045f);
+            StaticLayout heading = textLayout(word, SERIF, 24 * scale, INK, inner, 2, 1f);
+            StaticLayout meaning = textLayout(definition, SERIF, 16 * scale, INK, inner, 6, 1f);
+            StaticLayout[] credits = creditLayouts(title, artist, inner, scale * 0.91f);
+            float total = heading.getHeight() + meaning.getHeight() + 24 * scale;
+            for (StaticLayout line : credits) total += line.getHeight();
+            if (total > height * 0.17f && step < 8) continue;
+            float y = bottom - total;
+            float center = width / 2f;
+            paint.setColor(PAPER);
+            canvas.drawRoundRect(12 * unit, y, width - 12 * unit, bottom, 2 * unit, 2 * unit, paint);
+            y += 8 * scale;
+            drawLayout(canvas, heading, center, y);
+            y += heading.getHeight() + 4 * scale;
+            drawLayout(canvas, meaning, center, y);
+            y += meaning.getHeight() + 4 * scale;
+            for (StaticLayout line : credits) {
+                drawLayout(canvas, line, center, y);
+                y += line.getHeight();
+            }
+            return;
         }
     }
 
