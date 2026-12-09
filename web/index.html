@@ -3,130 +3,353 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f0e7">
+  <meta name="theme-color" content="#f7f4ec">
   <meta name="description" content="Composez un fond d’écran avec un tableau et une expression. Ajoutez les images à Photos pour les faire défiler sur iPhone.">
   <title>Mot &amp; Toile — Fonds d’écran</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f5f0e7;
-      --ink: #25332b;
-      --muted: #545d4d;
-      --rule: #cec4b3;
+      --paper: #f7f4ec;
+      --ink: #242d23;
+      --muted: #565e50;
+      --rule: #cecbbd;
+      --edge: #8b8e7d;
+      --olive: #293d32;
+      --accent: #874630;
+      --wash: #ebe8dd;
       --serif: Georgia, 'Times New Roman', serif;
       --sans: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     }
     * { box-sizing: border-box }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--sans) }
-    main { max-width: 1056px; margin: auto; padding: 48px max(24px, env(safe-area-inset-right)) 48px max(24px, env(safe-area-inset-left)) }
-    h1, h2 { font-family: var(--serif); font-weight: normal; line-height: 1.05 }
-    h1 { margin: 0 0 12px; font-size: clamp(42px, 7vw, 72px); letter-spacing: -.05em }
-    h2 { margin: 0 0 12px; font-size: clamp(27px, 4vw, 40px); letter-spacing: -.035em }
-    p { margin: 0 0 16px }
-    a { color: inherit; text-underline-offset: .2em }
-    :focus-visible { outline: 2px solid #996527; outline-offset: 4px }
-    .masthead { padding-bottom: 24px; border-bottom: 1px solid var(--rule) }
-    .masthead p { margin: 0; color: var(--muted); font-size: 15px }
-    .masthead nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; font-size: 14px }
-    .generator { display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, .75fr); gap: 48px; align-items: start; padding: 40px 0 }
-    .preview { margin: 0; min-width: 0; display: grid; justify-items: center }
-    .portrait { position: relative; width: min(100%, 304px); aspect-ratio: 1170 / 2532; overflow: hidden; border-radius: 22px; background: #222820; box-shadow: 0 0 0 1px #222820; isolation: isolate }
-    canvas { display: block; width: 100%; height: auto }
-    .clock { position: absolute; top: 8%; width: 100%; text-align: center; color: #fffaf1; font-variant-numeric: tabular-nums; pointer-events: none }
-    .clock small { display: block; font-size: 11px }
-    .clock strong { font-weight: 400; font-size: clamp(34px, 11vw, 48px); line-height: 1.15 }
-    .preview figcaption { margin-top: 12px; color: var(--muted); font-size: 13px; text-align: center }
-    #custom {padding:12px 0;border-block:1px solid var(--rule);min-width:0}
-    .generator > div {min-width:0}
-    #custom summary {cursor:pointer;font-weight:600}
-    #custom label {display:block;margin:16px 0 4px}
-    #custom input,#custom select {display:block;width:100%;min-width:0;font:inherit;color:inherit;background:white;border:1px solid #938b7c;border-radius:4px;padding:10px;margin-bottom:8px}
-    #custom small {display:block;margin:8px 0;color:var(--muted)}
-    #custom button {margin:8px 0}
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 12px }
-    .action { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--rule); border-radius: 5px; padding: 10px 15px; background: transparent; color: var(--ink); font: 600 14px/1.3 var(--sans); text-decoration: none; text-align: center; cursor: pointer }
-    .primary { background: var(--ink); border-color: var(--ink); color: var(--paper) }
-    .action[disabled], .action[aria-disabled=true] { opacity: .48; cursor: default }
-    .action:hover:not([disabled]):not([aria-disabled=true]) { text-decoration: underline }
-    .status { min-height: 24px; color: var(--muted); font-size: 13px }
-    .info { border-top: 1px solid var(--rule); margin-top: 20px; padding-top: 14px; font-size: 14px }
-    .info p { margin-bottom: 8px }
-    .info a { display: inline-block; margin-right: 14px }
-    .guide { border-top: 1px solid var(--rule); padding: 32px 0 12px }
-    .guide ol { padding-left: 1.5em; margin: 14px 0 16px }
-    .guide li + li { margin-top: 8px }
-    details { border-top: 1px solid var(--rule); margin-top: 24px; padding-top: 12px }
-    summary { width: fit-content; font-weight: 600; cursor: pointer }
-    details p { margin-top: 12px }
-    .daily { display: grid; grid-template-columns: repeat(auto-fit, minmax(68px, 1fr)); gap: 8px; list-style: none; padding: 0; margin: 16px 0 }
-    .daily a { display: block }
-    .daily img { display: block; width: 100%; aspect-ratio: 1170/2532; object-fit: cover; background: #20231f; border-radius: 4px }
-    .daily span { display: block; font-size: 12px; margin-top: 2px; text-align: center }
-    footer { border-top: 1px solid var(--rule); margin-top: 20px; padding-top: 16px; color: var(--muted); font-size: 13px }
-    [hidden] { display: none !important }
-    @media (max-width: 700px) {
-      main { padding-top: 28px }
-      .generator { grid-template-columns: 1fr; gap: 24px; padding: 24px 0 }
-      .portrait { width: min(100%, 212px) }
-      .actions { margin-top: 14px }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 var(--sans) }
+    .wrap {
+      width: min(100%, 78rem);
+      margin-inline: auto;
+      padding-inline: max(clamp(1.125rem, 4vw, 3.75rem), env(safe-area-inset-left))
+                      max(clamp(1.125rem, 4vw, 3.75rem), env(safe-area-inset-right));
     }
+    h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: normal; line-height: 1.06; overflow-wrap: anywhere }
+    p { margin: 0; overflow-wrap: anywhere }
+    a { color: inherit; text-underline-offset: .2em }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+    [hidden] { display: none !important }
+    .site-head { border-bottom: 1px solid var(--rule) }
+    .site-head .wrap {
+      display: flex;
+      min-height: 4.5rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      column-gap: 1.25rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      white-space: nowrap;
+      color: var(--olive);
+      font: 1.625rem/1 var(--serif);
+      letter-spacing: -.055em;
+      text-decoration: none;
+    }
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 clamp(.625rem, 3.2vw, 2rem);
+      font-size: .875rem;
+    }
+    .site-nav a {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      text-decoration: none;
+    }
+    .site-nav a:hover, .site-nav a[aria-current=page] { text-decoration: underline }
+    .site-nav a[aria-current=page] { color: var(--accent); text-decoration-thickness: 2px }
+    .action {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      border: 1px solid var(--edge);
+      border-radius: .2rem;
+      padding: .62rem 1rem;
+      background: transparent;
+      color: var(--olive);
+      font: 650 .875rem/1.3 var(--sans);
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .action:not(:disabled):hover { background: var(--wash) }
+    .primary { border-color: var(--olive); background: var(--olive); color: #fffaf0 }
+    .primary:not(:disabled):hover { border-color: #3e5545; background: #3e5545 }
+    .action:disabled { opacity: .53; cursor: default }
+    .field { display: grid; min-width: 0; gap: .375rem }
+    .field label { color: var(--ink); font-size: .875rem; font-weight: 650 }
+    input, select {
+      width: 100%;
+      min-width: 0;
+      min-height: 2.75rem;
+      border: 1px solid var(--edge);
+      border-radius: .2rem;
+      padding: .5rem .65rem;
+      background: #fffdf6;
+      color: var(--ink);
+      font: inherit;
+    }
+    footer { border-top: 1px solid var(--rule); padding: 1.25rem 0 2.375rem; color: var(--muted); font-size: .875rem }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem }
+    footer .wrap > a { display: inline-flex; min-height: 2.75rem; align-items: center }
+    @media (max-width: 42rem) {
+      .site-head .wrap { min-height: 3.5rem }
+      .brand { font-size: 1.45rem }
+      .site-nav { font-size: .8125rem }
+    }
+    .generator {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+      grid-template-areas: "intro preview" "controls preview" "credit preview";
+      column-gap: clamp(2.5rem, 6vw, 6rem);
+      align-items: start;
+      padding: clamp(2.5rem, 5vw, 4.75rem) 0 clamp(3rem, 6vw, 5rem);
+    }
+    .intro { grid-area: intro; align-self: end; padding: 1.75rem 0 1.5rem }
+    .intro h1 { font-size: clamp(3.35rem, 6.3vw, 6.3rem); line-height: .96; letter-spacing: -.045em }
+    .intro h1 em { display: block; color: var(--accent); font-weight: inherit }
+    .intro p { max-width: 36ch; margin-top: 1.25rem; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.19rem) }
+    .preview { grid-area: preview; min-width: 0; margin: 0 }
+    .preview-stage {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1 / 1.09;
+      min-height: 0;
+      padding: clamp(1.25rem, 4vw, 3.6rem);
+      background: #dedfd1;
+    }
+    .portrait {
+      position: relative;
+      width: min(100%, clamp(12.5rem, 20.25vw, 16.25rem));
+      aspect-ratio: 1170 / 2532;
+      overflow: hidden;
+      isolation: isolate;
+      border: 4px solid #252b23;
+      border-radius: clamp(1.3rem, 3vw, 1.85rem);
+      background: #222820;
+      box-shadow: 0 12px 28px #252b233b;
+    }
+    canvas { display: block; width: 100%; height: auto }
+    .clock {
+      position: absolute;
+      inset: 9% 0 auto;
+      color: #fffaf1;
+      font-size: clamp(2.15rem, 4.25vw, 3.7rem);
+      font-variant-numeric: tabular-nums;
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -.045em;
+      text-align: center;
+      pointer-events: none;
+    }
+    .preview figcaption { margin-top: .65rem; color: var(--muted); font-size: .8125rem }
+    .controls { grid-area: controls; min-width: 0 }
+    .actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center }
+    .text-action { border-color: transparent; padding-inline: .5rem; text-decoration: underline }
+    .text-action[aria-pressed=true] { border-color: var(--edge); background: var(--wash) }
+    .status { margin-top: .5rem; color: var(--muted); font-size: .875rem }
+    .status:empty, #feedback:empty { display: none }
+    details { border-top: 1px solid var(--rule) }
+    summary {
+      display: flex;
+      min-height: 2.75rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      padding: .55rem 0;
+      list-style: none;
+      font-size: .9375rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    summary::-webkit-details-marker { display: none }
+    summary::after {
+      flex: 0 0 .475rem;
+      height: .475rem;
+      margin-inline-end: .275rem;
+      border: solid var(--olive);
+      border-width: 0 1.5px 1.5px 0;
+      content: '';
+      transform: translateY(-.1rem) rotate(45deg);
+    }
+    details[open] > summary::after { transform: translateY(.1rem) rotate(225deg) }
+    summary:hover { background: var(--wash) }
+    #custom { margin-top: .9rem; border-bottom: 1px solid var(--rule); scroll-margin-top: 1rem }
+    .custom-body { display: grid; gap: .85rem; padding: .4rem 0 1rem }
+    .custom-body .field { gap: .375rem }
+    .custom-body .field small, .custom-body > small, #importBox small { color: var(--muted); font-size: .8125rem }
+    #importBox { display: grid; gap: .45rem; padding: .75rem; background: var(--wash); font-size: .875rem }
+    #importBox input { font-size: .875rem }
+    #feedback { color: var(--muted); font-size: .875rem }
+    .info { grid-area: credit; align-self: start; color: var(--muted); padding-top: 1rem; font-size: .875rem }
+    #credit { color: var(--ink); font: 1.12rem/1.3 var(--serif) }
+    #credit-meta, #text-credit { margin-top: .2rem }
+    .info-links { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: .3rem }
+    .info-links a { display: inline-flex; align-items: center; min-height: 2rem }
+    .edition, .guide { border-top: 1px solid var(--rule); padding: clamp(1.65rem, 4vw, 3rem) 0 clamp(2.5rem, 5vw, 4rem) }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+    }
+    .section-heading h2, .guide h2 { font-size: clamp(2.15rem, 4.5vw, 3.7rem); letter-spacing: -.045em }
+    .section-heading p { max-width: 42ch; margin-top: .6rem; color: var(--muted) }
+    .daily {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: .75rem;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .daily a { display: block; text-decoration: none }
+    .daily a:hover span { text-decoration: underline }
+    .daily img { display: block; width: 100%; aspect-ratio: 1170 / 2532; object-fit: cover; background: #222820 }
+    .daily span {
+      display: flex;
+      min-height: 2rem;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: .75rem;
+      text-align: center;
+    }
+    .edition-links { display: flex; flex-wrap: wrap; gap: .375rem 1rem; margin-top: .75rem; font-size: .875rem }
+    .edition-links a { display: inline-flex; align-items: center; min-height: 2rem }
+    .guide ol {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem 2.5rem;
+      padding: 0;
+      margin: 1.5rem 0;
+      list-style: none;
+      counter-reset: steps;
+    }
+    .guide li { counter-increment: steps; padding-top: .5rem; border-top: 1px solid var(--rule) }
+    .guide li::before {
+      display: block;
+      margin-bottom: .35rem;
+      color: var(--accent);
+      font: 1.75rem/1.2 var(--serif);
+      content: counter(steps);
+    }
+    .guide > p, .guide details p { max-width: 70ch; color: var(--muted); font-size: .9375rem }
+    .guide details { margin-top: 1.25rem }
+    .guide details p { margin-top: .5rem }
+    @media (max-width: 58rem) {
+      .daily { grid-template-columns: repeat(6, minmax(0, 1fr)) }
+    }
+    @media (max-width: 42rem) {
+      .generator {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "intro" "preview" "controls" "credit";
+        row-gap: 0;
+        padding: 1.55rem 0 2.2rem;
+      }
+      .intro { padding: 0 0 1.25rem }
+      .intro h1 { font-size: clamp(2.9rem, 10.1vw, 4.5rem) }
+      .intro p { display: none }
+      .preview-stage { aspect-ratio: auto; padding: 1rem }
+      .portrait { width: min(100%, 11.25rem); border-width: 3px }
+      .clock { font-size: 2.4rem }
+      .controls { margin-top: .9rem }
+      .daily { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem }
+      .guide ol { grid-template-columns: minmax(0, 1fr); gap: .75rem }
+      .guide li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .5rem }
+      .guide li::before { margin: 0 }
+    }
+    #batch {scroll-margin-top:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1rem 2rem;border-top:1px solid var(--rule);padding:1.5rem 0;margin-top:1.5rem}
+    #batch h3 {font:normal 1.8rem/1.2 var(--serif);margin:0 0 .45rem}
+    #batch p {max-width:52ch;color:var(--muted);font-size:.92rem}
+    #batch label {display:block;margin-bottom:.5rem;font-size:.9rem;font-weight:650}
+    #batch-count {width:5.5rem;min-height:2.8rem;padding:.5rem;border:1px solid var(--edge);background:transparent;color:inherit;font:inherit;border-radius:.2rem}
+    #batch-reset {background:none;border:0;text-decoration:underline;text-underline-offset:.2em;color:var(--olive);padding:.7rem 0;cursor:pointer;font:inherit;font-size:.85rem}
+    #batch-reset:disabled {display:none}
   </style>
 </head>
 <body>
-  <main>
-    <header class="masthead">
-      <h1>Mot &amp; Toile</h1>
-      <p>Un mot à découvrir, un tableau à regarder.</p>
-      <nav aria-label="Catalogue">
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="./" aria-current="page">Mot &amp; Toile</a>
+      <nav class="site-nav" aria-label="Navigation principale">
         <a href="explore.html?section=mots">Vocabulaire</a>
         <a href="explore.html?section=tableaux">Tableaux</a>
+        <a href="#selection">Sélection</a>
+        <a href="#batch">Par lot</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
+  <main class="wrap">
     <section class="generator" aria-labelledby="wallpaper-title">
+      <div class="intro">
+        <h1 id="wallpaper-title">Un mot, <em>un tableau.</em></h1>
+        <p>Associe un tableau à un mot ou à une expression pour composer ton fond d’écran.</p>
+      </div>
+
       <figure class="preview">
-        <div class="portrait">
-          <canvas id="wallpaper" width="1170" height="2532" role="img" aria-label="Aperçu du fond d’écran"></canvas>
-          <div class="clock" aria-hidden="true">
-            <small>Aperçu de l’heure</small>
-            <strong>9:41</strong>
+        <div class="preview-stage">
+          <div class="portrait">
+            <canvas id="wallpaper" width="1170" height="2532" role="img" aria-label="Aperçu du fond d’écran"></canvas>
+            <div class="clock" aria-hidden="true">9:41</div>
           </div>
         </div>
-        <figcaption>L’iPhone affiche l’heure au-dessus de l’image.</figcaption>
+        <figcaption>Aperçu de l’écran verrouillé</figcaption>
       </figure>
 
-      <div>
-        <h2 id="wallpaper-title">Composer un fond d’écran</h2>
-        <p>Associe un tableau à un mot, une expression ou une maxime. Puis ajoute l’image à l’album que tu veux faire défiler sur ton iPhone.</p>
-        <details id="custom">
-          <summary>Choisir mon mot et mon tableau</summary>
-          <small>Recherche un titre, un artiste ou un mot, puis sélectionne le résultat. Laisse un choix au hasard si tu préfères.</small>
-          <label for="qword">Mot, expression ou maxime</label>
-          <input type="search" id="qword" placeholder="Par exemple, céruléen">
-          <select id="wordPick" aria-label="Choisir le mot"></select>
-          <label for="qart">Tableau ou artiste</label>
-          <input type="search" id="qart" placeholder="Par exemple, Monet">
-          <select id="artPick" aria-label="Choisir le tableau"></select>
-          <small>Les œuvres indiquées par un ✓ sont disponibles directement. Pour les autres, le musée peut demander un téléchargement manuel.</small>
-          <div id="importBox" hidden>
-            <a id="original" target="_blank" rel="noopener">Ouvrir la reproduction pour l’enregistrer</a>
-            <label for="localArt">Importer cette reproduction depuis ton appareil</label>
-            <input id="localArt" type="file" accept="image/*">
-            <small>Le fichier reste sur ton appareil.</small>
-          </div>
-          <button class="action primary" id="make" disabled>Composer mon fond</button>
-          <button class="action" id="reuse" disabled>Reprendre le duo affiché</button>
-          <p id="feedback" role="status"></p>
-        </details>
+      <div class="controls">
         <div class="actions">
           <button type="button" class="action primary" id="save" disabled>Enregistrer l’image</button>
           <button type="button" class="action" id="next" disabled>Changer de duo</button>
-          <button type="button" class="action" id="play" aria-pressed="false" disabled>Faire défiler l’aperçu</button>
+          <button type="button" class="action text-action" id="play" aria-pressed="false" disabled>Faire défiler l’aperçu</button>
         </div>
         <p class="status" id="status" role="status">Préparation du premier fond…</p>
-        <div class="info" id="info" hidden>
-          <p id="credit"></p>
-          <p id="text-credit" hidden></p>
+        <details id="custom">
+          <summary>Choisir le mot et le tableau</summary>
+          <div class="custom-body">
+            <div class="field">
+              <label for="qword">Mot, expression ou maxime</label>
+              <input type="search" id="qword" placeholder="Par exemple, céruléen" autocomplete="off">
+              <select id="wordPick" aria-label="Choisir le mot"></select>
+            </div>
+            <div class="field">
+              <label for="qart">Tableau ou artiste</label>
+              <input type="search" id="qart" placeholder="Par exemple, Monet" autocomplete="off">
+              <select id="artPick" aria-label="Choisir le tableau" aria-describedby="art-help"></select>
+              <small id="art-help">Les œuvres disponibles pour l’export sont signalées dans la liste. Un téléchargement manuel peut être nécessaire pour les autres.</small>
+            </div>
+            <div id="importBox" hidden>
+              <a id="original" target="_blank" rel="noopener">Ouvrir la reproduction pour l’enregistrer</a>
+              <label for="localArt">Importer cette reproduction depuis ton appareil</label>
+              <input id="localArt" type="file" accept="image/*" aria-describedby="import-help">
+              <small id="import-help">Le fichier reste sur ton appareil.</small>
+            </div>
+            <div class="actions">
+              <button type="button" class="action primary" id="make" disabled>Composer mon fond</button>
+              <button type="button" class="action" id="reuse" disabled>Reprendre le duo affiché</button>
+            </div>
+            <p id="feedback" role="status"></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="info" id="info" hidden>
+        <p id="credit"></p>
+        <p id="credit-meta"></p>
+        <p id="text-credit" hidden></p>
+        <div class="info-links">
           <a id="painting-source" target="_blank" rel="noopener">Voir l’œuvre</a>
           <a id="word-source" target="_blank" rel="noopener" hidden>Source du texte</a>
           <a id="word-license" target="_blank" rel="noopener" hidden>Licence du texte</a>
@@ -134,28 +357,62 @@
       </div>
     </section>
 
+    <section class="edition" id="selection" aria-labelledby="daily-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="daily-title">Sélection du jour</h2>
+          <p>La collection se renouvelle chaque matin. Ouvre un fond pour l’enregistrer ou télécharge les JPEG en lot.</p>
+        </div>
+        <div class="actions">
+          <a class="action" href="daily.zip" download>Les 20 nouveautés</a>
+          <a class="action" href="album.zip" download>Les 200 derniers fonds</a>
+        </div>
+      </div>
+      <section id="batch" aria-labelledby="batch-title">
+        <div>
+          <h3 id="batch-title">Un lot au hasard</h3>
+          <p>Chaque mot et chaque tableau apparaissent une seule fois. Ce navigateur garde en mémoire les lots téléchargés ici. La sélection accueille 20 nouveaux fonds chaque matin.</p>
+          <button type="button" id="batch-reset" disabled>Effacer l’historique des lots</button>
+        </div>
+        <div>
+          <label for="batch-count">Nombre de fonds</label>
+          <div class="actions">
+            <input id="batch-count" type="number" inputmode="numeric" min="1" max="200" value="20" required disabled>
+            <button type="button" class="action" id="batch-prepare" disabled>Préparer le lot</button>
+            <a class="action primary" id="batch-save" hidden>Télécharger le ZIP</a>
+          </div>
+          <p class="status" id="batch-stock">Chargement de la sélection…</p>
+          <p class="status" id="batch-note" role="status"></p>
+        </div>
+      </section>
+      <script type="module" src="batch.js"></script>
+      <ul class="daily" id="daily-collection" aria-label="Fonds d’écran du jour"></ul>
+      <div class="edition-links">
+        <a href="daily/sources.txt">Crédits du jour</a>
+        <a href="#iphone">Configurer le défilement sur iPhone</a>
+      </div>
+
+    </section>
+
     <section class="guide" aria-labelledby="iphone">
       <h2 id="iphone">Faire défiler les fonds sur iPhone</h2>
-      <ol>
-        <li>Enregistre plusieurs fonds dans Photos, puis ajoute-les à un album <strong>Mot &amp; Toile</strong>.</li>
-        <li>Dans <strong>Réglages → Fond d’écran → Ajouter un fond d’écran</strong>, choisis <strong>Photos aléatoires</strong> puis sélectionne l’album.</li>
-        <li>Choisis la fréquence <strong>Au verrouillage</strong> et valide. Tu peux aussi choisir un changement au toucher, toutes les heures ou tous les jours.</li>
+      <ol role="list">
+        <li><div>Enregistre plusieurs fonds dans Photos, puis ajoute-les à un album <strong>Mot &amp; Toile</strong>.</div></li>
+        <li><div>Dans <strong>Réglages</strong>, ouvre <strong>Fond d’écran</strong> puis <strong>Ajouter un fond d’écran</strong>. Choisis <strong>Photos aléatoires</strong> et sélectionne l’album.</div></li>
+        <li><div>Choisis la fréquence <strong>Au verrouillage</strong> et valide. Tu peux aussi choisir un changement au toucher, toutes les heures ou tous les jours.</div></li>
       </ol>
-      <p>Pour enregistrer une image dans Safari, utilise <strong>Enregistrer l’image</strong> dans le menu de partage. Si le navigateur la télécharge dans Fichiers, ouvre le JPEG puis partage-le vers Photos.</p>
-      <h2>Sélection du jour</h2>
-      <p>Ouvre un fond puis enregistre-le dans Photos, ou télécharge les vingt JPEG ensemble.</p>
-      <p><a class="action" href="daily.zip" download>Les 20 nouveautés</a> <a class="action" href="album.zip" download>Les 200 derniers fonds</a></p>
-      <p>La collection du site se renouvelle chaque matin. Sur iPhone, configure une fois <a href="https://github.com/adrienorue/mot-et-toile/blob/main/IPHONE.md">le raccourci d’import automatique</a>. <a href="daily/sources.txt">Crédits du jour</a></p>
-      <ul class="daily" id="daily-collection" aria-label="Fonds d’écran du jour"></ul>
-
+      <p>Dans le menu de partage de Safari, touche <strong>Enregistrer l’image</strong>. Si le JPEG est dans Fichiers, ouvre-le et partage-le vers Photos.</p>
       <details>
         <summary>Ajouter le fond du jour avec Raccourcis</summary>
         <p>Crée un raccourci avec <strong>Obtenir le contenu de l’URL</strong> puis <strong>Enregistrer dans l’album photo</strong>. Choisis l’album Mot &amp; Toile et utilise l’URL du <a href="daily.jpg" id="daily-url">JPEG du jour</a>. Une automatisation personnelle <strong>Heure de la journée</strong> peut exécuter ce raccourci chaque jour. Les fonds reçus restent dans l’album jusqu’à ce que tu les retires.</p>
+        <p><a href="https://github.com/adrienorue/mot-et-toile/blob/main/IPHONE.md">Guide du raccourci d’import automatique</a></p>
       </details>
     </section>
-
-    <footer><a href="https://github.com/adrienorue/mot-et-toile/releases" target="_blank" rel="noopener">Application Android et versions</a></footer>
   </main>
+
+  <footer>
+    <div class="wrap"><a href="https://github.com/adrienorue/mot-et-toile/releases" target="_blank" rel="noopener">Application Android et versions</a></div>
+  </footer>
   <script>
     'use strict';
 
@@ -369,7 +626,10 @@
       rows.sort((a,b)=>(art?Number(bundledArtIds.has(b.id))-Number(bundledArtIds.has(a.id)):0) || (a.term||a.title).localeCompare(b.term||b.title,'fr'));
       box.replaceChildren(new Option('Au hasard',''));
       for(const r of rows.slice(0,200).concat(rows.slice(200).filter(r=>r.id===selected))){
-        box.add(new Option(art?(bundledArtIds.has(r.id)?'✓ ':'')+r.title+' · '+r.artist:r.term,r.id));
+        const label = art
+          ? r.title + ' (' + cleanArtist(r.artist) + ')' + (bundledArtIds.has(r.id) ? ', export direct' : '')
+          : r.term;
+        box.add(new Option(label,r.id));
       }
       box.value=selected || (q && rows.length?rows[0].id:'');
       el('feedback').textContent=rows.length>200?'Affichage des 200 premiers résultats. Affine ta recherche.':rows.length+(rows.length>1?' résultats':' résultat');
@@ -422,12 +682,17 @@
         imageFile = await generateFile();
         displayed={word:word.id,art:selection.artwork.id};
         el('reuse').disabled=!catalog;
-        if(manual){el('feedback').textContent='Ton fond est prêt à enregistrer.';canvas.scrollIntoView({block:'center'})}
+        if (manual) {
+          el('feedback').textContent = 'Ton fond est prêt à enregistrer.';
+          el('save').scrollIntoView({ block: 'nearest' });
+        }
         historyIds.add(pairKey(word,selection.artwork));
         try { localStorage.setItem('duos',JSON.stringify([...historyIds])); } catch {}
-        const credits = cleanArtist(selection.artwork.artist) + ' · ' + selection.artwork.title;
-        canvas.setAttribute('aria-label', word.term + '. ' + word.definition + ' ' + credits + '.');
-        document.querySelector('#credit').textContent = credits + (selection.artwork.license ? ' · ' + selection.artwork.license : '');
+        const artist = cleanArtist(selection.artwork.artist);
+        const title = selection.artwork.title;
+        canvas.setAttribute('aria-label', word.term + '. ' + word.definition + ' ' + title + ', ' + artist + '.');
+        el('credit').textContent = title;
+        el('credit-meta').textContent = [artist, selection.artwork.license].filter(Boolean).join(', ');
         const textCredit = document.querySelector('#text-credit');
         textCredit.hidden = !word.attribution;
         textCredit.textContent = word.attribution || '';

@@ -3,109 +3,274 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f0e7">
+  <meta name="theme-color" content="#f7f4ec">
   <meta name="description" content="Parcours les mots, les expressions et les tableaux du catalogue Mot & Toile.">
   <title>Le catalogue — Mot &amp; Toile</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f5f0e7;
-      --ink: #25332b;
-      --muted: #545d4d;
-      --rule: #cec4b3;
+      --paper: #f7f4ec;
+      --ink: #242d23;
+      --muted: #565e50;
+      --rule: #cecbbd;
+      --edge: #8b8e7d;
+      --olive: #293d32;
+      --accent: #874630;
+      --wash: #ebe8dd;
       --serif: Georgia, 'Times New Roman', serif;
       --sans: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     }
     * { box-sizing: border-box }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--sans) }
-    main { max-width: 1056px; margin: auto; padding: 48px max(24px, env(safe-area-inset-right)) 48px max(24px, env(safe-area-inset-left)) }
-    h1, h2, h3 { font-family: var(--serif); font-weight: normal; line-height: 1.1 }
-    h1 { margin: 24px 0 20px; font-size: clamp(42px, 7vw, 72px); letter-spacing: -.05em }
-    h2 { margin: 0 0 12px; font-size: clamp(32px, 5vw, 60px); letter-spacing: -.045em; overflow-wrap: anywhere }
-    h3 { margin: 0 0 5px; font-size: 24px; letter-spacing: -.025em; overflow-wrap: anywhere }
-    p { margin: 0 0 8px }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 var(--sans) }
+    .wrap {
+      width: min(100%, 78rem);
+      margin-inline: auto;
+      padding-inline: max(clamp(1.125rem, 4vw, 3.75rem), env(safe-area-inset-left))
+                      max(clamp(1.125rem, 4vw, 3.75rem), env(safe-area-inset-right));
+    }
+    h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: normal; line-height: 1.06; overflow-wrap: anywhere }
+    p { margin: 0; overflow-wrap: anywhere }
     a { color: inherit; text-underline-offset: .2em }
-    :focus-visible { outline: 2px solid #996527; outline-offset: 4px }
-    nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5em 1.25em; font-size: 14px }
-    nav [aria-current=page] { font-weight: 650; text-decoration-thickness: .14em }
-    .tools { margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px }
-    .field { display: grid; flex: 1 1 180px; gap: 4px }
-    .field label { font-size: 14px; font-weight: 650 }
-    .action, input, select {
-      min-height: 44px;
-      border: 1px solid var(--rule);
-      border-radius: 5px;
-      padding: 10px 12px;
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+    [hidden] { display: none !important }
+    .site-head { border-bottom: 1px solid var(--rule) }
+    .site-head .wrap {
+      display: flex;
+      min-height: 4.5rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      column-gap: 1.25rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      white-space: nowrap;
+      color: var(--olive);
+      font: 1.625rem/1 var(--serif);
+      letter-spacing: -.055em;
+      text-decoration: none;
+    }
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 clamp(.625rem, 3.2vw, 2rem);
+      font-size: .875rem;
+    }
+    .site-nav a {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      text-decoration: none;
+    }
+    .site-nav a:hover, .site-nav a[aria-current=page] { text-decoration: underline }
+    .site-nav a[aria-current=page] { color: var(--accent); text-decoration-thickness: 2px }
+    .action {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      border: 1px solid var(--edge);
+      border-radius: .2rem;
+      padding: .62rem 1rem;
       background: transparent;
+      color: var(--olive);
+      font: 650 .875rem/1.3 var(--sans);
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .action:not(:disabled):hover { background: var(--wash) }
+    .primary { border-color: var(--olive); background: var(--olive); color: #fffaf0 }
+    .primary:not(:disabled):hover { border-color: #3e5545; background: #3e5545 }
+    .action:disabled { opacity: .53; cursor: default }
+    .field { display: grid; min-width: 0; gap: .375rem }
+    .field label { color: var(--ink); font-size: .875rem; font-weight: 650 }
+    input, select {
+      width: 100%;
+      min-width: 0;
+      min-height: 2.75rem;
+      border: 1px solid var(--edge);
+      border-radius: .2rem;
+      padding: .5rem .65rem;
+      background: #fffdf6;
       color: var(--ink);
       font: inherit;
     }
-    input, select { width: 100% }
-    .action { display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer }
-    .action:hover:not(:disabled) { text-decoration: underline }
-    .action:disabled { opacity: .48; cursor: default }
-    .primary { background: var(--ink); border-color: var(--ink); color: var(--paper) }
-    .meta { color: var(--muted); font-size: 14px }
-    #status { min-height: 24px }
-    .results { list-style: none; margin: 12px 0 0; padding: 0 }
-    .results.words { border-top: 1px solid var(--rule) }
+    footer { border-top: 1px solid var(--rule); padding: 1.25rem 0 2.375rem; color: var(--muted); font-size: .875rem }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem }
+    footer .wrap > a { display: inline-flex; min-height: 2.75rem; align-items: center }
+    @media (max-width: 42rem) {
+      .site-head .wrap { min-height: 3.5rem }
+      .brand { font-size: 1.45rem }
+      .site-nav { font-size: .8125rem }
+    }
+    .catalogue-head { padding: clamp(2.15rem, 5vw, 4.1rem) 0 clamp(1.45rem, 3vw, 2.4rem) }
+    .catalogue-head h1 {
+      font-size: clamp(3rem, 7.3vw, 6.8rem);
+      line-height: .96;
+      letter-spacing: -.045em;
+    }
+    .catalogue-head p { max-width: 60ch; margin-top: .9rem; color: var(--muted) }
+    .has-detail .catalogue-head {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      padding: 0;
+      white-space: nowrap;
+    }
+    .catalogue { padding-bottom: clamp(2.5rem, 6vw, 5rem) }
+    .tools {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .55fr) auto;
+      align-items: end;
+      gap: .75rem;
+    }
+    .meta { color: var(--muted); font-size: .875rem }
+    #status { min-height: 1.375rem; margin: .85rem 0 1.05rem }
+    .results { list-style: none; margin: 0; padding: 0 }
+    .results > li { min-width: 0 }
+    .item-link { display: block; color: inherit; text-decoration: none }
+    .item-link:hover .item-title { text-decoration: underline; text-decoration-thickness: 1px }
+    .item-title { font-size: clamp(1.35rem, 2.2vw, 1.95rem); letter-spacing: -.03em }
+    .words { border-top: 1px solid var(--rule) }
     .words li { border-bottom: 1px solid var(--rule) }
-    .words li a { display: block; padding: 15px 0 }
-    .item-link { text-decoration: none }
-    .item-link:hover h3 { text-decoration: underline }
-    .word-summary { margin-top: 4px }
-    .results.paintings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 20px 14px }
-    .paintings .item-link { display: block }
-    .paintings h3 { margin: 8px 0 3px; font-size: 21px }
-    .thumbnail { display: grid; place-items: center; aspect-ratio: 4 / 3; background: #e7dfd1 }
-    .thumbnail img { width: 100%; height: 100%; object-fit: contain; display: block }
-    .thumbnail span { display: none; padding: 8px; text-align: center }
-    .thumbnail.unavailable span { display: block }
-    .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px }
-    .pagination p { margin: 0; }
-    .feature { margin: 24px 0 36px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 26px 0 }
-    .feature img { display: block; max-width: 100%; max-height: 65vh; margin: 0 auto 20px }
-    .definition { font: 24px/1.38 var(--serif); margin: 16px 0 }
-    .example { border-left: 1px solid var(--rule); margin: 14px 0; padding-left: 12px }
-    .feature .links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 18px }
-    footer { border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 16px; color: var(--muted); font-size: 13px }
-    [hidden] { display: none !important }
-    @media (max-width: 600px) {
-      main { padding-top: 24px }
-      .results.paintings { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-      .paintings h3 { font-size: 18px }
+    .words .item-link {
+      display: grid;
+      grid-template-columns: minmax(0, .42fr) minmax(0, .58fr);
+      gap: .375rem 1.75rem;
+      align-items: baseline;
+      padding: 1.05rem .45rem;
+    }
+    .words .item-link:hover { background: var(--wash) }
+    .word-summary { max-width: 65ch }
+    .item-caption .meta { margin-top: .25rem }
+    .paintings {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.9rem clamp(.75rem, 2vw, 1.5rem);
+    }
+    .paintings .item-title { margin-top: .65rem; font-size: clamp(1.2rem, 2.15vw, 1.65rem) }
+    .thumbnail, .art-frame {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      place-items: center;
+      background: #e8e4d8;
+    }
+    .thumbnail { aspect-ratio: 4 / 3; padding: clamp(.35rem, 1.25vw, 1rem) }
+    .thumbnail img { width: 100%; height: 100%; min-height: 0; object-fit: contain; display: block }
+    .image-fallback { display: none; padding: .5rem; overflow-wrap: anywhere; text-align: center }
+    .unavailable .image-fallback { display: block }
+    .painting-meta { display: flex; flex-wrap: wrap; column-gap: .625rem; margin-top: .25rem }
+    .painting-meta .artist { flex-basis: 100%; color: var(--ink) }
+    .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .85rem; margin-top: 1.5rem }
+    .feature { margin: clamp(1.5rem, 4vw, 3rem) 0 clamp(1.65rem, 4vw, 3rem) }
+    .feature .back {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      color: var(--accent);
+      font-size: .875rem;
+    }
+    .feature-content {
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(.65rem, 2vw, 1.35rem) 0 clamp(1.5rem, 4vw, 3.25rem);
+    }
+    .feature-title { font-size: clamp(2.45rem, 6.3vw, 5.5rem); letter-spacing: -.045em }
+    .feature-title + .meta { margin-top: .5rem }
+    .feature-painting .feature-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+      grid-template-areas: "image notes";
+      align-items: center;
+      column-gap: clamp(1.5rem, 4vw, 3.75rem);
+    }
+    .feature-painting .art-frame {
+      grid-area: image;
+      min-height: 10rem;
+      padding: clamp(.75rem, 3vw, 2.2rem);
+    }
+    .art-frame img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-height: 65vh;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    .feature-painting .feature-notes { grid-area: notes }
+    .feature-painting .feature-title { font-size: clamp(2.15rem, 4.35vw, 4.3rem) }
+    .definition { max-width: 46ch; margin: 1.15rem 0; font: clamp(1.25rem, 2.5vw, 1.75rem)/1.4 var(--serif) }
+    .example { max-width: 62ch; border-left: 2px solid var(--rule); margin: 0 0 1rem; padding-left: .85rem }
+    .feature .links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .95rem; margin-top: 1.2rem }
+    .feature .links a { display: inline-flex; min-height: 2.75rem; align-items: center; font-size: .875rem }
+    @media (max-width: 54rem) {
+      .paintings { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+    }
+    @media (max-width: 42rem) {
+      .tools { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) }
+      .tools .field:first-child { grid-column: 1 / -1 }
+      .paintings { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem .7rem }
+      .words .item-link { grid-template-columns: minmax(0, 1fr); gap: .4rem; padding: .85rem .25rem }
+      .feature-painting .feature-content {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "notes" "image";
+        row-gap: 1rem;
+      }
+    }
+    @media (max-width: 24rem) {
+      .tools { grid-template-columns: minmax(0, 1fr) }
+      .tools .action { justify-self: start }
     }
   </style>
 </head>
 <body>
-  <main>
-    <nav aria-label="Navigation">
-      <a href="./">Mot &amp; Toile</a>
-      <a id="words-link" href="?section=mots">Vocabulaire</a>
-      <a id="paintings-link" href="?section=tableaux">Tableaux</a>
-    </nav>
-    <h1 id="page-title">Vocabulaire</h1>
-    <section class="feature" id="detail" aria-label="Fiche" hidden></section>
-    <div class="tools" aria-label="Filtrer les résultats">
-      <div class="field">
-        <label for="query">Rechercher</label>
-        <input id="query" type="search" autocomplete="off" disabled>
-      </div>
-      <div class="field">
-        <label id="filter-label" for="filter">Type d’entrée</label>
-        <select id="filter" disabled><option value="">Tous les types</option></select>
-      </div>
-      <button class="action" id="random" type="button" disabled>Découvrir au hasard</button>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="./">Mot &amp; Toile</a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a id="words-link" href="?section=mots">Vocabulaire</a>
+        <a id="paintings-link" href="?section=tableaux">Tableaux</a>
+        <a href="./#selection">Sélection</a>
+        <a href="./#batch">Par lot</a>
+      </nav>
     </div>
-    <p id="status" class="meta" role="status">Chargement du catalogue…</p>
-    <ul class="results" id="results"></ul>
-    <nav class="pagination" id="pagination" aria-label="Pagination" hidden>
-      <button class="action" type="button" id="previous">Précédent</button>
-      <p class="meta" id="page"></p>
-      <button class="action" type="button" id="next">Suivant</button>
-    </nav>
-    <footer><a href="./">Revenir au générateur de fonds d’écran</a></footer>
+  </header>
+
+  <main class="wrap" id="catalogue-main">
+    <div class="catalogue-head">
+      <h1 id="page-title">Vocabulaire</h1>
+    </div>
+    <section class="feature" id="detail" aria-labelledby="detail-title" hidden></section>
+    <div class="catalogue">
+      <div class="tools" role="group" aria-label="Filtrer les résultats">
+        <div class="field">
+          <label for="query">Rechercher</label>
+          <input id="query" type="search" autocomplete="off" disabled>
+        </div>
+        <div class="field">
+          <label id="filter-label" for="filter">Type d’entrée</label>
+          <select id="filter" disabled><option value="">Tous les types</option></select>
+        </div>
+        <button class="action" id="random" type="button" disabled>Découvrir au hasard</button>
+      </div>
+      <p id="status" class="meta" role="status">Chargement du catalogue…</p>
+      <ul class="results" id="results" role="list"></ul>
+      <nav class="pagination" id="pagination" aria-label="Pagination" hidden>
+        <button class="action" type="button" id="previous">Précédent</button>
+        <p class="meta" id="page"></p>
+        <button class="action" type="button" id="next">Suivant</button>
+      </nav>
+    </div>
   </main>
+
+  <footer>
+    <div class="wrap"><a href="./">Composer un fond d’écran</a></div>
+  </footer>
   <script>
     'use strict';
 
@@ -118,6 +283,7 @@
     const collator = new Intl.Collator('fr', { sensitivity: 'base', numeric: true });
     const number = new Intl.NumberFormat('fr');
     const get = id => document.getElementById(id);
+    const detail = get('detail');
     const status = get('status');
     const results = get('results');
     const query = get('query');
@@ -188,9 +354,11 @@
       const image = element('img');
       image.alt = isThumbnail ? '' : item.label;
       image.loading = isThumbnail ? 'lazy' : 'eager';
-      const fallback = localArt.has(item.id)
+      const local = localArt.has(item.id)
         ? repository + 'app/src/main/assets/artworks/' + item.id + '.webp'
         : null;
+      const remote = secureUrl(item.imageUrl);
+      const [url, fallback] = isThumbnail ? [local || remote, local && remote] : [remote || local, remote && local];
       image.addEventListener('error', () => {
         if (fallback && image.src !== fallback) {
           image.src = fallback;
@@ -199,49 +367,72 @@
           image.parentElement?.classList.add('unavailable');
         }
       });
-      const url = secureUrl(item.imageUrl) || fallback;
       if (url) image.src = url;
       else image.hidden = true;
       return image;
+    }
+
+    function paintingFrame(item, isThumbnail) {
+      const frame = element('div', '', isThumbnail ? 'thumbnail' : 'art-frame');
+      const image = paintingImage(item, isThumbnail);
+      frame.append(image, element('span', 'Image indisponible', 'image-fallback meta'));
+      frame.classList.toggle('unavailable', image.hidden);
+      return frame;
+    }
+
+    function itemMetadata(item) {
+      if (!paintings) return element('p', item.subtitle, 'meta');
+      const metadata = element('div', '', 'painting-meta meta');
+      metadata.append(element('span', item.artistName, 'artist'));
+      if (item.date) metadata.append(element('span', item.date));
+      if (item.license) metadata.append(element('span', item.license));
+      return metadata;
     }
 
     function resultCard(item) {
       const li = element('li');
       const link = element('a', '', 'item-link');
       link.href = detailHref(item.id);
-      if (paintings) {
-        const frame = element('div', '', 'thumbnail');
-        frame.append(paintingImage(item, true), element('span', 'Image indisponible', 'meta'));
-        link.append(frame);
-      }
-      link.append(element('h3', item.label), element('p', item.subtitle, 'meta'));
+      if (paintings) link.append(paintingFrame(item, true));
+      const caption = element('div', '', 'item-caption');
+      caption.append(element(detail.hidden ? 'h2' : 'h3', item.label, 'item-title'), itemMetadata(item));
+      link.append(caption);
       if (!paintings) link.append(element('p', item.definition, 'word-summary'));
       li.append(link);
       return li;
     }
 
     function openDetail(item) {
-      const detail = get('detail');
-      detail.replaceChildren();
-      detail.append(element('h2', item.label), element('p', item.subtitle, 'meta'));
-      if (paintings) {
-        detail.append(paintingImage(item, false));
-      } else {
-        detail.append(element('p', item.definition, 'definition'));
-        if (item.example) detail.append(element('p', item.example, 'example'));
+      const back = element('a', paintings ? 'Tous les tableaux' : 'Tout le vocabulaire', 'back');
+      back.href = '?' + new URLSearchParams({ section });
+      const content = element('div', '', 'feature-content');
+      const notes = element('div', '', 'feature-notes');
+      const title = element('h2', item.label, 'feature-title');
+      title.id = 'detail-title';
+      notes.append(title, itemMetadata(item));
+
+      if (!paintings) {
+        notes.append(element('p', item.definition, 'definition'));
+        if (item.example) notes.append(element('p', item.example, 'example'));
         if (item.attribution) {
-          const note = item.attribution + (item.license ? ' · ' + item.license : '') + (item.adapted ? ' · adaptation' : '');
-          detail.append(element('p', note, 'meta'));
+          const note = [item.attribution, item.license, item.adapted ? 'adaptation' : ''].filter(Boolean).join(', ');
+          notes.append(element('p', note, 'meta'));
         }
       }
+
       const links = element('div', '', 'links');
       const use = element('a', 'Utiliser sur un fond d’écran', 'action primary');
       use.href = './?' + new URLSearchParams({ [paintings ? 'art' : 'word']: item.id });
       links.append(use);
       addSource(links, paintings ? 'Voir l’œuvre au musée' : 'Source du texte', item.sourceUrl);
       if (!paintings) addSource(links, 'Licence du texte', item.licenseUrl);
-      detail.append(links);
+      notes.append(links);
+      content.append(notes);
+      if (paintings) content.append(paintingFrame(item, false));
+      detail.classList.toggle('feature-painting', paintings);
+      detail.replaceChildren(back, content);
       detail.hidden = false;
+      get('catalogue-main').classList.add('has-detail');
     }
 
     function render() {
@@ -295,13 +486,13 @@
       const data = await response.json();
       const items = paintings ? data.artworks : data.words;
       return items.filter(item => item.id && (paintings ? item.title : item.term && item.definition)).map(item => {
-        const artist = paintings ? cleanArtist(item.artist) : '';
+        const artistName = paintings ? cleanArtist(item.artist) : '';
         const label = paintings ? item.title : item.term;
-        const subtitle = paintings
-          ? [artist, item.date, item.license].filter(Boolean).join(' · ')
-          : item.kind || 'Vocabulaire';
-        const group = paintings ? artist : typeLabel(item.kind);
-        return { ...item, label, subtitle, group, index: normalize([label, subtitle, item.definition, item.example, group].filter(Boolean).join(' ')) };
+        const subtitle = item.kind || 'Vocabulaire';
+        const group = paintings ? artistName : typeLabel(item.kind);
+        const metadata = paintings ? [artistName, item.date, item.license] : [subtitle, item.definition, item.example];
+        const index = normalize([label, ...metadata, group].filter(Boolean).join(' '));
+        return { ...item, artistName, label, subtitle, group, index };
       }).sort((a, b) => collator.compare(a.label, b.label));
     }
 
