@@ -3,7 +3,7 @@
     "id": "fr-9f361c37fdc62f8b",
     "term": "céruléen",
     "kind": "adjectif",
-    "definition": "D’un bleu clair, semblable à celui d’un ciel dégagé.",
+    "definition": "D’un bleu clair qui rappelle le ciel.",
     "example": "Une lueur céruléenne ourlait déjà les montagnes."
   },
   {
@@ -43,7 +43,7 @@
     "id": "fr-b54fde99265b78c3",
     "term": "accort",
     "kind": "adjectif",
-    "definition": "Qui accueille les autres avec une aisance aimable."
+    "definition": "Qui se montre aimable et avenant dans ses manières."
   },
   {
     "id": "fr-a3f75cc376743287",
@@ -267,7 +267,7 @@
     "id": "fr-ee0891e35eef6e1a",
     "term": "atrabilaire",
     "kind": "adjectif",
-    "definition": "D’un caractère sombre, irritable et enclin à la mauvaise humeur.",
+    "definition": "D’un tempérament irritable, volontiers porté à la mauvaise humeur.",
     "example": "Le concierge atrabilaire supportait mal les rires dans l’escalier."
   },
   {
@@ -366,8 +366,8 @@
   {
     "id": "fr-bd1fabb6f00dd17a",
     "term": "béjaune",
-    "kind": "nom masculin",
-    "definition": "Débutant qui manque encore d’expérience."
+    "kind": "nom masculin · vieilli",
+    "definition": "Jeune personne naïve et inexpérimentée."
   },
   {
     "id": "fr-e06a57ceebc578e2",
@@ -1471,8 +1471,8 @@
   {
     "id": "fr-16f2163913bd030b",
     "term": "heur",
-    "kind": "nom masculin",
-    "definition": "Chance favorable, surtout dans « avoir l’heur de »."
+    "kind": "nom masculin · littéraire",
+    "definition": "Bonne fortune, chance favorable."
   },
   {
     "id": "fr-a1162c1588dc9ad9",
@@ -2095,8 +2095,8 @@
   {
     "id": "fr-c242afc7b65d6393",
     "term": "obombrer",
-    "kind": "verbe",
-    "definition": "Couvrir d’ombre ou rendre moins visible."
+    "kind": "verbe · littéraire",
+    "definition": "Couvrir de son ombre ou, au figuré, obscurcir."
   },
   {
     "id": "fr-96155882e9e6e213",
@@ -3006,7 +3006,7 @@
     "id": "fr-8eba9c7b29a95ea9",
     "term": "sinécure",
     "kind": "nom féminin",
-    "definition": "Emploi qui assure un revenu en demandant très peu de travail."
+    "definition": "Emploi rémunéré qui demande très peu de travail."
   },
   {
     "id": "fr-bd03e92e719a9b76",
@@ -3347,7 +3347,7 @@
     "id": "fr-85e5f22109dea36d",
     "term": "truchement",
     "kind": "nom masculin",
-    "definition": "Intermédiaire par lequel on agit, communique ou obtient quelque chose.",
+    "definition": "Personne ou moyen par lequel on exprime une idée ou accomplit une action.",
     "example": "Ils se parlèrent par le truchement d’une interprète."
   },
   {
@@ -3803,7 +3803,7 @@
     "id": "fr-10a421f07192f959",
     "term": "à l’envi",
     "kind": "locution adverbiale",
-    "definition": "En rivalisant les uns avec les autres pour faire davantage.",
+    "definition": "En rivalisant les uns avec les autres pour se surpasser.",
     "example": "Chacun louait à l’envi la douceur du soir."
   },
   {
@@ -3847,7 +3847,7 @@
     "id": "fr-59ca0ed20436e5df",
     "term": "à mots couverts",
     "kind": "locution adverbiale",
-    "definition": "Par allusions, en évitant les termes trop explicites."
+    "definition": "En laissant deviner ce que l’on préfère taire."
   },
   {
     "id": "fr-65daafb476030736",
@@ -3883,7 +3883,7 @@
     "id": "fr-002e9a226a78a479",
     "term": "à qui mieux mieux",
     "kind": "locution adverbiale",
-    "definition": "En cherchant chacun à en faire davantage que les autres."
+    "definition": "En rivalisant pour faire mieux que les autres."
   },
   {
     "id": "fr-7e23a2200348f078",
@@ -4199,7 +4199,7 @@
     "id": "fr-9d595256680f635c",
     "term": "en tapinois",
     "kind": "locution adverbiale",
-    "definition": "En se cachant et en attendant le moment opportun pour agir."
+    "definition": "En cachette, en prenant soin de passer inaperçu."
   },
   {
     "id": "fr-f0185c27afd71639",
@@ -4830,7 +4830,7 @@
     "id": "fr-6dc0aba73869849a",
     "term": "sans coup férir",
     "kind": "locution adverbiale",
-    "definition": "Sans avoir à livrer combat, ou sans rencontrer de résistance.",
+    "definition": "Sans avoir à combattre ni rencontrer de résistance.",
     "example": "Les négociateurs obtinrent cet accord sans coup férir."
   },
   {
@@ -5149,8 +5149,8 @@
   {
     "id": "fr-166a25bb898125c4",
     "term": "à fleurets mouchetés",
-    "kind": "expression",
-    "definition": "Avec une retenue qui laisse deviner la vivacité du désaccord."
+    "kind": "locution adverbiale",
+    "definition": "En s’affrontant avec retenue, sans porter de coups ouvertement blessants."
   },
   {
     "id": "fr-b9b87439f32e56a9",
@@ -5438,8 +5438,8 @@
   {
     "id": "fr-cec7e82f4d6eedf6",
     "term": "par-devers soi",
-    "kind": "expression",
-    "definition": "Auprès de soi, en sa possession."
+    "kind": "locution",
+    "definition": "Auprès de soi, en sa possession ou, au figuré, dans le secret de sa pensée."
   },
   {
     "id": "fr-0103854cae862d13",
@@ -5556,5 +5556,413 @@
     "term": "lustrine",
     "kind": "nom féminin",
     "definition": "Étoffe légère dont l’une des faces présente un aspect brillant."
+  },
+  {
+    "id": "fr-b81b797d4c2221b1",
+    "term": "Tant s’en faut",
+    "kind": "locution",
+    "definition": "Loin de là. Marque une forte opposition à ce qui vient d’être dit.",
+    "example": "Avons-nous gagné ? Tant s’en faut !"
+  },
+  {
+    "id": "fr-1fe2576692a0a40e",
+    "term": "Que Dieu m’en garde !",
+    "kind": "exclamation",
+    "definition": "Formule pour repousser avec force une idée ou une éventualité que l’on redoute.",
+    "example": "Le trahir ? Que Dieu m’en garde !"
+  },
+  {
+    "id": "fr-2469b1714746b28c",
+    "term": "Écume tes jours et tu auras un océan",
+    "kind": "formule poétique",
+    "definition": "On peut y lire une invitation à recueillir les petits moments dont se compose une vie."
+  },
+  {
+    "id": "fr-b918da1a7abbb458",
+    "term": "Tant va la cruche à l’eau qu’à la fin elle se casse",
+    "kind": "proverbe",
+    "definition": "À force de s’exposer au même danger, on finit par en subir les conséquences."
+  },
+  {
+    "id": "fr-24afba7f9dfdcb1b",
+    "term": "La confiance est silencieuse, l’insécurité est bruyante",
+    "kind": "maxime",
+    "definition": "L’assurance peut se passer de démonstrations. Le besoin de s’imposer peut trahir un doute."
+  },
+  {
+    "id": "fr-905dba7ff20518b0",
+    "term": "Et patin et couffin",
+    "kind": "expression familière",
+    "definition": "Et ainsi de suite. Abrège une énumération que l’on juge fastidieuse.",
+    "example": "Il fallait prévenir tout le monde, réserver une salle, et patin et couffin…"
+  },
+  {
+    "id": "fr-9f2cffc7d12b273c",
+    "term": "Avoir maille à partir avec quelqu’un",
+    "kind": "locution verbale",
+    "definition": "Avoir un différend, une querelle avec quelqu’un."
+  },
+  {
+    "id": "fr-1d2642929d7c7c5b",
+    "term": "Tout part à vau-l’eau",
+    "kind": "expression",
+    "definition": "Tout se dégrade et semble aller à sa perte."
+  },
+  {
+    "id": "fr-dc8a03d62d333dcc",
+    "term": "Sous la férule de",
+    "kind": "locution",
+    "definition": "Sous l’autorité rigoureuse, parfois tyrannique, de quelqu’un."
+  },
+  {
+    "id": "fr-f19fd6a76bca8f60",
+    "term": "Porter ombrage à quelqu’un",
+    "kind": "locution verbale",
+    "definition": "Éveiller la jalousie ou la méfiance de quelqu’un qui se sent menacé."
+  },
+  {
+    "id": "fr-bc6579e2305df633",
+    "term": "Se départir de",
+    "kind": "verbe pronominal",
+    "definition": "Abandonner une attitude, un sentiment ou une conduite que l’on avait jusque-là."
+  },
+  {
+    "id": "fr-baf7ac658f0beaa5",
+    "term": "Forfaire à",
+    "kind": "verbe",
+    "definition": "Manquer gravement à un devoir, à sa parole ou à l’honneur."
+  },
+  {
+    "id": "fr-095adf0a9bcc2349",
+    "term": "méphitique",
+    "kind": "adjectif",
+    "definition": "Qui dégage des émanations malsaines ou une odeur infecte."
+  },
+  {
+    "id": "fr-b5c20d52182ee6b2",
+    "term": "fanal",
+    "kind": "nom masculin",
+    "definition": "Lanterne ou feu servant de repère ou de signal, notamment en mer."
+  },
+  {
+    "id": "fr-d29cf99f0b1c5f8a",
+    "term": "adelphe",
+    "kind": "nom",
+    "definition": "Frère ou sœur, sans distinction de genre."
+  },
+  {
+    "id": "fr-1fd0f9b5733dacc7",
+    "term": "godelureau",
+    "kind": "nom masculin",
+    "definition": "Jeune homme frivole et prétentieux, soucieux de plaire."
+  },
+  {
+    "id": "fr-c95304a89d90765a",
+    "term": "bévue",
+    "kind": "nom féminin",
+    "definition": "Erreur grossière commise par inadvertance."
+  },
+  {
+    "id": "fr-8e113f0a596ed16d",
+    "term": "psithurisme",
+    "kind": "nom masculin · rare",
+    "definition": "Bruissement du vent dans les feuilles."
+  },
+  {
+    "id": "fr-b742253235402c54",
+    "term": "néphophile",
+    "kind": "adjectif ou nom · rare",
+    "definition": "Qui aime les nuages et prend plaisir à les contempler."
+  },
+  {
+    "id": "fr-feb792a10cd9c789",
+    "term": "éphèbe",
+    "kind": "nom masculin",
+    "definition": "Jeune homme dont on admire la beauté juvénile."
+  },
+  {
+    "id": "fr-5e5a7605c37b7bab",
+    "term": "auréolée de",
+    "kind": "participe passé féminin",
+    "definition": "Entourée d’un éclat particulier, de gloire, de prestige ou de mystère."
+  },
+  {
+    "id": "fr-f4d1e50cb8378799",
+    "term": "bombance",
+    "kind": "nom féminin",
+    "definition": "Repas où l’on mange et boit en abondance. On dit « faire bombance »."
+  },
+  {
+    "id": "fr-651081e5ca074671",
+    "term": "Ninive et Jonas",
+    "kind": "allusion biblique",
+    "definition": "À l’annonce de la destruction de leur ville par Jonas, les habitants de Ninive se repentent et sont épargnés.",
+    "sourceUrl": "https://www.aelf.org/bible/Jon/3",
+    "example": "Le récit évoque le repentir devant une menace et la miséricorde divine."
+  },
+  {
+    "id": "fr-5446dc961b14b804",
+    "term": "lazaret",
+    "kind": "nom masculin",
+    "definition": "Établissement où l’on isolait les voyageurs ou les marchandises susceptibles de propager une maladie."
+  },
+  {
+    "id": "fr-e67e17b7bb5860b9",
+    "term": "De manière subreptice",
+    "kind": "locution adverbiale",
+    "definition": "En agissant discrètement pour échapper à l’attention d’autrui."
+  },
+  {
+    "id": "fr-bf52171033921f73",
+    "term": "suzerain",
+    "kind": "nom masculin",
+    "definition": "Dans la société féodale, seigneur auquel un vassal doit fidélité."
+  },
+  {
+    "id": "fr-f8d671cd6e0b2c58",
+    "term": "échevin",
+    "kind": "nom masculin",
+    "definition": "Magistrat ou élu chargé de certaines affaires municipales, selon le lieu et l’époque."
+  },
+  {
+    "id": "fr-17e1a362522b523e",
+    "term": "ruffian",
+    "kind": "nom masculin",
+    "definition": "Homme sans scrupules, brutal ou débauché. Le mot a aussi désigné un souteneur."
+  },
+  {
+    "id": "fr-5f233e31b7fa1b34",
+    "term": "commisération",
+    "kind": "nom féminin",
+    "definition": "Pitié que l’on éprouve devant le malheur d’autrui."
+  },
+  {
+    "id": "fr-be8a8e093d7f3a8f",
+    "term": "hetman",
+    "kind": "nom masculin",
+    "definition": "Titre porté notamment par certains chefs militaires cosaques."
+  },
+  {
+    "id": "fr-0c2538d035258159",
+    "term": "envi",
+    "kind": "nom masculin · ancien",
+    "definition": "Rivalité, émulation. Subsiste surtout dans la locution « à l’envi »."
+  },
+  {
+    "id": "fr-665c6e871ea91b43",
+    "term": "mesnie",
+    "kind": "nom féminin · ancien",
+    "definition": "Ensemble des personnes vivant dans une même maison, notamment les proches et les gens d’un seigneur."
+  },
+  {
+    "id": "fr-523d502a3a28b56f",
+    "term": "burgrave",
+    "kind": "nom masculin",
+    "definition": "Dans les pays germaniques, seigneur chargé du gouvernement d’une place forte ou d’un territoire."
+  },
+  {
+    "id": "fr-bbe8a49dffcc6406",
+    "term": "maraud",
+    "kind": "nom masculin · vieilli",
+    "definition": "Individu jugé vil ou méprisable. S’employait aussi comme injure."
+  },
+  {
+    "id": "fr-599262f0c1ee0c03",
+    "term": "courroucé",
+    "kind": "adjectif",
+    "definition": "Animé d’une vive colère."
+  },
+  {
+    "id": "fr-dfafa565967af9b6",
+    "term": "patenté",
+    "kind": "adjectif",
+    "definition": "Muni d’une patente. Par ironie, reconnu pour un travers bien établi."
+  },
+  {
+    "id": "fr-051945a27551270c",
+    "term": "bran",
+    "kind": "nom masculin · ancien",
+    "definition": "Excrément. Le mot a aussi désigné le son des céréales."
+  },
+  {
+    "id": "fr-663fe81a9fc286b1",
+    "term": "trompe-oreille",
+    "kind": "nom masculin",
+    "definition": "Illusion auditive qui fait prendre un son pour un autre."
+  },
+  {
+    "id": "fr-14f42593448bbd21",
+    "term": "gageure",
+    "kind": "nom féminin",
+    "definition": "Pari audacieux ou entreprise si difficile que sa réussite paraît improbable."
+  },
+  {
+    "id": "fr-ea3dfcaa20e9e7d9",
+    "term": "abhorrer",
+    "kind": "verbe",
+    "definition": "Éprouver une profonde aversion pour quelqu’un ou quelque chose."
+  },
+  {
+    "id": "fr-b742a9b7aac34449",
+    "term": "s’arroger",
+    "kind": "verbe pronominal",
+    "definition": "S’attribuer sans droit un pouvoir, un privilège ou une prérogative."
+  },
+  {
+    "id": "fr-0271bb3ea65e0474",
+    "term": "anfractuosité",
+    "kind": "nom féminin",
+    "definition": "Creux irrégulier et sinueux dans une surface, notamment rocheuse."
+  },
+  {
+    "id": "fr-67251ac5dea2c9fa",
+    "term": "ingénuité",
+    "kind": "nom féminin",
+    "definition": "Simplicité spontanée d’une personne qui s’exprime sans malice."
+  },
+  {
+    "id": "fr-3ede3d46487d5dbc",
+    "term": "châtré",
+    "kind": "participe passé",
+    "definition": "Castré ou, au figuré, privé de sa force expressive."
+  },
+  {
+    "id": "fr-e35f5e967c7b769b",
+    "term": "forfanterie",
+    "kind": "nom féminin",
+    "definition": "Vantardise par laquelle on cherche à impressionner."
+  },
+  {
+    "id": "fr-2b7e72e88be0156c",
+    "term": "entériné",
+    "kind": "participe passé",
+    "definition": "Confirmé ou rendu officiel par une autorité compétente."
+  },
+  {
+    "id": "fr-2b8dc171f84e4b54",
+    "term": "clabauderie",
+    "kind": "nom féminin · rare",
+    "definition": "Cri importun, protestation bruyante ou médisance tapageuse."
+  },
+  {
+    "id": "fr-2dbc091f374b3a6d",
+    "term": "cornaquer",
+    "kind": "verbe",
+    "definition": "Guider quelqu’un dans ses démarches, parfois avec une insistance excessive."
+  },
+  {
+    "id": "fr-5afc2dfa1eae8ef2",
+    "term": "ambages",
+    "kind": "nom masculin pluriel",
+    "definition": "Détours du langage. Parler sans ambages, c’est aller droit au fait."
+  },
+  {
+    "id": "fr-cdc13133de37a428",
+    "term": "séditieux",
+    "kind": "adjectif ou nom",
+    "definition": "Qui prend part à une révolte contre l’autorité ou incite à la révolte."
+  },
+  {
+    "id": "fr-b446e13fb6c631b5",
+    "term": "flagorneur",
+    "kind": "nom ou adjectif",
+    "definition": "Qui flatte bassement quelqu’un pour en obtenir une faveur."
+  },
+  {
+    "id": "fr-6a755d57f2985c25",
+    "term": "ire",
+    "kind": "nom féminin · littéraire",
+    "definition": "Colère vive, courroux."
+  },
+  {
+    "id": "fr-d338f1a045a68f70",
+    "term": "inimitié",
+    "kind": "nom féminin",
+    "definition": "Hostilité durable que l’on éprouve envers quelqu’un."
+  },
+  {
+    "id": "fr-30cefc95320acd3e",
+    "term": "magnanime",
+    "kind": "adjectif",
+    "definition": "Qui fait preuve de grandeur d’âme, notamment en se montrant généreux envers un adversaire."
+  },
+  {
+    "id": "fr-c7a23051107ca271",
+    "term": "morgue",
+    "kind": "nom féminin",
+    "definition": "Attitude hautaine qui traduit le mépris que l’on porte aux autres."
+  },
+  {
+    "id": "fr-58e17d62c0552be8",
+    "term": "péremptoire",
+    "kind": "adjectif",
+    "definition": "Qui affirme avec une assurance qui semble exclure toute discussion."
+  },
+  {
+    "id": "fr-7237e59a9b0c7159",
+    "term": "mansuétude",
+    "kind": "nom féminin",
+    "definition": "Douceur et indulgence envers une personne que l’on pourrait juger sévèrement."
+  },
+  {
+    "id": "fr-a29ea00e934a2273",
+    "term": "sempiternel",
+    "kind": "adjectif",
+    "definition": "Qui revient sans cesse, au point souvent de lasser."
+  },
+  {
+    "id": "fr-0cd4277833773a6b",
+    "term": "s’enhardir",
+    "kind": "verbe pronominal",
+    "definition": "Prendre de l’assurance jusqu’à oser ce que l’on n’osait pas auparavant."
+  },
+  {
+    "id": "fr-58ac8f4e6f11062a",
+    "term": "Avoir l’heur de plaire",
+    "kind": "locution verbale",
+    "definition": "Avoir la bonne fortune de plaire à quelqu’un. Peut se dire avec ironie.",
+    "example": "Ma réponse n’a pas eu l’heur de lui plaire."
+  },
+  {
+    "id": "fr-11043c1ae6956b6e",
+    "term": "surannée",
+    "kind": "adjectif féminin",
+    "definition": "Que le temps a démodée et qui paraît appartenir à une époque révolue."
+  },
+  {
+    "id": "fr-5af478a9d08c1a49",
+    "term": "tartuffe",
+    "kind": "nom masculin",
+    "definition": "Personne qui affiche une vertu de façade pour dissimuler ses véritables intentions."
+  },
+  {
+    "id": "fr-067f349fd122f058",
+    "term": "persiflage",
+    "kind": "nom masculin",
+    "definition": "Moquerie fine et souvent malveillante, exprimée sur un ton léger."
+  },
+  {
+    "id": "fr-8455230fb9caf571",
+    "term": "persifler",
+    "kind": "verbe",
+    "definition": "Railler quelqu’un d’un ton léger, parfois sous couvert de le complimenter."
+  },
+  {
+    "id": "fr-dadab2cbfbb3f8b8",
+    "term": "dolent",
+    "kind": "adjectif · féminin dolente",
+    "definition": "Qui éprouve de la souffrance ou la laisse paraître dans son attitude."
+  },
+  {
+    "id": "fr-6375eab6f3fbc830",
+    "term": "éluder",
+    "kind": "verbe",
+    "definition": "Éviter habilement une question, une obligation ou une difficulté."
+  },
+  {
+    "id": "fr-5e9ea322ebd9553e",
+    "term": "sourcilleux",
+    "kind": "adjectif · féminin sourcilleuse",
+    "definition": "Particulièrement exigeant sur un point et prompt à relever le moindre écart."
   }
 ]
