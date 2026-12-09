@@ -1,0 +1,5560 @@
+[
+  {
+    "id": "fr-9f361c37fdc62f8b",
+    "term": "céruléen",
+    "kind": "adjectif",
+    "definition": "D’un bleu clair, semblable à celui d’un ciel dégagé.",
+    "example": "Une lueur céruléenne ourlait déjà les montagnes."
+  },
+  {
+    "id": "fr-c8b1a1a3e6bcee86",
+    "term": "lie",
+    "kind": "nom féminin",
+    "definition": "Dépôt que le vin laisse au fond du tonneau ou de la bouteille.",
+    "example": "Le vigneron laissa la lie au fond de la carafe."
+  },
+  {
+    "id": "fr-aa062902e87185a5",
+    "term": "factieux",
+    "kind": "adjectif",
+    "definition": "Qui cherche à soulever un groupe contre le pouvoir établi."
+  },
+  {
+    "id": "fr-ff926d04864c233e",
+    "term": "faction",
+    "kind": "nom féminin",
+    "definition": "Groupe qui s’organise contre l’autorité ou lutte pour imposer ses intérêts."
+  },
+  {
+    "id": "fr-c3fc74bb194e0532",
+    "term": "à vau-l’eau",
+    "kind": "locution adverbiale",
+    "definition": "Vers la ruine ou le désordre, faute de pouvoir redresser la situation.",
+    "example": "Sans l’entente des associés, le projet partit à vau-l’eau."
+  },
+  {
+    "id": "fr-06830a7d6f67594f",
+    "term": "acédie",
+    "kind": "nom féminin",
+    "definition": "Lassitude profonde qui détourne de la prière ou, par extension, de toute activité.",
+    "example": "Dans le silence du cloître, l’acédie le gagnait chaque après-midi."
+  },
+  {
+    "id": "fr-b54fde99265b78c3",
+    "term": "accort",
+    "kind": "adjectif",
+    "definition": "Qui accueille les autres avec une aisance aimable."
+  },
+  {
+    "id": "fr-a3f75cc376743287",
+    "term": "accroire",
+    "kind": "verbe",
+    "definition": "Faire croire quelque chose de faux, surtout dans « en faire accroire »."
+  },
+  {
+    "id": "fr-ecac1fc823219a64",
+    "term": "acmé",
+    "kind": "nom féminin",
+    "definition": "Moment où un phénomène atteint sa plus grande intensité.",
+    "example": "Le tumulte atteignit son acmé à la tombée de la nuit."
+  },
+  {
+    "id": "fr-efd1841e0d575458",
+    "term": "adonc",
+    "kind": "adverbe",
+    "definition": "Alors, à ce moment-là. Un emploi ancien, souvent plaisant aujourd’hui.",
+    "example": "Adonc reprit-il sa besace et s’en alla."
+  },
+  {
+    "id": "fr-c56b9e9e19da04d0",
+    "term": "adret",
+    "kind": "nom masculin",
+    "definition": "Versant d’une vallée de montagne qui reçoit le plus de soleil.",
+    "example": "Les vignes descendaient le long de l’adret."
+  },
+  {
+    "id": "fr-04fcace5b0dab1b3",
+    "term": "affidé",
+    "kind": "nom masculin",
+    "definition": "Personne de confiance qui suit les desseins d’un autre, souvent dans une affaire suspecte."
+  },
+  {
+    "id": "fr-ae5d2ddd4ba6f2a5",
+    "term": "agélaste",
+    "kind": "adjectif",
+    "definition": "Qui ne rit jamais."
+  },
+  {
+    "id": "fr-bc54f256020adf15",
+    "term": "agreste",
+    "kind": "adjectif",
+    "definition": "Qui rappelle la campagne dans ce qu’elle a de simple ou de sauvage."
+  },
+  {
+    "id": "fr-f74bafa948941592",
+    "term": "aigre-doux",
+    "kind": "adjectif",
+    "definition": "Qui mêle une pointe d’amertume à une douceur apparente."
+  },
+  {
+    "id": "fr-bddee754c38b7452",
+    "term": "aiguail",
+    "kind": "nom masculin",
+    "definition": "Rosée déposée sur les feuilles et les brins d’herbe."
+  },
+  {
+    "id": "fr-8893ba98e3c61155",
+    "term": "alacrité",
+    "kind": "nom féminin",
+    "definition": "Entrain vif et joyeux avec lequel on agit.",
+    "example": "Elle reprit la route avec une alacrité inattendue."
+  },
+  {
+    "id": "fr-695322b1dcea6845",
+    "term": "aléa",
+    "kind": "nom masculin",
+    "definition": "Événement imprévisible susceptible de modifier le cours d’une entreprise."
+  },
+  {
+    "id": "fr-59ac99604ccb6112",
+    "term": "alérion",
+    "kind": "nom masculin",
+    "definition": "En héraldique, petit aigle représenté sans bec ni pattes."
+  },
+  {
+    "id": "fr-9d6b9ce73b0ac8f4",
+    "term": "allèchement",
+    "kind": "nom masculin",
+    "definition": "Action d’attirer quelqu’un par l’attrait d’une promesse."
+  },
+  {
+    "id": "fr-df3f0b2d999da123",
+    "term": "alliciant",
+    "kind": "adjectif",
+    "definition": "Qui attire par son charme ou sa séduction."
+  },
+  {
+    "id": "fr-a7464be6edd5b232",
+    "term": "alluvion",
+    "kind": "nom féminin",
+    "definition": "Matière déposée par un cours d’eau, comme du sable ou du limon."
+  },
+  {
+    "id": "fr-cc950c0440e0cf33",
+    "term": "aménité",
+    "kind": "nom féminin",
+    "definition": "Douceur et courtoisie dans la manière de traiter les autres.",
+    "example": "Elle répondit avec aménité, malgré la rudesse de l’accueil."
+  },
+  {
+    "id": "fr-db4e6c43b29a0cac",
+    "term": "amphigouri",
+    "kind": "nom masculin",
+    "definition": "Propos si embrouillé qu’on peine à en tirer un sens.",
+    "example": "Il fallut relire trois fois cet amphigouri pour y trouver une idée."
+  },
+  {
+    "id": "fr-7144232fddbb61c8",
+    "term": "anacoluthe",
+    "kind": "nom féminin",
+    "definition": "Rupture dans la construction grammaticale d’une phrase."
+  },
+  {
+    "id": "fr-167db001a7f65f7f",
+    "term": "anamorphose",
+    "kind": "nom féminin",
+    "definition": "Image déformée qui retrouve ses proportions depuis un point de vue précis."
+  },
+  {
+    "id": "fr-8dfd3185a0c5f62a",
+    "term": "anaphore",
+    "kind": "nom féminin",
+    "definition": "Répétition d’un même mot ou groupe de mots au début de plusieurs unités successives."
+  },
+  {
+    "id": "fr-8cca89c33a0f8310",
+    "term": "ancillaire",
+    "kind": "adjectif",
+    "definition": "Qui sert d’appui à une activité principale ou reste subordonné à celle-ci."
+  },
+  {
+    "id": "fr-7ea3b195c66b96a8",
+    "term": "anhéler",
+    "kind": "verbe",
+    "definition": "Respirer avec peine, le souffle court."
+  },
+  {
+    "id": "fr-9be4bf913b99d228",
+    "term": "antichambre",
+    "kind": "nom féminin",
+    "definition": "Pièce où l’on attend avant d’être reçu."
+  },
+  {
+    "id": "fr-8967c989383c4f08",
+    "term": "antonomase",
+    "kind": "nom féminin",
+    "definition": "Emploi d’un nom propre comme nom commun, ou d’un nom commun pour désigner une personne."
+  },
+  {
+    "id": "fr-dd98de4a96688989",
+    "term": "apagogie",
+    "kind": "nom féminin",
+    "definition": "Raisonnement qui établit une proposition en montrant que son contraire est absurde."
+  },
+  {
+    "id": "fr-b4a1ece436d9c037",
+    "term": "apocryphe",
+    "kind": "adjectif",
+    "definition": "Dont l’origine ou l’attribution est douteuse.",
+    "example": "Cette lettre apocryphe a longtemps été attribuée à la reine."
+  },
+  {
+    "id": "fr-77df1de868119a92",
+    "term": "apodictique",
+    "kind": "adjectif",
+    "definition": "Présenté comme nécessaire et excluant tout doute."
+  },
+  {
+    "id": "fr-491857f4ca76dab7",
+    "term": "apologue",
+    "kind": "nom masculin",
+    "definition": "Court récit inventé pour suggérer une leçon."
+  },
+  {
+    "id": "fr-49b8095e514cf86f",
+    "term": "apophtegme",
+    "kind": "nom masculin",
+    "definition": "Parole brève à laquelle on prête la force d’une maxime.",
+    "example": "Le vieux libraire aimait ponctuer ses conseils d’apophtegmes."
+  },
+  {
+    "id": "fr-5f18d526defdbd00",
+    "term": "aporie",
+    "kind": "nom féminin",
+    "definition": "Difficulté de raisonnement dont les termes paraissent empêcher toute solution."
+  },
+  {
+    "id": "fr-121afb9c91e51f73",
+    "term": "aposiopèse",
+    "kind": "nom féminin",
+    "definition": "Interruption volontaire d’une phrase dont la suite reste à deviner."
+  },
+  {
+    "id": "fr-02b52ac9f22f8a6d",
+    "term": "apostille",
+    "kind": "nom féminin",
+    "definition": "Note ajoutée en marge ou à la fin d’un document."
+  },
+  {
+    "id": "fr-5215394972adb8ef",
+    "term": "apparat",
+    "kind": "nom masculin",
+    "definition": "Éclat solennel déployé à l’occasion d’une cérémonie."
+  },
+  {
+    "id": "fr-32ccb93cf0c0d313",
+    "term": "aruspice",
+    "kind": "nom masculin",
+    "definition": "Dans l’Antiquité romaine, devin qui interprétait notamment les entrailles des victimes sacrifiées."
+  },
+  {
+    "id": "fr-61a8946bd9c737af",
+    "term": "ascèse",
+    "kind": "nom féminin",
+    "definition": "Discipline volontaire qui impose des privations pour atteindre un idéal."
+  },
+  {
+    "id": "fr-ee0891e35eef6e1a",
+    "term": "atrabilaire",
+    "kind": "adjectif",
+    "definition": "D’un caractère sombre, irritable et enclin à la mauvaise humeur.",
+    "example": "Le concierge atrabilaire supportait mal les rires dans l’escalier."
+  },
+  {
+    "id": "fr-35d29cffa73d6ab4",
+    "term": "aubade",
+    "kind": "nom féminin",
+    "definition": "Musique jouée au lever du jour en l’honneur de quelqu’un.",
+    "example": "Les musiciens donnèrent une aubade sous ses fenêtres."
+  },
+  {
+    "id": "fr-3081352df5bd533f",
+    "term": "aubier",
+    "kind": "nom masculin",
+    "definition": "Partie tendre du bois située entre le cœur du tronc et l’écorce."
+  },
+  {
+    "id": "fr-e3f67c1220e1b31f",
+    "term": "aubin",
+    "kind": "nom masculin",
+    "definition": "Allure irrégulière d’un cheval qui galope de l’avant et trotte de l’arrière."
+  },
+  {
+    "id": "fr-2c3790d2564e8047",
+    "term": "auroral",
+    "kind": "adjectif",
+    "definition": "Qui appartient à l’aube ou en évoque la lumière."
+  },
+  {
+    "id": "fr-e10fa11c31b21692",
+    "term": "avanie",
+    "kind": "nom féminin",
+    "definition": "Affront qui humilie publiquement celui qui le subit.",
+    "example": "Elle endura cette avanie sans hausser le ton."
+  },
+  {
+    "id": "fr-95aba34cc8388ba2",
+    "term": "azurin",
+    "kind": "adjectif",
+    "definition": "D’un bleu qui rappelle l’azur."
+  },
+  {
+    "id": "fr-fd91a42a3e591ae6",
+    "term": "badinage",
+    "kind": "nom masculin",
+    "definition": "Plaisante frivolité dans la conversation ou le comportement."
+  },
+  {
+    "id": "fr-856a65753efdc552",
+    "term": "bafouer",
+    "kind": "verbe",
+    "definition": "Traiter quelqu’un ou quelque chose avec un mépris manifeste."
+  },
+  {
+    "id": "fr-ba2281fc3b83ae84",
+    "term": "baliveau",
+    "kind": "nom masculin",
+    "definition": "Jeune arbre que l’on épargne lors de la coupe d’un taillis."
+  },
+  {
+    "id": "fr-a8dab903d878e551",
+    "term": "balourdise",
+    "kind": "nom féminin",
+    "definition": "Manque de finesse qui mène à des paroles ou à des gestes maladroits."
+  },
+  {
+    "id": "fr-8c38a33883c40a9c",
+    "term": "bambochade",
+    "kind": "nom féminin",
+    "definition": "Scène peinte qui représente avec vivacité des personnages de la vie populaire."
+  },
+  {
+    "id": "fr-c73670e240b5cf15",
+    "term": "baragouin",
+    "kind": "nom masculin",
+    "definition": "Langage qu’on comprend mal et qu’on juge grossier ou confus."
+  },
+  {
+    "id": "fr-cd46c7ed01b5a21d",
+    "term": "barbon",
+    "kind": "nom masculin",
+    "definition": "Vieillard, notamment celui qui recherche la compagnie des jeunes femmes dans les anciennes comédies."
+  },
+  {
+    "id": "fr-091bb2e223cc9301",
+    "term": "barcarolle",
+    "kind": "nom féminin",
+    "definition": "Chanson de batelier, ou composition qui rappelle le mouvement d’une barque."
+  },
+  {
+    "id": "fr-a206e846748d5b82",
+    "term": "barguigner",
+    "kind": "verbe",
+    "definition": "Hésiter longuement avant de se décider.",
+    "example": "Il barguigna toute la matinée avant d’accepter."
+  },
+  {
+    "id": "fr-bd1fabb6f00dd17a",
+    "term": "béjaune",
+    "kind": "nom masculin",
+    "definition": "Débutant qui manque encore d’expérience."
+  },
+  {
+    "id": "fr-e06a57ceebc578e2",
+    "term": "bel esprit",
+    "kind": "nom masculin",
+    "definition": "Personne qui cherche à briller par la finesse de ses propos."
+  },
+  {
+    "id": "fr-895c35fc0d5c9020",
+    "term": "belluaire",
+    "kind": "nom masculin",
+    "definition": "Dans les jeux romains, combattant opposé à des bêtes sauvages."
+  },
+  {
+    "id": "fr-bb847c3bbe943cce",
+    "term": "berlue",
+    "kind": "nom féminin",
+    "definition": "Trouble de la vue qui fait voir ce qui n’existe pas, surtout dans « avoir la berlue »."
+  },
+  {
+    "id": "fr-bfb90362c61cc04a",
+    "term": "besicles",
+    "kind": "nom féminin pluriel",
+    "definition": "Lunettes de vue, dans un registre familier ou plaisant."
+  },
+  {
+    "id": "fr-d28de6463dd3059d",
+    "term": "besogneux",
+    "kind": "adjectif",
+    "definition": "Qui vit dans le besoin ou travaille avec peine pour obtenir peu."
+  },
+  {
+    "id": "fr-4ad28d7090ec8715",
+    "term": "bibliolâtre",
+    "kind": "adjectif",
+    "definition": "Qui voue aux livres une admiration excessive."
+  },
+  {
+    "id": "fr-01c5ecce2925ce31",
+    "term": "biffure",
+    "kind": "nom féminin",
+    "definition": "Trait que l’on trace pour supprimer un passage écrit."
+  },
+  {
+    "id": "fr-981a1437ac53ddba",
+    "term": "billevesée",
+    "kind": "nom féminin",
+    "definition": "Propos frivole ou idée sans fondement.",
+    "example": "Les voyageurs prirent cette histoire de fantôme pour une billevesée."
+  },
+  {
+    "id": "fr-5a42fce595f4af2d",
+    "term": "blandice",
+    "kind": "nom féminin",
+    "definition": "Flatterie ou caresse employée pour séduire."
+  },
+  {
+    "id": "fr-c097cbfde1cfa38f",
+    "term": "blêmir",
+    "kind": "verbe",
+    "definition": "Devenir très pâle, sous l’effet d’une émotion ou d’un malaise."
+  },
+  {
+    "id": "fr-fdad9379b788f89b",
+    "term": "boisage",
+    "kind": "nom masculin",
+    "definition": "Ensemble de pièces de bois utilisées pour soutenir une excavation."
+  },
+  {
+    "id": "fr-8ce25d33a8d06a7c",
+    "term": "boréal",
+    "kind": "adjectif",
+    "definition": "Qui appartient aux régions du nord ou à l’hémisphère nord."
+  },
+  {
+    "id": "fr-facacf5115a941f6",
+    "term": "borborygme",
+    "kind": "nom masculin",
+    "definition": "Gargouillement dû aux mouvements de gaz et de liquides dans le tube digestif."
+  },
+  {
+    "id": "fr-daa6506f48c5a3bb",
+    "term": "boustrophédon",
+    "kind": "nom masculin",
+    "definition": "Écriture dont les lignes alternent de sens, comme les sillons tracés par une charrue."
+  },
+  {
+    "id": "fr-fce07324e0e72e07",
+    "term": "bribe",
+    "kind": "nom féminin",
+    "definition": "Petit fragment d’un récit, d’une conversation ou d’un souvenir."
+  },
+  {
+    "id": "fr-99f04f5f61d1f406",
+    "term": "brimborion",
+    "kind": "nom masculin",
+    "definition": "Petit objet considéré comme ayant peu de valeur."
+  },
+  {
+    "id": "fr-f4fca51a63ea2da6",
+    "term": "brocard",
+    "kind": "nom masculin",
+    "definition": "Raillerie mordante lancée contre quelqu’un."
+  },
+  {
+    "id": "fr-2dfa310ab91822d4",
+    "term": "brumaire",
+    "kind": "nom masculin",
+    "definition": "Deuxième mois du calendrier républicain, situé principalement entre fin octobre et fin novembre."
+  },
+  {
+    "id": "fr-c66af5a7927c5b39",
+    "term": "brunante",
+    "kind": "nom féminin",
+    "definition": "Moment où la lumière décline à la tombée du jour, notamment au Québec.",
+    "example": "À la brunante, les lumières s’allumaient une à une."
+  },
+  {
+    "id": "fr-fd511377affb000b",
+    "term": "bucolique",
+    "kind": "adjectif",
+    "definition": "Qui évoque une représentation paisible et idéalisée de la campagne."
+  },
+  {
+    "id": "fr-075dca269dc9339b",
+    "term": "cacochyme",
+    "kind": "adjectif",
+    "definition": "Faible et maladif, souvent en raison de l’âge.",
+    "example": "Un vieillard cacochyme montait l’escalier à petits pas."
+  },
+  {
+    "id": "fr-e8e1ce4d1de10d51",
+    "term": "caducée",
+    "kind": "nom masculin",
+    "definition": "Baguette associée à Hermès, généralement figurée avec deux serpents enlacés."
+  },
+  {
+    "id": "fr-cfba10d8f6e94585",
+    "term": "cagnard",
+    "kind": "nom masculin",
+    "definition": "Endroit abrité du vent où l’on peut profiter du soleil."
+  },
+  {
+    "id": "fr-3cb3d1f82f58fb8e",
+    "term": "calembredaine",
+    "kind": "nom féminin",
+    "definition": "Sottise ou parole extravagante que l’on ne peut prendre au sérieux."
+  },
+  {
+    "id": "fr-4f26769fd797bac1",
+    "term": "caligineux",
+    "kind": "adjectif",
+    "definition": "Assombri ou embrouillé par des vapeurs, des brumes ou des ténèbres."
+  },
+  {
+    "id": "fr-de9176e0acba7bd9",
+    "term": "callipyge",
+    "kind": "adjectif",
+    "definition": "Qui a des fesses aux formes jugées harmonieuses."
+  },
+  {
+    "id": "fr-9033984f7e1c123f",
+    "term": "camail",
+    "kind": "nom masculin",
+    "definition": "Pièce de vêtement ou d’armure couvrant les épaules et parfois le cou."
+  },
+  {
+    "id": "fr-e845e39ab8518579",
+    "term": "camouflet",
+    "kind": "nom masculin",
+    "definition": "Affront public qui blesse l’amour-propre."
+  },
+  {
+    "id": "fr-674ea1db46d5a1ba",
+    "term": "canopée",
+    "kind": "nom féminin",
+    "definition": "Étage supérieur d’une forêt formé par les cimes des arbres."
+  },
+  {
+    "id": "fr-b9604ff3c6ecc612",
+    "term": "cantabile",
+    "kind": "adverbe",
+    "definition": "Indication musicale demandant de jouer avec le caractère naturel d’un chant."
+  },
+  {
+    "id": "fr-5d6fb545f1f4dbd6",
+    "term": "caparaçon",
+    "kind": "nom masculin",
+    "definition": "Housse ornementale ou protectrice dont on couvre un cheval."
+  },
+  {
+    "id": "fr-1ad89e7090c49ab5",
+    "term": "capiteux",
+    "kind": "adjectif",
+    "definition": "Dont le parfum ou la saveur monte à la tête.",
+    "example": "Un parfum capiteux s’échappait des orangers."
+  },
+  {
+    "id": "fr-9bf8aa5288cfa3ac",
+    "term": "capricant",
+    "kind": "adjectif",
+    "definition": "Qui avance par soubresauts, avec une vivacité irrégulière."
+  },
+  {
+    "id": "fr-926e054098af2768",
+    "term": "cariatide",
+    "kind": "nom féminin",
+    "definition": "Statue de femme tenant la place d’une colonne dans un édifice."
+  },
+  {
+    "id": "fr-645b4cbd1d2e552f",
+    "term": "cassandre",
+    "kind": "nom féminin",
+    "definition": "Personne qui annonce des malheurs sans parvenir à se faire écouter."
+  },
+  {
+    "id": "fr-b0485bd41356be7a",
+    "term": "cauteleux",
+    "kind": "adjectif",
+    "definition": "D’une prudence rusée qui dissimule ses intentions."
+  },
+  {
+    "id": "fr-9aca4cc54736dad7",
+    "term": "cautère",
+    "kind": "nom masculin",
+    "definition": "Moyen de brûler un tissu du corps à des fins médicales."
+  },
+  {
+    "id": "fr-ea332ca74ebaef53",
+    "term": "caveau",
+    "kind": "nom masculin",
+    "definition": "Petite pièce souterraine, notamment destinée à des sépultures."
+  },
+  {
+    "id": "fr-3fe2966cce2f6e24",
+    "term": "cénacle",
+    "kind": "nom masculin",
+    "definition": "Cercle restreint de personnes réunies par les mêmes goûts artistiques ou les mêmes idées."
+  },
+  {
+    "id": "fr-0cc716bf635b7cbf",
+    "term": "cénobite",
+    "kind": "nom masculin",
+    "definition": "Religieux qui vit en communauté."
+  },
+  {
+    "id": "fr-96c801992575a701",
+    "term": "césure",
+    "kind": "nom féminin",
+    "definition": "Coupe à l’intérieur d’un vers ou, au figuré, interruption qui sépare deux périodes."
+  },
+  {
+    "id": "fr-6d3d0e8940db2895",
+    "term": "champlevé",
+    "kind": "adjectif",
+    "definition": "Creusé pour recevoir un autre matériau, comme de l’émail."
+  },
+  {
+    "id": "fr-508813163b89f11c",
+    "term": "chamarré",
+    "kind": "adjectif",
+    "definition": "Orné de couleurs vives et de détails voyants.",
+    "example": "Les cavaliers portaient des manteaux chamarrés."
+  },
+  {
+    "id": "fr-e7b9ca7894e6a2b3",
+    "term": "chanceler",
+    "kind": "verbe",
+    "definition": "Vaciller sur ses appuis ou commencer à perdre de sa fermeté."
+  },
+  {
+    "id": "fr-98d2aedc3c121f7a",
+    "term": "chanfrein",
+    "kind": "nom masculin",
+    "definition": "Surface oblique obtenue en abattant l’arête d’une pièce."
+  },
+  {
+    "id": "fr-dbb568611b244756",
+    "term": "chantourné",
+    "kind": "adjectif",
+    "definition": "Découpé ou façonné selon un contour courbe."
+  },
+  {
+    "id": "fr-c27310af05957f1f",
+    "term": "charivari",
+    "kind": "nom masculin",
+    "definition": "Grand vacarme produit pour troubler ou tourner en dérision."
+  },
+  {
+    "id": "fr-40bb5e5d63f29c07",
+    "term": "chassie",
+    "kind": "nom féminin",
+    "definition": "Sécrétion qui s’accumule au coin des yeux."
+  },
+  {
+    "id": "fr-842b314071e49293",
+    "term": "châtelaine",
+    "kind": "nom féminin",
+    "definition": "Femme qui possède un château ou en tient la maison."
+  },
+  {
+    "id": "fr-45349858612e2cff",
+    "term": "chattemite",
+    "kind": "nom féminin",
+    "definition": "Personne dont les manières douces affectent une innocence trompeuse."
+  },
+  {
+    "id": "fr-6f1b776de53e457b",
+    "term": "chiromancie",
+    "kind": "nom féminin",
+    "definition": "Pratique divinatoire qui interprète les lignes de la main."
+  },
+  {
+    "id": "fr-3cae182198b26857",
+    "term": "chleuasme",
+    "kind": "nom masculin",
+    "definition": "Procédé qui consiste à se déprécier devant les autres, parfois pour provoquer leur démenti."
+  },
+  {
+    "id": "fr-83aa5dadc80b798f",
+    "term": "chrysalide",
+    "kind": "nom féminin",
+    "definition": "Stade immobile entre la chenille et le papillon."
+  },
+  {
+    "id": "fr-38b9b76fa370e09b",
+    "term": "cimaise",
+    "kind": "nom féminin",
+    "definition": "Moulure placée le long d’un mur, parfois utilisée pour y suspendre des tableaux."
+  },
+  {
+    "id": "fr-41fabfcc327e9a5a",
+    "term": "circonlocution",
+    "kind": "nom féminin",
+    "definition": "Formule indirecte et longue qui permet d’éviter de dire les choses clairement."
+  },
+  {
+    "id": "fr-035c6bdfeb48ecfd",
+    "term": "clair-obscur",
+    "kind": "nom masculin",
+    "definition": "Art de faire ressortir les volumes et l’atmosphère par le jeu des ombres et de la lumière."
+  },
+  {
+    "id": "fr-c6c9f05ec8f273af",
+    "term": "claire-voie",
+    "kind": "nom féminin",
+    "definition": "Ouvrage aux éléments espacés, qui laisse passer la lumière ou le regard."
+  },
+  {
+    "id": "fr-21d15a5d420f34c8",
+    "term": "coquecigrue",
+    "kind": "nom féminin",
+    "definition": "Chimère ou absurdité, autrefois figurée comme un oiseau imaginaire.",
+    "example": "Le récit mêlait vieilles légendes et coquecigrues."
+  },
+  {
+    "id": "fr-e23eed321b04c128",
+    "term": "coruscant",
+    "kind": "adjectif",
+    "definition": "Qui brille vivement, comme par éclairs."
+  },
+  {
+    "id": "fr-b1afde434b5075a2",
+    "term": "coryphée",
+    "kind": "nom masculin",
+    "definition": "Chef du chœur dans le théâtre grec antique."
+  },
+  {
+    "id": "fr-ac2c216afa474c7d",
+    "term": "courroux",
+    "kind": "nom masculin",
+    "definition": "Colère vive et solennelle, souvent liée à une offense."
+  },
+  {
+    "id": "fr-46376d54ae3573be",
+    "term": "crépitation",
+    "kind": "nom féminin",
+    "definition": "Succession rapide de bruits secs et courts."
+  },
+  {
+    "id": "fr-3ca834d23acf5786",
+    "term": "crinoline",
+    "kind": "nom féminin",
+    "definition": "Structure portée sous une jupe pour lui donner beaucoup d’ampleur."
+  },
+  {
+    "id": "fr-979da46b59a85974",
+    "term": "croquignole",
+    "kind": "nom féminin",
+    "definition": "Petite tape donnée du doigt, notamment sur le nez."
+  },
+  {
+    "id": "fr-b82955797b6e3e94",
+    "term": "cryptoportique",
+    "kind": "nom masculin",
+    "definition": "Galerie couverte à demi enterrée, notamment dans l’architecture romaine."
+  },
+  {
+    "id": "fr-5500256e300a7fca",
+    "term": "déréliction",
+    "kind": "nom féminin",
+    "definition": "Sentiment d’être livré à soi-même dans un abandon profond.",
+    "example": "Loin des siens, elle éprouva un sentiment de déréliction."
+  },
+  {
+    "id": "fr-04bb91f30bff7e53",
+    "term": "débonnaire",
+    "kind": "adjectif",
+    "definition": "D’une bonté facile, parfois indulgente à l’excès."
+  },
+  {
+    "id": "fr-2e79a0295e590142",
+    "term": "débours",
+    "kind": "nom masculin",
+    "definition": "Somme payée pour le compte d’une autre personne."
+  },
+  {
+    "id": "fr-cf88a3bd2b51e3cc",
+    "term": "décorum",
+    "kind": "nom masculin",
+    "definition": "Ensemble des convenances et des signes de solennité propres à une situation."
+  },
+  {
+    "id": "fr-d4348183c739c8c2",
+    "term": "dégourdi",
+    "kind": "adjectif",
+    "definition": "Qui sait se tirer d’affaire avec vivacité et facilité."
+  },
+  {
+    "id": "fr-f9d4952d34a91872",
+    "term": "démiurge",
+    "kind": "nom masculin",
+    "definition": "Entité qui ordonne le monde dans certaines philosophies, ou créateur d’une puissance singulière."
+  },
+  {
+    "id": "fr-8a00355691e6d650",
+    "term": "désinence",
+    "kind": "nom féminin",
+    "definition": "Élément final d’un mot qui varie pour marquer, par exemple, le nombre ou la personne."
+  },
+  {
+    "id": "fr-f5b36d15188b7f54",
+    "term": "désœuvrement",
+    "kind": "nom masculin",
+    "definition": "État d’une personne qui manque d’occupation."
+  },
+  {
+    "id": "fr-68a29125aad07c65",
+    "term": "dévoiement",
+    "kind": "nom masculin",
+    "definition": "Action de détourner une personne, une idée ou une pratique de son but."
+  },
+  {
+    "id": "fr-ec4725f91597787d",
+    "term": "diaphane",
+    "kind": "adjectif",
+    "definition": "Qui laisse passer une lumière diffuse et semble presque transparent.",
+    "example": "Un rideau diaphane tamisait la lumière du matin."
+  },
+  {
+    "id": "fr-a347e3e9a70fa79d",
+    "term": "dilatoire",
+    "kind": "adjectif",
+    "definition": "Qui vise à gagner du temps ou à retarder une décision."
+  },
+  {
+    "id": "fr-72f4025c69ffd949",
+    "term": "dilection",
+    "kind": "nom féminin",
+    "definition": "Affection particulière, tendre et choisie."
+  },
+  {
+    "id": "fr-07fb29e926290757",
+    "term": "dithyrambe",
+    "kind": "nom masculin",
+    "definition": "Éloge enthousiaste, parfois si appuyé qu’il paraît excessif.",
+    "example": "La première du spectacle suscita un dithyrambe dans le journal."
+  },
+  {
+    "id": "fr-eb2bc2bee0e9e7d1",
+    "term": "dodeliner",
+    "kind": "verbe",
+    "definition": "Se balancer doucement, notamment de la tête."
+  },
+  {
+    "id": "fr-73e2ac2822f753ee",
+    "term": "doléance",
+    "kind": "nom féminin",
+    "definition": "Plainte par laquelle on expose ce que l’on estime injuste."
+  },
+  {
+    "id": "fr-3b8439c15d7f873f",
+    "term": "doucereux",
+    "kind": "adjectif",
+    "definition": "D’une douceur trop appuyée, souvent feinte."
+  },
+  {
+    "id": "fr-a31bcd36581f4714",
+    "term": "douelle",
+    "kind": "nom féminin",
+    "definition": "Pièce de bois courbe qui forme, avec d’autres, la paroi d’un tonneau."
+  },
+  {
+    "id": "fr-dda8c528a35be6c4",
+    "term": "duègne",
+    "kind": "nom féminin",
+    "definition": "Gouvernante chargée jadis de surveiller une jeune femme."
+  },
+  {
+    "id": "fr-b3170e44a5b8554c",
+    "term": "dru",
+    "kind": "adjectif",
+    "definition": "Qui pousse de façon serrée ou tombe avec abondance."
+  },
+  {
+    "id": "fr-311a70af0ee24be1",
+    "term": "ébrouer",
+    "kind": "verbe",
+    "definition": "En parlant d’un animal, expulser l’air avec bruit ou se secouer vigoureusement."
+  },
+  {
+    "id": "fr-c8ee747650e7befe",
+    "term": "écheveau",
+    "kind": "nom masculin",
+    "definition": "Fil replié sur lui-même en une série de grandes boucles."
+  },
+  {
+    "id": "fr-8ed13f8a1dc82738",
+    "term": "éclisse",
+    "kind": "nom féminin",
+    "definition": "Pièce mince posée sur le côté d’un objet pour le maintenir ou le réunir à un autre."
+  },
+  {
+    "id": "fr-9d4d3c8585fbe9ab",
+    "term": "écoinçon",
+    "kind": "nom masculin",
+    "definition": "Surface située dans l’angle laissé entre une arcade et son encadrement."
+  },
+  {
+    "id": "fr-4d5acd7b5b612ad6",
+    "term": "échancrure",
+    "kind": "nom féminin",
+    "definition": "Découpe courbe qui entame le bord d’une chose."
+  },
+  {
+    "id": "fr-72620637e87f907f",
+    "term": "écritoire",
+    "kind": "nom féminin",
+    "definition": "Petit nécessaire où l’on rangeait de quoi écrire, notamment l’encre et les plumes."
+  },
+  {
+    "id": "fr-8e354ea5f3988ef7",
+    "term": "édicule",
+    "kind": "nom masculin",
+    "definition": "Petit bâtiment isolé ou construction de dimensions réduites qui rappelle un édifice."
+  },
+  {
+    "id": "fr-9b99c7e125a4708f",
+    "term": "efflorescence",
+    "kind": "nom féminin",
+    "definition": "Apparition de cristaux à la surface d’un matériau, ou épanouissement d’une activité.",
+    "example": "Sur les vieilles briques, une efflorescence blanche suivait la ligne humide."
+  },
+  {
+    "id": "fr-993d155a74a3b531",
+    "term": "effulgent",
+    "kind": "adjectif",
+    "definition": "Qui répand une lumière particulièrement éclatante."
+  },
+  {
+    "id": "fr-8d203afe869d1d84",
+    "term": "églogue",
+    "kind": "nom féminin",
+    "definition": "Poème pastoral qui fait souvent parler des bergers."
+  },
+  {
+    "id": "fr-f6cfc10803adc63f",
+    "term": "égrotant",
+    "kind": "adjectif",
+    "definition": "Souvent malade, de santé fragile."
+  },
+  {
+    "id": "fr-34a10ca5b1be56ad",
+    "term": "égrillard",
+    "kind": "adjectif",
+    "definition": "Qui adopte volontiers un ton gaillard, parfois un peu grivois."
+  },
+  {
+    "id": "fr-2fcb282537823e19",
+    "term": "éleuthéromanie",
+    "kind": "nom féminin",
+    "definition": "Passion impérieuse pour la liberté."
+  },
+  {
+    "id": "fr-7e7e43ae3bb71210",
+    "term": "élégiaque",
+    "kind": "adjectif",
+    "definition": "Qui exprime une mélancolie douce ou une plainte intime.",
+    "example": "Le poème prend un ton élégiaque à l’évocation de l’enfance."
+  },
+  {
+    "id": "fr-5447960dba9b4de0",
+    "term": "élision",
+    "kind": "nom féminin",
+    "definition": "Disparition d’un son ou d’une lettre au contact du mot suivant."
+  },
+  {
+    "id": "fr-0b930d49f47e2dc0",
+    "term": "élucubration",
+    "kind": "nom féminin",
+    "definition": "Production de l’esprit laborieuse et volontiers extravagante."
+  },
+  {
+    "id": "fr-7161f010ef94f201",
+    "term": "embâcle",
+    "kind": "nom masculin",
+    "definition": "Amas de glaces ou de débris qui gêne l’écoulement d’un cours d’eau.",
+    "example": "L’embâcle s’était formé sous le pont après le dégel."
+  },
+  {
+    "id": "fr-d2bb61ee4c15f2f5",
+    "term": "emblavure",
+    "kind": "nom féminin",
+    "definition": "Terre ensemencée en céréales."
+  },
+  {
+    "id": "fr-d3bea86aa2691bc2",
+    "term": "émollient",
+    "kind": "adjectif",
+    "definition": "Qui amollit les tissus ou apaise une irritation."
+  },
+  {
+    "id": "fr-0a1035198ce139c9",
+    "term": "empyrée",
+    "kind": "nom masculin",
+    "definition": "Ciel le plus élevé dans certaines cosmologies anciennes."
+  },
+  {
+    "id": "fr-ad8449877a8f0f39",
+    "term": "encomiastique",
+    "kind": "adjectif",
+    "definition": "Qui tient de l’éloge solennel."
+  },
+  {
+    "id": "fr-1921939f7e195284",
+    "term": "enfieller",
+    "kind": "verbe",
+    "definition": "Rendre amer ou imprégner de méchanceté."
+  },
+  {
+    "id": "fr-12c9767dd4fd9f27",
+    "term": "entregent",
+    "kind": "nom masculin",
+    "definition": "Habileté à nouer des relations et à évoluer dans les milieux sociaux.",
+    "example": "Avec son entregent, elle sut réunir autour de la table des gens qui se connaissaient à peine."
+  },
+  {
+    "id": "fr-c09b95beba0ee942",
+    "term": "épigone",
+    "kind": "nom masculin",
+    "definition": "Disciple tardif qui prolonge l’œuvre d’un maître avec peu d’originalité."
+  },
+  {
+    "id": "fr-2df3db0239c348c8",
+    "term": "épithalame",
+    "kind": "nom masculin",
+    "definition": "Poème ou chant composé en l’honneur de nouveaux époux."
+  },
+  {
+    "id": "fr-5e819e13c9e76f21",
+    "term": "éponyme",
+    "kind": "adjectif",
+    "definition": "Qui donne son nom à une chose, à un lieu ou à une œuvre."
+  },
+  {
+    "id": "fr-aa8c597b054cf381",
+    "term": "équanimité",
+    "kind": "nom féminin",
+    "definition": "Stabilité d’humeur qui aide à garder son calme face aux événements.",
+    "example": "Il accueillit le verdict avec la même équanimité que les louanges."
+  },
+  {
+    "id": "fr-9fed63ebc276d067",
+    "term": "éristique",
+    "kind": "adjectif",
+    "definition": "Qui relève de l’art de disputer, souvent avec le souci de l’emporter."
+  },
+  {
+    "id": "fr-692a011e73e00c45",
+    "term": "ergoter",
+    "kind": "verbe",
+    "definition": "Discuter obstinément des détails secondaires d’une question."
+  },
+  {
+    "id": "fr-53e2fdeacf320822",
+    "term": "esbaudir",
+    "kind": "verbe",
+    "definition": "Réjouir vivement ou divertir avec éclat."
+  },
+  {
+    "id": "fr-7248bda7573ee8cb",
+    "term": "escagasser",
+    "kind": "verbe",
+    "definition": "Fatiguer, importuner ou malmener, dans un usage familier du Midi."
+  },
+  {
+    "id": "fr-931b4b53c2a2d9fe",
+    "term": "escarpolette",
+    "kind": "nom féminin",
+    "definition": "Siège suspendu sur lequel on se balance."
+  },
+  {
+    "id": "fr-7bcc74169a137ce3",
+    "term": "escarboucle",
+    "kind": "nom féminin",
+    "definition": "Nom ancien d’une pierre précieuse rouge, généralement un grenat."
+  },
+  {
+    "id": "fr-fb8cd2fc7caf18d6",
+    "term": "escarcelle",
+    "kind": "nom féminin",
+    "definition": "Bourse que l’on portait suspendue à la ceinture."
+  },
+  {
+    "id": "fr-a9e18c7078d61ffc",
+    "term": "eschatologie",
+    "kind": "nom féminin",
+    "definition": "Ensemble des croyances qui concernent les fins dernières de l’être humain ou du monde."
+  },
+  {
+    "id": "fr-1d873a954ffb54a6",
+    "term": "escient",
+    "kind": "nom masculin",
+    "definition": "Dans « à bon escient », manière réfléchie et appropriée d’agir."
+  },
+  {
+    "id": "fr-b675193a871a8f6e",
+    "term": "esclandre",
+    "kind": "nom masculin",
+    "definition": "Scène retentissante qui attire l’attention et soulève le scandale."
+  },
+  {
+    "id": "fr-e6ebb3de9bb671d2",
+    "term": "esculape",
+    "kind": "nom masculin",
+    "definition": "Médecin, désigné avec une intention plaisante ou moqueuse."
+  },
+  {
+    "id": "fr-b6b217b3d6e47ef3",
+    "term": "esperluette",
+    "kind": "nom féminin",
+    "definition": "Signe en forme de ligature qui représente le mot « et »."
+  },
+  {
+    "id": "fr-f495d3ad4f6235d8",
+    "term": "estafette",
+    "kind": "nom féminin",
+    "definition": "Messager chargé de transmettre rapidement un ordre ou un courrier."
+  },
+  {
+    "id": "fr-bbfcd1d9c6300e6a",
+    "term": "estaminet",
+    "kind": "nom masculin",
+    "definition": "Petit café ou cabaret, surtout dans le nord de la France et en Belgique."
+  },
+  {
+    "id": "fr-d1df0bf860791e2d",
+    "term": "estompe",
+    "kind": "nom féminin",
+    "definition": "Petit outil qui sert à fondre ou à adoucir les traits d’un dessin."
+  },
+  {
+    "id": "fr-9289dfed990f9a65",
+    "term": "éteule",
+    "kind": "nom féminin",
+    "definition": "Partie des tiges de céréales qui reste sur pied après la moisson."
+  },
+  {
+    "id": "fr-f85fffdb048185db",
+    "term": "étiage",
+    "kind": "nom masculin",
+    "definition": "Niveau le plus bas atteint par un cours d’eau au cours d’une période."
+  },
+  {
+    "id": "fr-aa4d48df234486f4",
+    "term": "étisie",
+    "kind": "nom féminin",
+    "definition": "Dépérissement progressif associé autrefois à certaines maladies chroniques."
+  },
+  {
+    "id": "fr-b62c23412f725387",
+    "term": "évanescent",
+    "kind": "adjectif",
+    "definition": "Qui s’efface progressivement, comme une brume légère.",
+    "example": "Le parfum évanescent disparut dès qu’on ouvrit la fenêtre."
+  },
+  {
+    "id": "fr-0a2ea67abd7b7791",
+    "term": "exergue",
+    "kind": "nom masculin",
+    "definition": "Inscription brève placée en tête d’un ouvrage ou d’un chapitre."
+  },
+  {
+    "id": "fr-78f79b603d44db0b",
+    "term": "exondé",
+    "kind": "adjectif",
+    "definition": "Qui a émergé après avoir été couvert par les eaux."
+  },
+  {
+    "id": "fr-87d3a2498d6bda35",
+    "term": "exutoire",
+    "kind": "nom masculin",
+    "definition": "Moyen qui permet d’évacuer un trop-plein de tension ou d’émotion."
+  },
+  {
+    "id": "fr-de805785a5188113",
+    "term": "facétie",
+    "kind": "nom féminin",
+    "definition": "Parole ou action plaisante destinée à faire rire."
+  },
+  {
+    "id": "fr-4c86e8f795d9fb7d",
+    "term": "factotum",
+    "kind": "nom masculin",
+    "definition": "Personne chargée de tâches nombreuses et variées."
+  },
+  {
+    "id": "fr-c9cf5a5c12c46ddf",
+    "term": "falot",
+    "kind": "adjectif",
+    "definition": "Sans caractère ou d’une apparence terne et insignifiante."
+  },
+  {
+    "id": "fr-38e32104247989b5",
+    "term": "fatras",
+    "kind": "nom masculin",
+    "definition": "Assemblage confus d’objets, de textes ou d’idées disparates."
+  },
+  {
+    "id": "fr-b213dae57b151d32",
+    "term": "faubert",
+    "kind": "nom masculin",
+    "definition": "Sur un navire, balai de gros cordages employé pour laver le pont."
+  },
+  {
+    "id": "fr-096e33d382033f41",
+    "term": "félon",
+    "kind": "adjectif",
+    "definition": "Qui trahit la parole ou la fidélité qu’il devait respecter."
+  },
+  {
+    "id": "fr-48ac9b345c41a9a8",
+    "term": "fétu",
+    "kind": "nom masculin",
+    "definition": "Brin de paille ou, au figuré, chose de très peu de poids."
+  },
+  {
+    "id": "fr-d32322f560fc1c55",
+    "term": "fibrille",
+    "kind": "nom féminin",
+    "definition": "Très fine fibre, notamment dans un tissu vivant."
+  },
+  {
+    "id": "fr-264cb6545c0a1dca",
+    "term": "fignoler",
+    "kind": "verbe",
+    "definition": "Terminer un travail avec un soin minutieux."
+  },
+  {
+    "id": "fr-8d249d92e3545973",
+    "term": "filandreux",
+    "kind": "adjectif",
+    "definition": "Plein de fibres coriaces ou, au figuré, excessivement long et enchevêtré."
+  },
+  {
+    "id": "fr-07e6ff9ecdd6ef8f",
+    "term": "filiforme",
+    "kind": "adjectif",
+    "definition": "Mince et allongé comme un fil."
+  },
+  {
+    "id": "fr-47472e9d63ffac13",
+    "term": "flavescent",
+    "kind": "adjectif",
+    "definition": "Qui tend vers le jaune ou commence à jaunir."
+  },
+  {
+    "id": "fr-3052e16794d1028d",
+    "term": "floche",
+    "kind": "adjectif",
+    "definition": "Qui a peu de tenue ou de consistance."
+  },
+  {
+    "id": "fr-b30d4d1c2fafc77e",
+    "term": "florilège",
+    "kind": "nom masculin",
+    "definition": "Recueil de morceaux choisis pour leur qualité ou leur intérêt.",
+    "example": "Elle préparait un florilège de lettres et de poèmes."
+  },
+  {
+    "id": "fr-703efc14dae05c14",
+    "term": "flavescence",
+    "kind": "nom féminin",
+    "definition": "Coloration qui tire progressivement vers le jaune."
+  },
+  {
+    "id": "fr-caf289649f325883",
+    "term": "fuligineux",
+    "kind": "adjectif",
+    "definition": "Noirâtre, comme ce qui est couvert de suie."
+  },
+  {
+    "id": "fr-a8c87a36ad427b46",
+    "term": "fulgurance",
+    "kind": "nom féminin",
+    "definition": "Éclat soudain et bref d’une lumière, d’une idée ou d’un talent."
+  },
+  {
+    "id": "fr-035130565bcd7ba0",
+    "term": "funambule",
+    "kind": "nom masculin ou féminin",
+    "definition": "Artiste qui marche ou accomplit des figures sur un fil tendu."
+  },
+  {
+    "id": "fr-fb974d8304dc7cad",
+    "term": "furibond",
+    "kind": "adjectif",
+    "definition": "Qui manifeste une colère violente."
+  },
+  {
+    "id": "fr-f1dd585ebd9722e9",
+    "term": "fustiger",
+    "kind": "verbe",
+    "definition": "Dénoncer ou réprimander avec vigueur."
+  },
+  {
+    "id": "fr-869da73a3ced3baf",
+    "term": "gabegie",
+    "kind": "nom féminin",
+    "definition": "Mauvaise gestion qui entraîne du désordre et du gaspillage."
+  },
+  {
+    "id": "fr-24fe56f2fada252b",
+    "term": "galéjade",
+    "kind": "nom féminin",
+    "definition": "Plaisanterie ou histoire exagérée, associée au parler du Midi."
+  },
+  {
+    "id": "fr-e3e4ca47368d5de1",
+    "term": "galetas",
+    "kind": "nom masculin",
+    "definition": "Logement misérable aménagé sous les combles d’une maison."
+  },
+  {
+    "id": "fr-eff86bae83ae2bc7",
+    "term": "galimatias",
+    "kind": "nom masculin",
+    "definition": "Paroles si confuses qu’on n’en comprend pas le sens.",
+    "example": "Son exposé commença par un galimatias qu’il peina lui-même à démêler."
+  },
+  {
+    "id": "fr-b945268257281b1d",
+    "term": "ganache",
+    "kind": "nom féminin",
+    "definition": "Anciennement, personne jugée stupide ou incapable."
+  },
+  {
+    "id": "fr-d2975221e9eba42e",
+    "term": "garrigue",
+    "kind": "nom féminin",
+    "definition": "Végétation méditerranéenne rase qui pousse souvent sur un sol calcaire."
+  },
+  {
+    "id": "fr-ef7f78793d2868f8",
+    "term": "géhenne",
+    "kind": "nom féminin",
+    "definition": "Souffrance extrême vécue comme un supplice."
+  },
+  {
+    "id": "fr-006b9faab1705093",
+    "term": "gibbosité",
+    "kind": "nom féminin",
+    "definition": "Saillie arrondie du corps ou d’un objet."
+  },
+  {
+    "id": "fr-236e0f7727ed8a7a",
+    "term": "glabre",
+    "kind": "adjectif",
+    "definition": "Qui est dépourvu de poils ou de duvet."
+  },
+  {
+    "id": "fr-766e2348e42bbf35",
+    "term": "glacis",
+    "kind": "nom masculin",
+    "definition": "Couche de couleur transparente appliquée sur une peinture déjà sèche.",
+    "example": "Un dernier glacis réchauffait les nuances de la robe peinte."
+  },
+  {
+    "id": "fr-e4a10c39dfbc7c5a",
+    "term": "glèbe",
+    "kind": "nom féminin",
+    "definition": "Terre cultivée, à laquelle le serf était attaché dans le système féodal."
+  },
+  {
+    "id": "fr-8a2993a90051fc3b",
+    "term": "glose",
+    "kind": "nom féminin",
+    "definition": "Explication ajoutée à un texte pour en éclairer le sens."
+  },
+  {
+    "id": "fr-445966db8007370a",
+    "term": "godille",
+    "kind": "nom féminin",
+    "definition": "Aviron unique placé à l’arrière d’une embarcation ou manière de le manœuvrer."
+  },
+  {
+    "id": "fr-f38c721cba9d7d5f",
+    "term": "goguenard",
+    "kind": "adjectif",
+    "definition": "Qui se moque d’autrui avec un air de malice."
+  },
+  {
+    "id": "fr-aca740c240e6ddc3",
+    "term": "gouailleur",
+    "kind": "adjectif",
+    "definition": "Qui raille avec une familiarité franche et vive."
+  },
+  {
+    "id": "fr-f698abbc10c41925",
+    "term": "gourme",
+    "kind": "nom féminin",
+    "definition": "Dans « jeter sa gourme », excès de jeunesse que l’on finit par laisser derrière soi."
+  },
+  {
+    "id": "fr-c8a8e21766643c97",
+    "term": "gousset",
+    "kind": "nom masculin",
+    "definition": "Petite poche où l’on portait notamment une montre."
+  },
+  {
+    "id": "fr-fc8c006984ca6282",
+    "term": "grelotter",
+    "kind": "verbe",
+    "definition": "Trembler par petits mouvements sous l’effet du froid."
+  },
+  {
+    "id": "fr-05c9ff76c0497a64",
+    "term": "grimoire",
+    "kind": "nom masculin",
+    "definition": "Livre contenant des recettes ou des formules de magie."
+  },
+  {
+    "id": "fr-c3dbab73a4d8a1e6",
+    "term": "guède",
+    "kind": "nom féminin",
+    "definition": "Plante dont les feuilles ont servi à fabriquer une teinture bleue."
+  },
+  {
+    "id": "fr-7ab0bb3659169a29",
+    "term": "guerdon",
+    "kind": "nom masculin",
+    "definition": "Terme ancien désignant un don fait en récompense."
+  },
+  {
+    "id": "fr-2ae89a406ddb8395",
+    "term": "guingois",
+    "kind": "nom masculin",
+    "definition": "Dans « de guingois », indique que quelque chose se tient de travers."
+  },
+  {
+    "id": "fr-f7710a545e481b44",
+    "term": "hapax",
+    "kind": "nom masculin",
+    "definition": "Mot dont on ne connaît qu’une seule occurrence dans un corpus donné."
+  },
+  {
+    "id": "fr-7e96cf2a6545de73",
+    "term": "haridelle",
+    "kind": "nom féminin",
+    "definition": "Cheval maigre, fatigué ou de piètre allure."
+  },
+  {
+    "id": "fr-9314e5901b22b383",
+    "term": "hâve",
+    "kind": "adjectif",
+    "definition": "Amaigri et pâle par l’effet de la fatigue, de la faim ou de la maladie.",
+    "example": "Son visage hâve trahissait plusieurs nuits sans sommeil."
+  },
+  {
+    "id": "fr-87da9c0cc4448930",
+    "term": "héliotrope",
+    "kind": "nom masculin",
+    "definition": "Plante à petites fleurs souvent parfumées, ou couleur violette qui en rappelle certaines variétés."
+  },
+  {
+    "id": "fr-3bc267d9afddc68d",
+    "term": "hémiolie",
+    "kind": "nom féminin",
+    "definition": "Effet rythmique par lequel deux groupes ternaires sont ressentis comme trois groupes binaires, ou l’inverse."
+  },
+  {
+    "id": "fr-16f2163913bd030b",
+    "term": "heur",
+    "kind": "nom masculin",
+    "definition": "Chance favorable, surtout dans « avoir l’heur de »."
+  },
+  {
+    "id": "fr-a1162c1588dc9ad9",
+    "term": "hiératique",
+    "kind": "adjectif",
+    "definition": "Qui impose le respect par une attitude figée et solennelle.",
+    "example": "Le peintre a donné au personnage une pose hiératique."
+  },
+  {
+    "id": "fr-ec112905c81d4fc6",
+    "term": "hippocras",
+    "kind": "nom masculin",
+    "definition": "Vin sucré dans lequel on a fait macérer des épices."
+  },
+  {
+    "id": "fr-4edd2353fa1a6cf8",
+    "term": "histrion",
+    "kind": "nom masculin",
+    "definition": "Personne qui se donne en spectacle de manière affectée."
+  },
+  {
+    "id": "fr-50f7e0e8cad6da64",
+    "term": "hiverner",
+    "kind": "verbe",
+    "definition": "Passer l’hiver dans un lieu où l’on se met à l’abri."
+  },
+  {
+    "id": "fr-9dde1e7511a23b41",
+    "term": "hyalin",
+    "kind": "adjectif",
+    "definition": "Transparent et d’aspect vitreux."
+  },
+  {
+    "id": "fr-1e89201920562aa7",
+    "term": "hyalite",
+    "kind": "nom féminin",
+    "definition": "Variété transparente et incolore d’opale."
+  },
+  {
+    "id": "fr-b418643f7465e431",
+    "term": "hypallage",
+    "kind": "nom féminin",
+    "definition": "Figure qui attribue une qualité à un mot alors qu’elle se rapporte logiquement à un autre."
+  },
+  {
+    "id": "fr-8a0cbdfc2bcab6a0",
+    "term": "hypogée",
+    "kind": "nom masculin",
+    "definition": "Construction souterraine, souvent funéraire."
+  },
+  {
+    "id": "fr-495553ea69a80d31",
+    "term": "hypotypose",
+    "kind": "nom féminin",
+    "definition": "Description vive qui donne l’impression de voir la scène se dérouler."
+  },
+  {
+    "id": "fr-49d2c56283eb2f0f",
+    "term": "idiosyncrasie",
+    "kind": "nom féminin",
+    "definition": "Manière singulière dont un individu réagit ou se comporte."
+  },
+  {
+    "id": "fr-f4ded72adeaa7126",
+    "term": "ignivome",
+    "kind": "adjectif",
+    "definition": "Qui vomit du feu, notamment en parlant d’un volcan."
+  },
+  {
+    "id": "fr-0b8c9a94411c992d",
+    "term": "ignominie",
+    "kind": "nom féminin",
+    "definition": "Honte profonde causée par un acte jugé déshonorant."
+  },
+  {
+    "id": "fr-dccb1b4ebfe04bc4",
+    "term": "immarcescible",
+    "kind": "adjectif",
+    "definition": "Qui ne se flétrit pas et, au figuré, se conserve intact.",
+    "example": "Elle avait gardé de cet été un souvenir immarcescible."
+  },
+  {
+    "id": "fr-d0d745386baf28bb",
+    "term": "immanence",
+    "kind": "nom féminin",
+    "definition": "Caractère de ce qui demeure à l’intérieur de la réalité considérée et agit en elle."
+  },
+  {
+    "id": "fr-79e00459d5e114d8",
+    "term": "impatroniser",
+    "kind": "verbe",
+    "definition": "S’établir en un lieu comme si l’on en était le maître."
+  },
+  {
+    "id": "fr-7c6eb61d22acc3b9",
+    "term": "impéritie",
+    "kind": "nom féminin",
+    "definition": "Manque de compétence dans l’exercice d’une fonction."
+  },
+  {
+    "id": "fr-1507fe9e9aed6d1b",
+    "term": "inamène",
+    "kind": "adjectif",
+    "definition": "Peu aimable ou dépourvu d’agrément."
+  },
+  {
+    "id": "fr-349456880505d3cb",
+    "term": "incarnat",
+    "kind": "adjectif",
+    "definition": "D’un rouge vif et légèrement rosé."
+  },
+  {
+    "id": "fr-eba2f262d73e9937",
+    "term": "incunable",
+    "kind": "nom masculin",
+    "definition": "Livre imprimé en Europe avant 1501."
+  },
+  {
+    "id": "fr-9913038f1fab16cc",
+    "term": "indéhiscent",
+    "kind": "adjectif",
+    "definition": "Qui ne s’ouvre pas spontanément à maturité, en parlant d’un fruit."
+  },
+  {
+    "id": "fr-f96860a58ea775cf",
+    "term": "indolent",
+    "kind": "adjectif",
+    "definition": "Qui se laisse aller et répugne à faire des efforts."
+  },
+  {
+    "id": "fr-2972f2816b2980b8",
+    "term": "ineffable",
+    "kind": "adjectif",
+    "definition": "Que les mots ne suffisent pas à exprimer."
+  },
+  {
+    "id": "fr-715155bf98ba2883",
+    "term": "inflexion",
+    "kind": "nom féminin",
+    "definition": "Changement de direction, de tonalité ou de tendance."
+  },
+  {
+    "id": "fr-010e27690b17b8be",
+    "term": "inopiné",
+    "kind": "adjectif",
+    "definition": "Qui survient sans que l’on s’y attende."
+  },
+  {
+    "id": "fr-df8d444ee9bfd335",
+    "term": "interlope",
+    "kind": "adjectif",
+    "definition": "D’une respectabilité douteuse ou associé à des milieux clandestins."
+  },
+  {
+    "id": "fr-7a94f3b3888ee39e",
+    "term": "intempérance",
+    "kind": "nom féminin",
+    "definition": "Manque de mesure dans la satisfaction de ses appétits ou dans ses paroles."
+  },
+  {
+    "id": "fr-359eae18dcf0f8d7",
+    "term": "intumescence",
+    "kind": "nom féminin",
+    "definition": "Gonflement localisé d’un tissu ou d’une matière."
+  },
+  {
+    "id": "fr-4ba575139a1a7ce4",
+    "term": "irénique",
+    "kind": "adjectif",
+    "definition": "Qui cherche à établir la paix et à concilier les désaccords."
+  },
+  {
+    "id": "fr-1ffc30e5a50212c5",
+    "term": "irisation",
+    "kind": "nom féminin",
+    "definition": "Reflet changeant où apparaissent les couleurs de l’arc-en-ciel.",
+    "example": "L’irisation de la nacre variait lorsqu’on tournait la coquille."
+  },
+  {
+    "id": "fr-2fc5519aad626e37",
+    "term": "jaseran",
+    "kind": "nom masculin",
+    "definition": "Ancienne armure faite de petites mailles ou de plaques reliées."
+  },
+  {
+    "id": "fr-94019e5927ef1ebf",
+    "term": "joliveté",
+    "kind": "nom féminin",
+    "definition": "Petite chose jolie, souvent sans grande importance."
+  },
+  {
+    "id": "fr-c1d92981a8fa07f7",
+    "term": "jovialité",
+    "kind": "nom féminin",
+    "definition": "Gaieté expansive et communicative."
+  },
+  {
+    "id": "fr-81e4f98c23adcef8",
+    "term": "jubilé",
+    "kind": "nom masculin",
+    "definition": "Célébration d’un anniversaire marquant, ou année particulière de réjouissance religieuse."
+  },
+  {
+    "id": "fr-a09d599c7e96890e",
+    "term": "julienne",
+    "kind": "nom féminin",
+    "definition": "Préparation où les légumes sont taillés en filaments fins."
+  },
+  {
+    "id": "fr-bf88f1c887492b1f",
+    "term": "labilité",
+    "kind": "nom féminin",
+    "definition": "Caractère de ce qui change facilement ou reste peu stable."
+  },
+  {
+    "id": "fr-0eea074b8171553c",
+    "term": "lacis",
+    "kind": "nom masculin",
+    "definition": "Réseau serré de chemins, de fils ou de lignes qui s’entrecroisent."
+  },
+  {
+    "id": "fr-786a50bd72f9d630",
+    "term": "laitance",
+    "kind": "nom féminin",
+    "definition": "Matière blanchâtre et liquide, notamment celle qui remonte à la surface du béton frais."
+  },
+  {
+    "id": "fr-4ef7659184d53c77",
+    "term": "lambrequin",
+    "kind": "nom masculin",
+    "definition": "Ornement découpé ou bande décorative qui pend au bord d’une toiture ou d’une tenture.",
+    "example": "Un lambrequin de bois finement découpé bordait le toit."
+  },
+  {
+    "id": "fr-ab3969fff66a6733",
+    "term": "languide",
+    "kind": "adjectif",
+    "definition": "Qui laisse paraître une mollesse songeuse ou accablée."
+  },
+  {
+    "id": "fr-9d48d8dece6dfe45",
+    "term": "lanterne sourde",
+    "kind": "nom féminin",
+    "definition": "Lanterne équipée d’un volet qui permet de masquer sa lumière."
+  },
+  {
+    "id": "fr-57feb4e3ccf084c7",
+    "term": "lapidaire",
+    "kind": "adjectif",
+    "definition": "Très concis, au point de rappeler la brièveté d’une inscription gravée."
+  },
+  {
+    "id": "fr-a623856542f2edcf",
+    "term": "larigot",
+    "kind": "nom masculin",
+    "definition": "Dans « à tire-larigot », indique une abondance sans retenue."
+  },
+  {
+    "id": "fr-60661841910c0da0",
+    "term": "lénifiant",
+    "kind": "adjectif",
+    "definition": "Qui apaise, parfois en atténuant artificiellement une difficulté."
+  },
+  {
+    "id": "fr-2a27a0313ac519a7",
+    "term": "léonin",
+    "kind": "adjectif",
+    "definition": "Qui attribue la part la plus avantageuse au plus fort."
+  },
+  {
+    "id": "fr-d927a6c57e16b2bc",
+    "term": "léthéen",
+    "kind": "adjectif",
+    "definition": "Qui relève de l’oubli, par allusion au Léthé de la mythologie grecque."
+  },
+  {
+    "id": "fr-c5d98ca5efdefbbb",
+    "term": "lignage",
+    "kind": "nom masculin",
+    "definition": "Suite de personnes issues d’une même lignée."
+  },
+  {
+    "id": "fr-b5abbf0e403aad14",
+    "term": "liminaire",
+    "kind": "adjectif",
+    "definition": "Placé au seuil d’un texte ou d’un discours, en guise d’introduction.",
+    "example": "Une note liminaire explique dans quelles circonstances le journal fut écrit."
+  },
+  {
+    "id": "fr-3e32349ca27d5e76",
+    "term": "limon",
+    "kind": "nom masculin",
+    "definition": "Sédiment fin que l’eau peut déposer sur ses rives."
+  },
+  {
+    "id": "fr-320c4abd03b434ea",
+    "term": "linéament",
+    "kind": "nom masculin",
+    "definition": "Trait principal qui laisse deviner la forme d’un ensemble."
+  },
+  {
+    "id": "fr-0471f3b21f92ac5f",
+    "term": "linon",
+    "kind": "nom masculin",
+    "definition": "Toile très fine et légère, tissée à l’origine en lin."
+  },
+  {
+    "id": "fr-fbe0da164452ed8e",
+    "term": "lissier",
+    "kind": "nom masculin",
+    "definition": "Artisan qui tisse des tapisseries sur un métier à lisses."
+  },
+  {
+    "id": "fr-63eee672eb53d570",
+    "term": "logomachie",
+    "kind": "nom féminin",
+    "definition": "Discussion où les interlocuteurs se disputent surtout sur les mots employés."
+  },
+  {
+    "id": "fr-b235109f94cfc22a",
+    "term": "loquace",
+    "kind": "adjectif",
+    "definition": "Qui parle beaucoup et avec facilité."
+  },
+  {
+    "id": "fr-3bb80a9872525022",
+    "term": "lucifère",
+    "kind": "adjectif",
+    "definition": "Qui apporte ou répand la lumière."
+  },
+  {
+    "id": "fr-1d9b44fab178eef1",
+    "term": "lucifuge",
+    "kind": "adjectif",
+    "definition": "Qui fuit la lumière.",
+    "example": "Cet insecte lucifuge se tenait sous les pierres."
+  },
+  {
+    "id": "fr-7f026ae3543272c8",
+    "term": "lugubre",
+    "kind": "adjectif",
+    "definition": "Qui rappelle le deuil ou inspire une profonde tristesse."
+  },
+  {
+    "id": "fr-5a39ebfa72a8d0e4",
+    "term": "lunule",
+    "kind": "nom féminin",
+    "definition": "Petite forme en croissant, telle la partie pâle à la base d’un ongle."
+  },
+  {
+    "id": "fr-e0a51e2b987e010c",
+    "term": "lustre",
+    "kind": "nom masculin",
+    "definition": "Durée de cinq ans, surtout dans « depuis des lustres »."
+  },
+  {
+    "id": "fr-3a218ab170f1171b",
+    "term": "lysimachie",
+    "kind": "nom féminin",
+    "definition": "Genre de plantes herbacées dont certaines espèces portent des fleurs jaunes."
+  },
+  {
+    "id": "fr-62813c595d60c8b6",
+    "term": "macaronique",
+    "kind": "adjectif",
+    "definition": "Qui mêle deux langues dans un effet burlesque, notamment du latin et une langue moderne."
+  },
+  {
+    "id": "fr-a24d5fd04b72a073",
+    "term": "madrigal",
+    "kind": "nom masculin",
+    "definition": "Petit poème galant ou composition vocale généralement polyphonique."
+  },
+  {
+    "id": "fr-943a1a9d5eb00c5a",
+    "term": "magistère",
+    "kind": "nom masculin",
+    "definition": "Autorité attachée à celui qui enseigne, en particulier à l’institution qui établit une doctrine."
+  },
+  {
+    "id": "fr-8dd096dfbb60c4d5",
+    "term": "malingre",
+    "kind": "adjectif",
+    "definition": "De constitution faible et d’apparence chétive."
+  },
+  {
+    "id": "fr-a71eedbf3dcf4f93",
+    "term": "manichéen",
+    "kind": "adjectif",
+    "definition": "Qui ramène une situation à l’opposition stricte entre le bien et le mal."
+  },
+  {
+    "id": "fr-dd15b9ba4cc389c6",
+    "term": "manouvrier",
+    "kind": "nom masculin",
+    "definition": "Ouvrier payé à la journée pour des travaux manuels, souvent agricoles."
+  },
+  {
+    "id": "fr-20b156f7c4d485e2",
+    "term": "marcescent",
+    "kind": "adjectif",
+    "definition": "Qui se dessèche tout en restant attaché à la plante."
+  },
+  {
+    "id": "fr-08906ac85fafefb0",
+    "term": "margouillis",
+    "kind": "nom masculin",
+    "definition": "Matière confuse et salissante, ou affaire embrouillée, dans un usage vieilli."
+  },
+  {
+    "id": "fr-fbcc086b33051fb0",
+    "term": "marguillier",
+    "kind": "nom masculin",
+    "definition": "Laïc chargé jadis d’administrer les biens d’une paroisse."
+  },
+  {
+    "id": "fr-fd53a5af4d08b8d0",
+    "term": "marmoréen",
+    "kind": "adjectif",
+    "definition": "Qui a la blancheur, la froideur ou la dureté du marbre.",
+    "example": "Sous la lune, les statues avaient une pâleur marmoréenne."
+  },
+  {
+    "id": "fr-f95d3875db9d0000",
+    "term": "matutinal",
+    "kind": "adjectif",
+    "definition": "Qui a lieu le matin ou appartient aux premières heures du jour."
+  },
+  {
+    "id": "fr-e0f1d7c46f3b0c31",
+    "term": "médianoche",
+    "kind": "nom masculin",
+    "definition": "Repas que l’on prend au milieu de la nuit."
+  },
+  {
+    "id": "fr-b434394ab342a1aa",
+    "term": "melliflu",
+    "kind": "adjectif",
+    "definition": "D’une douceur qui semble couler comme du miel, parfois affectée.",
+    "example": "Le vendeur prenait un ton melliflu pour annoncer des prix exorbitants."
+  },
+  {
+    "id": "fr-2dff6bf710e01b44",
+    "term": "mémoriel",
+    "kind": "adjectif",
+    "definition": "Qui contribue à entretenir le souvenir d’un événement ou d’un groupe."
+  },
+  {
+    "id": "fr-9a17af8f409cffc4",
+    "term": "méridienne",
+    "kind": "nom féminin",
+    "definition": "Repos que l’on prend vers le milieu de la journée."
+  },
+  {
+    "id": "fr-d5bddcacceb75e52",
+    "term": "métempsycose",
+    "kind": "nom féminin",
+    "definition": "Croyance selon laquelle l’âme passe après la mort dans un autre corps."
+  },
+  {
+    "id": "fr-6374cc1380670cb4",
+    "term": "mièvre",
+    "kind": "adjectif",
+    "definition": "D’une délicatesse affectée, sans relief ni force."
+  },
+  {
+    "id": "fr-caf25a76353b6967",
+    "term": "mignard",
+    "kind": "adjectif",
+    "definition": "D’une grâce recherchée, parfois jusqu’à l’affectation."
+  },
+  {
+    "id": "fr-73b37eed13cd9fd0",
+    "term": "mirifique",
+    "kind": "adjectif",
+    "definition": "Présenté comme merveilleux au point de susciter le doute ou l’ironie."
+  },
+  {
+    "id": "fr-e54bae3ff115bf3f",
+    "term": "mirliton",
+    "kind": "nom masculin",
+    "definition": "Petit instrument dont une membrane fait vibrer la voix."
+  },
+  {
+    "id": "fr-4451d7fc0ca4624d",
+    "term": "mitonné",
+    "kind": "adjectif",
+    "definition": "Préparé avec soin et patience, souvent par une cuisson lente."
+  },
+  {
+    "id": "fr-534c81478c6e9c7d",
+    "term": "mithridatisation",
+    "kind": "nom féminin",
+    "definition": "Accoutumance progressive à un poison par l’exposition à de petites doses."
+  },
+  {
+    "id": "fr-ccc30697e87cc0d8",
+    "term": "monition",
+    "kind": "nom féminin",
+    "definition": "Avertissement adressé avec solennité."
+  },
+  {
+    "id": "fr-462d263a27a28ebb",
+    "term": "mordoré",
+    "kind": "adjectif",
+    "definition": "D’un brun chaud où se mêlent des reflets dorés.",
+    "example": "Le soleil éclairait le feuillage mordoré des hêtres."
+  },
+  {
+    "id": "fr-308e7a5f1ea0d6c9",
+    "term": "morigerner",
+    "kind": "verbe",
+    "definition": "Adresser à quelqu’un des remarques sévères pour corriger sa conduite."
+  },
+  {
+    "id": "fr-def005df78724770",
+    "term": "moustérien",
+    "kind": "adjectif",
+    "definition": "Relatif à un ensemble d’industries lithiques du Paléolithique moyen."
+  },
+  {
+    "id": "fr-1ead94271e872c4b",
+    "term": "muscadin",
+    "kind": "nom masculin",
+    "definition": "Jeune élégant de la fin de la Révolution française, ou personnage d’une élégance affectée."
+  },
+  {
+    "id": "fr-94d65f9e7311f8e7",
+    "term": "musser",
+    "kind": "verbe",
+    "definition": "Cacher ou se cacher, dans un usage ancien ou régional."
+  },
+  {
+    "id": "fr-9c474d571272a078",
+    "term": "myrmidon",
+    "kind": "nom masculin",
+    "definition": "Personne de peu d’importance qui exécute docilement les ordres d’un autre."
+  },
+  {
+    "id": "fr-558672f83f612c1a",
+    "term": "nacre",
+    "kind": "nom féminin",
+    "definition": "Matière irisée qui recouvre l’intérieur de certaines coquilles."
+  },
+  {
+    "id": "fr-426a3d9667ccff15",
+    "term": "nadir",
+    "kind": "nom masculin",
+    "definition": "Point du ciel situé à la verticale sous l’observateur, à l’opposé du zénith."
+  },
+  {
+    "id": "fr-da0e554c96b55915",
+    "term": "naïade",
+    "kind": "nom féminin",
+    "definition": "Nymphe des sources et des eaux douces."
+  },
+  {
+    "id": "fr-5cc85715e7fce7a8",
+    "term": "naphte",
+    "kind": "nom masculin",
+    "definition": "Nom de certains mélanges liquides d’hydrocarbures."
+  },
+  {
+    "id": "fr-17f4ebe53189dcd7",
+    "term": "nasarde",
+    "kind": "nom féminin",
+    "definition": "Tape sur le nez, ou affront infligé pour humilier."
+  },
+  {
+    "id": "fr-b5115e97d7b7a316",
+    "term": "népenthès",
+    "kind": "nom masculin",
+    "definition": "Breuvage légendaire censé faire oublier les peines."
+  },
+  {
+    "id": "fr-b6988716c124e5a5",
+    "term": "néphélibate",
+    "kind": "adjectif",
+    "definition": "Qui se tient dans ses rêves et reste étranger aux réalités ordinaires."
+  },
+  {
+    "id": "fr-5d0bc3f500f94b33",
+    "term": "nitescence",
+    "kind": "nom féminin",
+    "definition": "Lueur discrète ou légère brillance.",
+    "example": "La pierre gardait une nitescence discrète après le passage de la pluie."
+  },
+  {
+    "id": "fr-ee97fd8770f81e89",
+    "term": "noctiluque",
+    "kind": "adjectif",
+    "definition": "Qui luit la nuit ou produit de la lumière dans l’obscurité.",
+    "example": "L’eau noctiluque semblait s’allumer au mouvement des rames."
+  },
+  {
+    "id": "fr-b40d7fc221bd6c6b",
+    "term": "nodosité",
+    "kind": "nom féminin",
+    "definition": "Renflement rappelant un nœud, notamment sur une racine."
+  },
+  {
+    "id": "fr-5a95b7168d070a30",
+    "term": "nouaison",
+    "kind": "nom féminin",
+    "definition": "Début du développement d’un fruit après la floraison."
+  },
+  {
+    "id": "fr-eebc043e0ed94ded",
+    "term": "noue",
+    "kind": "nom féminin",
+    "definition": "Fossé peu profond où l’eau peut s’accumuler ou s’écouler."
+  },
+  {
+    "id": "fr-beb7fd46887e4ca3",
+    "term": "obérer",
+    "kind": "verbe",
+    "definition": "Accabler de dettes ou grever durablement des ressources.",
+    "example": "Ces réparations imprévues risquent d’obérer le budget du domaine."
+  },
+  {
+    "id": "fr-c242afc7b65d6393",
+    "term": "obombrer",
+    "kind": "verbe",
+    "definition": "Couvrir d’ombre ou rendre moins visible."
+  },
+  {
+    "id": "fr-96155882e9e6e213",
+    "term": "obnubiler",
+    "kind": "verbe",
+    "definition": "Occuper l’esprit au point de troubler le jugement."
+  },
+  {
+    "id": "fr-698647c119b24fa3",
+    "term": "obole",
+    "kind": "nom féminin",
+    "definition": "Don de faible valeur fait par charité ou en signe de participation."
+  },
+  {
+    "id": "fr-cb431ea4b4b531b2",
+    "term": "obsolescent",
+    "kind": "adjectif",
+    "definition": "Qui devient progressivement périmé."
+  },
+  {
+    "id": "fr-d0c8e85eafaf0c04",
+    "term": "obtempérer",
+    "kind": "verbe",
+    "definition": "Se conformer à un ordre qui vient d’être donné."
+  },
+  {
+    "id": "fr-b5f5d8e684048654",
+    "term": "occire",
+    "kind": "verbe",
+    "definition": "Tuer, dans un registre ancien ou plaisant."
+  },
+  {
+    "id": "fr-7b34a012e227b513",
+    "term": "ochlocratie",
+    "kind": "nom féminin",
+    "definition": "Forme de pouvoir où la foule impose brutalement sa volonté."
+  },
+  {
+    "id": "fr-1b352efc8164bcee",
+    "term": "ocelle",
+    "kind": "nom masculin",
+    "definition": "Tache arrondie évoquant un œil, comme sur une aile de papillon."
+  },
+  {
+    "id": "fr-392268963d117c2c",
+    "term": "ocreux",
+    "kind": "adjectif",
+    "definition": "Qui contient de l’ocre ou en a la couleur."
+  },
+  {
+    "id": "fr-6b58f8fb7a1d97be",
+    "term": "odonymie",
+    "kind": "nom féminin",
+    "definition": "Étude des noms de rues et d’autres voies de circulation."
+  },
+  {
+    "id": "fr-8cffed55b4f7c504",
+    "term": "olibrius",
+    "kind": "nom masculin",
+    "definition": "Individu bizarre dont l’allure ou la conduite attire la moquerie."
+  },
+  {
+    "id": "fr-b3e3bbfec265ea88",
+    "term": "ombrageux",
+    "kind": "adjectif",
+    "definition": "Prompt à prendre ombrage, à se méfier ou à se vexer."
+  },
+  {
+    "id": "fr-daaad3db578759f9",
+    "term": "oncial",
+    "kind": "adjectif",
+    "definition": "Relatif à une écriture ancienne aux lettres généralement arrondies."
+  },
+  {
+    "id": "fr-e9e8eefa5b92ccb3",
+    "term": "ondoiement",
+    "kind": "nom masculin",
+    "definition": "Mouvement souple et continu qui rappelle celui des vagues."
+  },
+  {
+    "id": "fr-9d765f27bffcae78",
+    "term": "onomastique",
+    "kind": "nom féminin",
+    "definition": "Étude des noms propres et de leur origine."
+  },
+  {
+    "id": "fr-fd331ce5c79716eb",
+    "term": "opalescent",
+    "kind": "adjectif",
+    "definition": "D’un aspect laiteux où apparaissent des reflets changeants.",
+    "example": "La verrière baignait l’atelier d’une lumière opalescente."
+  },
+  {
+    "id": "fr-23095431e65adb56",
+    "term": "opprobre",
+    "kind": "nom masculin",
+    "definition": "Honte publique attachée à une conduite tenue pour déshonorante."
+  },
+  {
+    "id": "fr-529c6bf36b815f0e",
+    "term": "orbe",
+    "kind": "nom masculin",
+    "definition": "Surface ou espace de forme circulaire, ou trajectoire en forme de cercle."
+  },
+  {
+    "id": "fr-3b52ab3e215dbc32",
+    "term": "oripeau",
+    "kind": "nom masculin",
+    "definition": "Vêtement voyant qui donne, avec peu de moyens, une apparence d’éclat."
+  },
+  {
+    "id": "fr-af95bd6c5d7a46d6",
+    "term": "orobanche",
+    "kind": "nom féminin",
+    "definition": "Plante sans chlorophylle qui tire sa nourriture des racines d’une autre plante."
+  },
+  {
+    "id": "fr-ca7c9fa158838ecc",
+    "term": "oronymie",
+    "kind": "nom féminin",
+    "definition": "Étude des noms de montagnes et de reliefs."
+  },
+  {
+    "id": "fr-a87b20e956a62d06",
+    "term": "orpaillage",
+    "kind": "nom masculin",
+    "definition": "Recherche de paillettes d’or, notamment dans le sable d’un cours d’eau."
+  },
+  {
+    "id": "fr-c0a3f6fd58e0e56d",
+    "term": "ostension",
+    "kind": "nom féminin",
+    "definition": "Présentation publique et solennelle, notamment de reliques."
+  },
+  {
+    "id": "fr-5c5c4f8e15e6fcb6",
+    "term": "ouvragé",
+    "kind": "adjectif",
+    "definition": "Façonné avec soin et orné de nombreux détails."
+  },
+  {
+    "id": "fr-5c2888033317b703",
+    "term": "palimpseste",
+    "kind": "nom masculin",
+    "definition": "Manuscrit dont on a effacé l’écriture pour employer de nouveau le support.",
+    "example": "Une écriture plus ancienne apparaissait encore sur le palimpseste."
+  },
+  {
+    "id": "fr-1168a5b77885293e",
+    "term": "palinodie",
+    "kind": "nom féminin",
+    "definition": "Abandon public d’une opinion que l’on défendait auparavant.",
+    "example": "Après avoir défendu le projet avec ardeur, il se livra à une étonnante palinodie."
+  },
+  {
+    "id": "fr-133f464e5c21762e",
+    "term": "pampre",
+    "kind": "nom masculin",
+    "definition": "Rameau de vigne avec ses feuilles."
+  },
+  {
+    "id": "fr-8c1301acec67f781",
+    "term": "panégyrique",
+    "kind": "nom masculin",
+    "definition": "Discours public qui célèbre les qualités ou les actes de quelqu’un."
+  },
+  {
+    "id": "fr-75cbbe7479425a51",
+    "term": "pandiculation",
+    "kind": "nom féminin",
+    "definition": "Étirement involontaire du corps qui accompagne souvent un bâillement."
+  },
+  {
+    "id": "fr-b7574df2548507a4",
+    "term": "panonceau",
+    "kind": "nom masculin",
+    "definition": "Petit panneau portant une inscription ou un signe distinctif."
+  },
+  {
+    "id": "fr-5b4037ed64761f4a",
+    "term": "panoptique",
+    "kind": "adjectif",
+    "definition": "Qui permet de surveiller l’ensemble d’un lieu depuis un point central."
+  },
+  {
+    "id": "fr-0882dce4e0a92514",
+    "term": "parangon",
+    "kind": "nom masculin",
+    "definition": "Modèle considéré comme accompli dans un domaine.",
+    "example": "On la citait comme un parangon de patience."
+  },
+  {
+    "id": "fr-a4a7db32f5b9ee26",
+    "term": "paréidolie",
+    "kind": "nom féminin",
+    "definition": "Tendance à reconnaître une forme familière dans un motif ambigu, comme un visage dans un nuage."
+  },
+  {
+    "id": "fr-b4d7273060e01bc5",
+    "term": "parèdre",
+    "kind": "nom masculin ou féminin",
+    "definition": "Divinité associée à une autre dans un culte, souvent comme compagne ou compagnon."
+  },
+  {
+    "id": "fr-9664bd1ca8b856ed",
+    "term": "parousie",
+    "kind": "nom féminin",
+    "definition": "Dans la théologie chrétienne, retour glorieux du Christ à la fin des temps."
+  },
+  {
+    "id": "fr-ff42890964ff6084",
+    "term": "parthénogenèse",
+    "kind": "nom féminin",
+    "definition": "Reproduction au cours de laquelle un organisme se développe à partir d’un ovule non fécondé."
+  },
+  {
+    "id": "fr-b70431b0aed43c04",
+    "term": "pastourelle",
+    "kind": "nom féminin",
+    "definition": "Poème médiéval qui met souvent en scène la rencontre d’un chevalier et d’une bergère."
+  },
+  {
+    "id": "fr-b5aabef571081ef7",
+    "term": "patelin",
+    "kind": "adjectif",
+    "definition": "Faussement doux dans ses manières pour obtenir la confiance."
+  },
+  {
+    "id": "fr-bbceaa600229e41e",
+    "term": "patte-d’oie",
+    "kind": "nom féminin",
+    "definition": "Disposition de plusieurs chemins qui s’écartent à partir d’un même point."
+  },
+  {
+    "id": "fr-ed1b7e3c7d32e79a",
+    "term": "paucité",
+    "kind": "nom féminin",
+    "definition": "Quantité faible au regard de ce qui serait attendu."
+  },
+  {
+    "id": "fr-1eb40d4490a88537",
+    "term": "pectoral",
+    "kind": "adjectif",
+    "definition": "Relatif à la poitrine."
+  },
+  {
+    "id": "fr-d307060c10043527",
+    "term": "pédiluve",
+    "kind": "nom masculin",
+    "definition": "Bain peu profond qui sert à nettoyer ou à traiter les pieds."
+  },
+  {
+    "id": "fr-6a2eda96bd9ca9f0",
+    "term": "pélagique",
+    "kind": "adjectif",
+    "definition": "Qui vit ou se déplace en pleine eau, à distance du fond."
+  },
+  {
+    "id": "fr-c51a6501d1aee4e0",
+    "term": "pénates",
+    "kind": "nom masculin pluriel",
+    "definition": "Divinités romaines protectrices du foyer ou, dans un emploi plaisant, le foyer lui-même."
+  },
+  {
+    "id": "fr-cec4ef6ef8cf1088",
+    "term": "pénultième",
+    "kind": "adjectif",
+    "definition": "Qui vient juste avant le dernier."
+  },
+  {
+    "id": "fr-db94f78a9a733e0c",
+    "term": "périgée",
+    "kind": "nom masculin",
+    "definition": "Point de l’orbite d’un astre ou d’un satellite où il est le plus proche de la Terre."
+  },
+  {
+    "id": "fr-f08c85dc6e07593c",
+    "term": "pétrichor",
+    "kind": "nom masculin",
+    "definition": "Odeur qui émane d’un sol sec lorsque la pluie commence à le mouiller.",
+    "example": "À la première averse, le pétrichor envahit le jardin."
+  },
+  {
+    "id": "fr-5a884798d1410941",
+    "term": "pétulant",
+    "kind": "adjectif",
+    "definition": "Rempli d’une vivacité qui se traduit par des gestes ou des paroles spontanés."
+  },
+  {
+    "id": "fr-a737cd62a4cfc2a3",
+    "term": "philistin",
+    "kind": "nom masculin",
+    "definition": "Personne indifférente aux arts et qui se satisfait de goûts convenus."
+  },
+  {
+    "id": "fr-5624752e3d4e0632",
+    "term": "phosphène",
+    "kind": "nom masculin",
+    "definition": "Sensation de lumière perçue alors qu’aucune lumière n’entre dans l’œil."
+  },
+  {
+    "id": "fr-60cad78e38af1409",
+    "term": "phylactère",
+    "kind": "nom masculin",
+    "definition": "Banderole portant une inscription dans une image, ou bulle de bande dessinée."
+  },
+  {
+    "id": "fr-b07bea84bd6366f3",
+    "term": "physiognomonie",
+    "kind": "nom féminin",
+    "definition": "Ancienne pratique qui prétendait déduire le caractère des traits du visage."
+  },
+  {
+    "id": "fr-d9fbe941d2ff45ad",
+    "term": "piaffer",
+    "kind": "verbe",
+    "definition": "Battre le sol en piétinant sur place, en parlant d’un cheval."
+  },
+  {
+    "id": "fr-59188fc488a46f36",
+    "term": "picrocholin",
+    "kind": "adjectif",
+    "definition": "Qui oppose avec acharnement des personnes pour un enjeu dérisoire."
+  },
+  {
+    "id": "fr-e18a0b7265631da9",
+    "term": "pignouf",
+    "kind": "nom masculin",
+    "definition": "Personne dont les manières paraissent grossières et prétentieuses."
+  },
+  {
+    "id": "fr-34dc02a736ede183",
+    "term": "pilastre",
+    "kind": "nom masculin",
+    "definition": "Pilier de faible saillie engagé dans un mur."
+  },
+  {
+    "id": "fr-697b25e513c47990",
+    "term": "pléthore",
+    "kind": "nom féminin",
+    "definition": "Très grande abondance qui peut devenir excessive."
+  },
+  {
+    "id": "fr-41a4b4a1081b6a69",
+    "term": "plumitif",
+    "kind": "nom masculin",
+    "definition": "Écrivain ou journaliste jugé médiocre, dans un emploi dépréciatif."
+  },
+  {
+    "id": "fr-1eb9eedd66b36418",
+    "term": "plutonien",
+    "kind": "adjectif",
+    "definition": "Qui évoque le monde souterrain de Pluton ou, en géologie, des roches formées en profondeur."
+  },
+  {
+    "id": "fr-f46be9ca448471a0",
+    "term": "pochade",
+    "kind": "nom féminin",
+    "definition": "Petite peinture exécutée rapidement pour saisir une impression.",
+    "example": "La peintre réalisa une pochade avant que la lumière ne change."
+  },
+  {
+    "id": "fr-3c3d649ae26b8e6a",
+    "term": "polysémie",
+    "kind": "nom féminin",
+    "definition": "Propriété d’un mot ou d’une expression qui possède plusieurs sens."
+  },
+  {
+    "id": "fr-4d99bc197c24e1fa",
+    "term": "poncif",
+    "kind": "nom masculin",
+    "definition": "Idée ou formule devenue banale à force d’être répétée."
+  },
+  {
+    "id": "fr-a1de780575f650fe",
+    "term": "porphyre",
+    "kind": "nom masculin",
+    "definition": "Roche dont de gros cristaux se détachent sur une pâte plus fine."
+  },
+  {
+    "id": "fr-7c43a5b916d77dee",
+    "term": "potron-minet",
+    "kind": "nom masculin",
+    "definition": "Dans « dès potron-minet », indique une heure très matinale.",
+    "example": "Il gagnait le marché dès potron-minet."
+  },
+  {
+    "id": "fr-4fea70bbc57ef047",
+    "term": "pourpre",
+    "kind": "nom féminin",
+    "definition": "Couleur rouge violacée, autrefois liée à un colorant précieux."
+  },
+  {
+    "id": "fr-8083c2331b633dda",
+    "term": "prandial",
+    "kind": "adjectif",
+    "definition": "Qui a lieu pendant un repas ou s’y rapporte."
+  },
+  {
+    "id": "fr-517dd097738c20e1",
+    "term": "prééminence",
+    "kind": "nom féminin",
+    "definition": "Rang supérieur ou autorité jugée plus importante."
+  },
+  {
+    "id": "fr-46b6e7396fb7a474",
+    "term": "prélassement",
+    "kind": "nom masculin",
+    "definition": "Repos que l’on prend en s’étendant avec complaisance."
+  },
+  {
+    "id": "fr-8600436865bed9ab",
+    "term": "prévarication",
+    "kind": "nom féminin",
+    "definition": "Manquement grave d’une personne publique aux devoirs de sa charge."
+  },
+  {
+    "id": "fr-d4c6dddd7cfd91c9",
+    "term": "probité",
+    "kind": "nom féminin",
+    "definition": "Honnêteté scrupuleuse dans la conduite et les affaires."
+  },
+  {
+    "id": "fr-e8db201567e0aa95",
+    "term": "proboscis",
+    "kind": "nom féminin",
+    "definition": "Trompe utilisée pour prendre des aliments ou, chez certains animaux, pour explorer le milieu."
+  },
+  {
+    "id": "fr-6711044a84adfc06",
+    "term": "prodrome",
+    "kind": "nom masculin",
+    "definition": "Signe précurseur d’un événement ou d’une maladie."
+  },
+  {
+    "id": "fr-cb36a20dd7adbd5a",
+    "term": "prolégomènes",
+    "kind": "nom masculin pluriel",
+    "definition": "Développements préliminaires qui posent les bases d’un exposé."
+  },
+  {
+    "id": "fr-07f09f04c6f44bd9",
+    "term": "prolixe",
+    "kind": "adjectif",
+    "definition": "Qui multiplie les mots et les détails au point de devenir trop long."
+  },
+  {
+    "id": "fr-5b9f7f942d159793",
+    "term": "promontoire",
+    "kind": "nom masculin",
+    "definition": "Relief élevé qui s’avance au-dessus de la mer ou d’une plaine."
+  },
+  {
+    "id": "fr-c5e51da04b803f20",
+    "term": "prosélyte",
+    "kind": "nom masculin",
+    "definition": "Personne récemment convertie à une croyance ou nouvellement acquise à une cause."
+  },
+  {
+    "id": "fr-3f66046388fc10f8",
+    "term": "prosopopée",
+    "kind": "nom féminin",
+    "definition": "Figure qui donne la parole à un mort, à un absent, à un objet ou à une idée."
+  },
+  {
+    "id": "fr-1a9e7074bc0896d2",
+    "term": "proterve",
+    "kind": "adjectif",
+    "definition": "D’une insolence hardie et provocatrice."
+  },
+  {
+    "id": "fr-62236ac83d750e5f",
+    "term": "pruine",
+    "kind": "nom féminin",
+    "definition": "Fine couche poudreuse qui recouvre naturellement certains fruits, comme les prunes.",
+    "example": "Elle prit les prunes avec précaution pour ne pas effacer leur pruine."
+  },
+  {
+    "id": "fr-a692e68c0c4978c0",
+    "term": "psittacisme",
+    "kind": "nom masculin",
+    "definition": "Répétition de paroles que l’on reproduit sans en saisir le sens."
+  },
+  {
+    "id": "fr-9212d6773b741b2b",
+    "term": "pulpeux",
+    "kind": "adjectif",
+    "definition": "Abondamment pourvu de chair tendre, en parlant notamment d’un fruit."
+  },
+  {
+    "id": "fr-4ba76d1583c0410d",
+    "term": "punique",
+    "kind": "adjectif",
+    "definition": "Relatif à la civilisation carthaginoise."
+  },
+  {
+    "id": "fr-3f8a0d5cb7a83f4c",
+    "term": "pusillanime",
+    "kind": "adjectif",
+    "definition": "Qui manque de courage et se laisse décourager facilement.",
+    "example": "Le conseiller pusillanime renonça au premier signe de désaccord."
+  },
+  {
+    "id": "fr-74a3388621c82728",
+    "term": "pyrrhonisme",
+    "kind": "nom masculin",
+    "definition": "Doctrine sceptique associée à Pyrrhon et à la suspension du jugement."
+  },
+  {
+    "id": "fr-44f38a8e83ab498e",
+    "term": "quadrige",
+    "kind": "nom masculin",
+    "definition": "Char antique tiré par quatre chevaux de front."
+  },
+  {
+    "id": "fr-91fa942722b5a323",
+    "term": "quérulence",
+    "kind": "nom féminin",
+    "definition": "Disposition à multiplier les revendications et les démarches contentieuses."
+  },
+  {
+    "id": "fr-a105073ffc12840e",
+    "term": "quibus",
+    "kind": "nom masculin",
+    "definition": "Argent ou moyens nécessaires pour régler une dépense, dans un usage familier vieilli."
+  },
+  {
+    "id": "fr-bf2d6c9a130a8c18",
+    "term": "quiddité",
+    "kind": "nom féminin",
+    "definition": "Ce qui définit l’essence d’une chose."
+  },
+  {
+    "id": "fr-1e50c3d1f9fbabfa",
+    "term": "quinconce",
+    "kind": "nom masculin",
+    "definition": "Disposition en rangées décalées, comme les cinq points d’un dé.",
+    "example": "Le jardinier planta les arbres en quinconce."
+  },
+  {
+    "id": "fr-81fbf01a124bd678",
+    "term": "quolibet",
+    "kind": "nom masculin",
+    "definition": "Raillerie familière lancée à quelqu’un pour le faire paraître ridicule."
+  },
+  {
+    "id": "fr-3d279766eda9d3b1",
+    "term": "rabelaisien",
+    "kind": "adjectif",
+    "definition": "Qui évoque la gaieté truculente et la liberté de ton de Rabelais.",
+    "example": "Le récit prenait un tour rabelaisien à chaque épisode du banquet."
+  },
+  {
+    "id": "fr-5de2caf7f4bc6008",
+    "term": "raillerie",
+    "kind": "nom féminin",
+    "definition": "Moquerie formulée d’un ton plus ou moins mordant."
+  },
+  {
+    "id": "fr-ebef380e8463f8b7",
+    "term": "ramage",
+    "kind": "nom masculin",
+    "definition": "Chant des oiseaux ou motif décoratif fait de branches et de feuilles."
+  },
+  {
+    "id": "fr-5dc518befbf251ab",
+    "term": "ramentevoir",
+    "kind": "verbe",
+    "definition": "Rappeler au souvenir, dans la langue ancienne."
+  },
+  {
+    "id": "fr-acaf9c5d6c475b60",
+    "term": "rancune",
+    "kind": "nom féminin",
+    "definition": "Ressentiment persistant né d’une offense."
+  },
+  {
+    "id": "fr-a02081e25b59e5c3",
+    "term": "rapetasser",
+    "kind": "verbe",
+    "definition": "Réparer sommairement un vêtement avec des pièces."
+  },
+  {
+    "id": "fr-492836868bdf39c8",
+    "term": "réclusion",
+    "kind": "nom féminin",
+    "definition": "État d’une personne qui vit ou se trouve enfermée à l’écart."
+  },
+  {
+    "id": "fr-1ea98fae60383202",
+    "term": "récriminer",
+    "kind": "verbe",
+    "definition": "Se plaindre en adressant des reproches insistants."
+  },
+  {
+    "id": "fr-22da38d193033d66",
+    "term": "redolent",
+    "kind": "adjectif",
+    "definition": "Qui exhale une odeur, dans un emploi littéraire rare."
+  },
+  {
+    "id": "fr-3b5ec6d731bf8eef",
+    "term": "reître",
+    "kind": "nom masculin",
+    "definition": "Cavalier mercenaire des anciens États allemands ou, au figuré, soldat brutal."
+  },
+  {
+    "id": "fr-3ee214246b113075",
+    "term": "relent",
+    "kind": "nom masculin",
+    "definition": "Odeur désagréable qui persiste ou remonte après un temps."
+  },
+  {
+    "id": "fr-75a552a3bf697dd7",
+    "term": "remugle",
+    "kind": "nom masculin",
+    "definition": "Odeur de renfermé ou d’humidité qui se dégage dans un lieu mal ventilé.",
+    "example": "Un remugle montait de la cave après l’orage."
+  },
+  {
+    "id": "fr-fe2da8b4c7781b74",
+    "term": "rémanence",
+    "kind": "nom féminin",
+    "definition": "Persistance d’un effet après la disparition de sa cause."
+  },
+  {
+    "id": "fr-6d5947f73c0f1a63",
+    "term": "remembrer",
+    "kind": "verbe",
+    "definition": "Réunir des parcelles dispersées en ensembles plus vastes."
+  },
+  {
+    "id": "fr-2754c9102d3e91d8",
+    "term": "rémission",
+    "kind": "nom féminin",
+    "definition": "Atténuation ou disparition temporaire des signes d’une maladie."
+  },
+  {
+    "id": "fr-1ca0f99f6193ddda",
+    "term": "replet",
+    "kind": "adjectif",
+    "definition": "D’une corpulence arrondie, sans nécessairement être très gros."
+  },
+  {
+    "id": "fr-0d645758c4ee53d4",
+    "term": "résipiscence",
+    "kind": "nom féminin",
+    "definition": "Reconnaissance d’une faute qui s’accompagne d’un retour à une meilleure conduite.",
+    "example": "Le conte s’achève sur la résipiscence du personnage le plus orgueilleux."
+  },
+  {
+    "id": "fr-31546a954e8b7722",
+    "term": "retable",
+    "kind": "nom masculin",
+    "definition": "Ouvrage peint, sculpté ou architecturé placé derrière l’autel d’une église."
+  },
+  {
+    "id": "fr-5bad1acc38cd3965",
+    "term": "réticulaire",
+    "kind": "adjectif",
+    "definition": "Disposé en réseau ou formé comme les mailles d’un filet."
+  },
+  {
+    "id": "fr-f42910de9d2ed9db",
+    "term": "révérence",
+    "kind": "nom féminin",
+    "definition": "Salut marqué par une inclinaison du corps ou une flexion des genoux."
+  },
+  {
+    "id": "fr-7162977352c06954",
+    "term": "ribambelle",
+    "kind": "nom féminin",
+    "definition": "Longue suite de personnes ou de choses semblables."
+  },
+  {
+    "id": "fr-c9755c3928096f31",
+    "term": "riquiqui",
+    "kind": "adjectif",
+    "definition": "Si petit qu’il en paraît insignifiant."
+  },
+  {
+    "id": "fr-f810ca2cdb04c68d",
+    "term": "rocaille",
+    "kind": "nom féminin",
+    "definition": "Ornement composé de formes imitant les rochers et les coquillages."
+  },
+  {
+    "id": "fr-909acbb2247261a5",
+    "term": "ronce",
+    "kind": "nom féminin",
+    "definition": "Arbrisseau à tiges épineuses, dont certaines espèces donnent des mûres."
+  },
+  {
+    "id": "fr-a0aaee2352b532ea",
+    "term": "ronde-bosse",
+    "kind": "nom féminin",
+    "definition": "Sculpture en volume détachée de son fond, visible de plusieurs côtés."
+  },
+  {
+    "id": "fr-9597a2980a9fc9e0",
+    "term": "roquentin",
+    "kind": "nom masculin",
+    "definition": "Vieillard ridicule ou ancien soudard, dans des emplois anciens."
+  },
+  {
+    "id": "fr-8c1a963588d3e42f",
+    "term": "rouerie",
+    "kind": "nom féminin",
+    "definition": "Ruse habile, employée sans grand scrupule."
+  },
+  {
+    "id": "fr-864167d35323d793",
+    "term": "rubigineux",
+    "kind": "adjectif",
+    "definition": "Qui a la couleur de la rouille."
+  },
+  {
+    "id": "fr-68f6333acfed7bfb",
+    "term": "rutilant",
+    "kind": "adjectif",
+    "definition": "Qui brille d’un éclat vif, parfois rouge ou doré."
+  },
+  {
+    "id": "fr-ef7e84955567e088",
+    "term": "sacripant",
+    "kind": "nom masculin",
+    "definition": "Personne jugée friponne ou capable de mauvais tours."
+  },
+  {
+    "id": "fr-da4bb27e41c83331",
+    "term": "sagace",
+    "kind": "adjectif",
+    "definition": "Qui comprend rapidement ce qui échappe à d’autres."
+  },
+  {
+    "id": "fr-ed9c0631fb00d5a6",
+    "term": "salicorne",
+    "kind": "nom féminin",
+    "definition": "Plante charnue des terrains salés, dont certaines espèces sont comestibles."
+  },
+  {
+    "id": "fr-ebe9bbf250100715",
+    "term": "salutaire",
+    "kind": "adjectif",
+    "definition": "Qui favorise la santé ou permet d’éviter un mal."
+  },
+  {
+    "id": "fr-a6a4dbe0cb50cc45",
+    "term": "santon",
+    "kind": "nom masculin",
+    "definition": "Petite figurine de crèche, traditionnellement fabriquée en Provence."
+  },
+  {
+    "id": "fr-3df6f01cca479bc1",
+    "term": "sapience",
+    "kind": "nom féminin",
+    "definition": "Sagesse nourrie de savoir et de discernement."
+  },
+  {
+    "id": "fr-9f604525de902f7c",
+    "term": "sarcelle",
+    "kind": "nom féminin",
+    "definition": "Petit canard sauvage qui fréquente notamment les zones humides."
+  },
+  {
+    "id": "fr-0b0024c3b7a14bf2",
+    "term": "saturnien",
+    "kind": "adjectif",
+    "definition": "D’un tempérament sombre et mélancolique, dans l’ancienne tradition astrologique."
+  },
+  {
+    "id": "fr-1598dee8a338f261",
+    "term": "satyre",
+    "kind": "nom masculin",
+    "definition": "Être des bois de la mythologie grecque, associé au cortège de Dionysos."
+  },
+  {
+    "id": "fr-2be20c17a59ef16f",
+    "term": "saumâtre",
+    "kind": "adjectif",
+    "definition": "Légèrement salé et désagréable au goût."
+  },
+  {
+    "id": "fr-4dad040441351644",
+    "term": "saur",
+    "kind": "adjectif",
+    "definition": "D’un brun tirant sur le jaune, comme le hareng fumé."
+  },
+  {
+    "id": "fr-303d416560200daa",
+    "term": "scabreux",
+    "kind": "adjectif",
+    "definition": "Délicat ou périlleux à traiter, notamment parce qu’il touche aux mœurs."
+  },
+  {
+    "id": "fr-32d7241d873789c7",
+    "term": "scansion",
+    "kind": "nom féminin",
+    "definition": "Action de marquer le rythme d’un vers ou d’une suite de paroles."
+  },
+  {
+    "id": "fr-3bfcf080e81545d4",
+    "term": "scaphandre",
+    "kind": "nom masculin",
+    "definition": "Équipement qui permet de subsister dans un milieu où l’on ne peut respirer."
+  },
+  {
+    "id": "fr-cdbe2624fb94575f",
+    "term": "scorie",
+    "kind": "nom féminin",
+    "definition": "Résidu solide issu d’une fusion de métal ou d’une activité volcanique."
+  },
+  {
+    "id": "fr-d575766e65457bed",
+    "term": "scotomiser",
+    "kind": "verbe",
+    "definition": "Écarter de sa perception un fait susceptible de déranger son jugement."
+  },
+  {
+    "id": "fr-d4eb310f8300e4e4",
+    "term": "sélénite",
+    "kind": "nom masculin",
+    "definition": "Habitant imaginaire de la Lune."
+  },
+  {
+    "id": "fr-cca3a11734e8c669",
+    "term": "sélénographie",
+    "kind": "nom féminin",
+    "definition": "Description et cartographie de la surface lunaire."
+  },
+  {
+    "id": "fr-d3960cb176630fad",
+    "term": "sémillant",
+    "kind": "adjectif",
+    "definition": "Plein d’une vivacité légère et enjouée.",
+    "example": "Malgré l’heure, le guide demeurait sémillant."
+  },
+  {
+    "id": "fr-4e8665622c117dc1",
+    "term": "sénescence",
+    "kind": "nom féminin",
+    "definition": "Vieillissement naturel d’un être vivant, d’un tissu ou d’une cellule."
+  },
+  {
+    "id": "fr-25a6d2240725b688",
+    "term": "sentencieux",
+    "kind": "adjectif",
+    "definition": "Qui énonce ses opinions sur un ton de maxime ou de leçon."
+  },
+  {
+    "id": "fr-45ac969bcede3758",
+    "term": "séraphique",
+    "kind": "adjectif",
+    "definition": "Qui rappelle la douceur et la pureté prêtées aux anges."
+  },
+  {
+    "id": "fr-a4ae5ea7a77c1001",
+    "term": "sérendipité",
+    "kind": "nom féminin",
+    "definition": "Découverte heureuse née du hasard et de l’attention portée à l’inattendu.",
+    "example": "Cette découverte doit autant à la sérendipité qu’à la curiosité de la chercheuse."
+  },
+  {
+    "id": "fr-ca7d8efe434990f6",
+    "term": "serfouette",
+    "kind": "nom féminin",
+    "definition": "Petit outil de jardinage doté d’une panne et souvent de dents."
+  },
+  {
+    "id": "fr-02b9fac9ebf93a70",
+    "term": "sermonnaire",
+    "kind": "nom masculin",
+    "definition": "Recueil de sermons."
+  },
+  {
+    "id": "fr-7e51d9193f68b147",
+    "term": "sérac",
+    "kind": "nom masculin",
+    "definition": "Bloc ou aiguille de glace qui se forme à la surface fracturée d’un glacier."
+  },
+  {
+    "id": "fr-99b0bdc5335cdf46",
+    "term": "sibilant",
+    "kind": "adjectif",
+    "definition": "Qui produit un son aigu semblable à un sifflement."
+  },
+  {
+    "id": "fr-65d2538a6671acc5",
+    "term": "sibyllin",
+    "kind": "adjectif",
+    "definition": "Dont le sens est très difficile à saisir, comme celui d’un oracle.",
+    "example": "La réponse sibylline du gardien ne les avança guère."
+  },
+  {
+    "id": "fr-493f5f526d16287a",
+    "term": "simarre",
+    "kind": "nom féminin",
+    "definition": "Longue robe ample portée autrefois comme vêtement d’apparat ou de fonction."
+  },
+  {
+    "id": "fr-b354bf50f5b912d1",
+    "term": "simulacre",
+    "kind": "nom masculin",
+    "definition": "Apparence qui imite une réalité, parfois pour tromper."
+  },
+  {
+    "id": "fr-8eba9c7b29a95ea9",
+    "term": "sinécure",
+    "kind": "nom féminin",
+    "definition": "Emploi qui assure un revenu en demandant très peu de travail."
+  },
+  {
+    "id": "fr-bd03e92e719a9b76",
+    "term": "smaragdin",
+    "kind": "adjectif",
+    "definition": "D’un vert éclatant qui rappelle l’émeraude.",
+    "example": "Un rayon traversait le verre smaragdin."
+  },
+  {
+    "id": "fr-32eb3bcc602e6ab9",
+    "term": "solécisme",
+    "kind": "nom masculin",
+    "definition": "Faute qui porte sur la construction grammaticale d’une phrase."
+  },
+  {
+    "id": "fr-024c1b055d74e747",
+    "term": "soliflore",
+    "kind": "nom masculin",
+    "definition": "Vase étroit conçu pour recevoir une seule fleur."
+  },
+  {
+    "id": "fr-784269cb532407bb",
+    "term": "soliloque",
+    "kind": "nom masculin",
+    "definition": "Paroles qu’une personne s’adresse à elle-même."
+  },
+  {
+    "id": "fr-d7829b1ed0007c90",
+    "term": "soporifique",
+    "kind": "adjectif",
+    "definition": "Qui invite au sommeil, par action physique ou par ennui."
+  },
+  {
+    "id": "fr-c8383ca4e3e350ee",
+    "term": "sororal",
+    "kind": "adjectif",
+    "definition": "Qui concerne les sœurs ou rappelle leur relation."
+  },
+  {
+    "id": "fr-c1c5c9e97db4b5be",
+    "term": "soubresaut",
+    "kind": "nom masculin",
+    "definition": "Mouvement brusque et involontaire, analogue à un petit bond."
+  },
+  {
+    "id": "fr-2b17d422eedbab84",
+    "term": "souffreteux",
+    "kind": "adjectif",
+    "definition": "D’une santé fragile et souvent souffrant."
+  },
+  {
+    "id": "fr-9037347ba6871c6a",
+    "term": "souquenille",
+    "kind": "nom féminin",
+    "definition": "Ancien vêtement de travail grossier, ou habit misérable."
+  },
+  {
+    "id": "fr-683365a860bb9118",
+    "term": "spadassin",
+    "kind": "nom masculin",
+    "definition": "Bretteur qui se bat volontiers pour l’argent ou par goût de la provocation."
+  },
+  {
+    "id": "fr-68fb2af93a0fa8b1",
+    "term": "spicilège",
+    "kind": "nom masculin",
+    "definition": "Recueil de notes, de pièces ou de textes réunis au fil de lectures."
+  },
+  {
+    "id": "fr-91ff6e3a9d7be39d",
+    "term": "spinescent",
+    "kind": "adjectif",
+    "definition": "Qui se termine en pointe épineuse ou devient épineux."
+  },
+  {
+    "id": "fr-73efebaa58d139ac",
+    "term": "splénique",
+    "kind": "adjectif",
+    "definition": "Qui se rapporte à la rate."
+  },
+  {
+    "id": "fr-29194dcb23c92d2e",
+    "term": "stentorien",
+    "kind": "adjectif",
+    "definition": "D’une puissance retentissante, surtout en parlant d’une voix."
+  },
+  {
+    "id": "fr-9fda9340d353f688",
+    "term": "stipendié",
+    "kind": "adjectif",
+    "definition": "Rétribué pour servir une cause ou un intérêt, souvent avec une nuance de mépris."
+  },
+  {
+    "id": "fr-36877a717c932a6c",
+    "term": "stridulation",
+    "kind": "nom féminin",
+    "definition": "Son aigu produit notamment par le frottement de certaines parties du corps d’un insecte."
+  },
+  {
+    "id": "fr-11c8acb4f8395c66",
+    "term": "stupeur",
+    "kind": "nom féminin",
+    "definition": "État de sidération qui suspend momentanément la réaction."
+  },
+  {
+    "id": "fr-fcddc483974db2b1",
+    "term": "suave",
+    "kind": "adjectif",
+    "definition": "D’une douceur délicate qui charme les sens."
+  },
+  {
+    "id": "fr-de80f76ca445da53",
+    "term": "subdiaphane",
+    "kind": "adjectif",
+    "definition": "Légèrement transparent, sans être tout à fait diaphane."
+  },
+  {
+    "id": "fr-f2cdd4468c6baf4c",
+    "term": "subreptice",
+    "kind": "adjectif",
+    "definition": "Accompli secrètement en profitant d’un moment où personne ne s’en aperçoit.",
+    "example": "Une visite subreptice au grenier suffit à résoudre l’énigme."
+  },
+  {
+    "id": "fr-7a7daf332dc7e1e1",
+    "term": "sublunaire",
+    "kind": "adjectif",
+    "definition": "Dans d’anciennes cosmologies, qui se trouve au-dessous de la sphère de la Lune."
+  },
+  {
+    "id": "fr-589da8d9beeeafc7",
+    "term": "suranné",
+    "kind": "adjectif",
+    "definition": "Qui a vieilli au point d’évoquer les usages d’une autre époque.",
+    "example": "Le salon avait le charme un peu suranné des anciens hôtels."
+  },
+  {
+    "id": "fr-6e040c13b1b1b99f",
+    "term": "surérogatoire",
+    "kind": "adjectif",
+    "definition": "Qui va au-delà de ce qui est nécessaire ou demandé."
+  },
+  {
+    "id": "fr-0d5c5d7c5a456935",
+    "term": "susurrer",
+    "kind": "verbe",
+    "definition": "Dire tout bas, d’une voix comparable à un murmure."
+  },
+  {
+    "id": "fr-e7bf45be9efbcdc6",
+    "term": "sybarite",
+    "kind": "nom masculin",
+    "definition": "Personne qui fait grand cas du luxe, du confort et des plaisirs.",
+    "example": "En vrai sybarite, il prit le temps de choisir le fauteuil et de goûter le vin."
+  },
+  {
+    "id": "fr-4ceba2d07773b947",
+    "term": "syllepse",
+    "kind": "nom féminin",
+    "definition": "Figure ou construction où un mot se comprend simultanément de plusieurs façons, ou s’accorde selon le sens."
+  },
+  {
+    "id": "fr-09b5c0ff7dde74dd",
+    "term": "synecdoque",
+    "kind": "nom féminin",
+    "definition": "Figure qui désigne le tout par une partie, ou une partie par le tout."
+  },
+  {
+    "id": "fr-70df010da681603c",
+    "term": "syzygie",
+    "kind": "nom féminin",
+    "definition": "Alignement de trois corps célestes, comme le Soleil, la Terre et la Lune."
+  },
+  {
+    "id": "fr-52425e88fa7a0772",
+    "term": "taciturne",
+    "kind": "adjectif",
+    "definition": "Qui parle peu et garde volontiers le silence."
+  },
+  {
+    "id": "fr-1d6088cb09f04a64",
+    "term": "taiseux",
+    "kind": "adjectif",
+    "definition": "Qui parle peu et préfère garder ses pensées pour lui."
+  },
+  {
+    "id": "fr-b433c161503ff8d7",
+    "term": "talmouse",
+    "kind": "nom féminin",
+    "definition": "Petit chausson de pâte habituellement garni de fromage."
+  },
+  {
+    "id": "fr-45b7afb8e16b1cfd",
+    "term": "tancer",
+    "kind": "verbe",
+    "definition": "Faire à quelqu’un des reproches sévères."
+  },
+  {
+    "id": "fr-22c7c56b7faa1e11",
+    "term": "tarabiscoté",
+    "kind": "adjectif",
+    "definition": "Compliqué ou orné à l’excès au point de nuire à la clarté."
+  },
+  {
+    "id": "fr-d0e8039e50bff58a",
+    "term": "térébinthe",
+    "kind": "nom masculin",
+    "definition": "Arbuste méditerranéen qui fournit une résine odorante."
+  },
+  {
+    "id": "fr-a7cea9dd2e31dea5",
+    "term": "tergiverser",
+    "kind": "verbe",
+    "definition": "Retarder le moment de se décider par des détours ou des hésitations."
+  },
+  {
+    "id": "fr-5947585e9aafb6e3",
+    "term": "tesselle",
+    "kind": "nom féminin",
+    "definition": "Petit élément de pierre, de verre ou de céramique utilisé pour composer une mosaïque.",
+    "example": "Quelques tesselles bleues figuraient encore la surface de l’eau."
+  },
+  {
+    "id": "fr-6e5d2a82726453b2",
+    "term": "thébaïde",
+    "kind": "nom féminin",
+    "definition": "Lieu retiré où l’on mène une vie solitaire."
+  },
+  {
+    "id": "fr-2bb462cf8662cc58",
+    "term": "thuriféraire",
+    "kind": "nom masculin",
+    "definition": "Porteur d’encensoir ou, au figuré, admirateur qui multiplie les louanges."
+  },
+  {
+    "id": "fr-26d46edcf8f9bd77",
+    "term": "tintinnabuler",
+    "kind": "verbe",
+    "definition": "Produire une suite de tintements légers, comme le feraient de petites cloches."
+  },
+  {
+    "id": "fr-260e9f9a029acf8d",
+    "term": "tiretaine",
+    "kind": "nom féminin",
+    "definition": "Ancienne étoffe généralement composée de laine mêlée à une autre fibre."
+  },
+  {
+    "id": "fr-e202ff49519cd370",
+    "term": "tituber",
+    "kind": "verbe",
+    "definition": "Marcher en chancelant, faute de bien maîtriser ses appuis."
+  },
+  {
+    "id": "fr-fd394a83e9e40cab",
+    "term": "tohubohu",
+    "kind": "nom masculin",
+    "definition": "Grand bruit accompagné de confusion et de désordre."
+  },
+  {
+    "id": "fr-4d7a17a6a233ed3e",
+    "term": "torpide",
+    "kind": "adjectif",
+    "definition": "Qui présente une faible activité ou une grande lenteur."
+  },
+  {
+    "id": "fr-70b855cf14c292a9",
+    "term": "tortu",
+    "kind": "adjectif",
+    "definition": "Courbé ou irrégulier, parfois employé pour qualifier un raisonnement retors."
+  },
+  {
+    "id": "fr-82f9c1857f390f14",
+    "term": "touche-à-tout",
+    "kind": "nom masculin ou féminin",
+    "definition": "Personne qui s’intéresse et s’essaie à des activités très variées."
+  },
+  {
+    "id": "fr-c3bf5f948933872b",
+    "term": "tourbe",
+    "kind": "nom féminin",
+    "definition": "Matière issue de l’accumulation et de la décomposition incomplète de végétaux en milieu humide."
+  },
+  {
+    "id": "fr-785b6d1a68b59f91",
+    "term": "tracassin",
+    "kind": "nom masculin",
+    "definition": "Personne agitée qui se donne du mal pour peu de chose."
+  },
+  {
+    "id": "fr-0f6c51fb7a0e9818",
+    "term": "tracasserie",
+    "kind": "nom féminin",
+    "definition": "Petite difficulté répétée et importune."
+  },
+  {
+    "id": "fr-5b13338942807df3",
+    "term": "traîne-savate",
+    "kind": "nom masculin ou féminin",
+    "definition": "Terme familier et péjoratif pour désigner une personne très pauvre ou mal vêtue."
+  },
+  {
+    "id": "fr-6faecbfebda6655d",
+    "term": "transir",
+    "kind": "verbe",
+    "definition": "Saisir de froid ou, au figuré, figer sous l’effet d’une forte émotion."
+  },
+  {
+    "id": "fr-181ca239af5720cf",
+    "term": "trébuchet",
+    "kind": "nom masculin",
+    "definition": "Ancienne machine de siège qui lançait des projectiles à l’aide d’un contrepoids."
+  },
+  {
+    "id": "fr-ee784642318b5c22",
+    "term": "tréfonds",
+    "kind": "nom masculin",
+    "definition": "Partie la plus profonde et la moins visible d’une chose."
+  },
+  {
+    "id": "fr-ba0ace7230549dd2",
+    "term": "trémulation",
+    "kind": "nom féminin",
+    "definition": "Suite de tremblements fins et rapides."
+  },
+  {
+    "id": "fr-c9b5d218015a56f8",
+    "term": "tressaillir",
+    "kind": "verbe",
+    "definition": "Éprouver un tressaillement sous l’effet d’une surprise ou d’une émotion."
+  },
+  {
+    "id": "fr-fb03a44fb90b7e94",
+    "term": "tribulation",
+    "kind": "nom féminin",
+    "definition": "Épreuve pénible rencontrée au cours d’une existence ou d’une entreprise."
+  },
+  {
+    "id": "fr-85e5f22109dea36d",
+    "term": "truchement",
+    "kind": "nom masculin",
+    "definition": "Intermédiaire par lequel on agit, communique ou obtient quelque chose.",
+    "example": "Ils se parlèrent par le truchement d’une interprète."
+  },
+  {
+    "id": "fr-53b7e3e1428d05fb",
+    "term": "truculence",
+    "kind": "nom féminin",
+    "definition": "Vigueur expressive teintée d’exubérance et de crudité."
+  },
+  {
+    "id": "fr-64d691d090654cb3",
+    "term": "trumeau",
+    "kind": "nom masculin",
+    "definition": "Partie de mur entre deux ouvertures ou pilier qui divise en deux une grande baie."
+  },
+  {
+    "id": "fr-b87f35c6da745746",
+    "term": "turlupin",
+    "kind": "nom masculin",
+    "definition": "Bouffon qui cherche à faire rire avec des plaisanteries faciles."
+  },
+  {
+    "id": "fr-5a181661ddaf981b",
+    "term": "ubac",
+    "kind": "nom masculin",
+    "definition": "Versant d’une vallée de montagne qui reçoit le moins de soleil.",
+    "example": "La neige persistait sur l’ubac alors que l’adret avait déjà verdi."
+  },
+  {
+    "id": "fr-5f60c7734d22a197",
+    "term": "ubiquité",
+    "kind": "nom féminin",
+    "definition": "Faculté d’être présent en plusieurs lieux à la fois."
+  },
+  {
+    "id": "fr-caa6c4b7c51e8de4",
+    "term": "uliginaire",
+    "kind": "adjectif",
+    "definition": "Qui vit ou pousse dans les lieux humides et marécageux."
+  },
+  {
+    "id": "fr-09a53fe9ef5da40e",
+    "term": "ululer",
+    "kind": "verbe",
+    "definition": "Pousser un cri prolongé, notamment en parlant d’un hibou."
+  },
+  {
+    "id": "fr-63f55c0ed2d2c77b",
+    "term": "umbratile",
+    "kind": "adjectif",
+    "definition": "Qui se plaît à l’ombre ou mène une vie retirée."
+  },
+  {
+    "id": "fr-97da79e23f594838",
+    "term": "univoque",
+    "kind": "adjectif",
+    "definition": "Qui n’admet qu’une manière de comprendre le sens."
+  },
+  {
+    "id": "fr-934b7070c658a164",
+    "term": "urcéolé",
+    "kind": "adjectif",
+    "definition": "En forme de petite urne, avec un renflement et une ouverture resserrée."
+  },
+  {
+    "id": "fr-670225030667be81",
+    "term": "usufruit",
+    "kind": "nom masculin",
+    "definition": "Droit de jouir d’un bien appartenant à une autre personne et d’en percevoir les revenus."
+  },
+  {
+    "id": "fr-2755f0fe087cca76",
+    "term": "vagissement",
+    "kind": "nom masculin",
+    "definition": "Cri faible et plaintif, notamment celui d’un nouveau-né."
+  },
+  {
+    "id": "fr-7033bc35ef291a8a",
+    "term": "valétudinaire",
+    "kind": "adjectif",
+    "definition": "D’une santé fragile, sujet à des maladies répétées."
+  },
+  {
+    "id": "fr-d8651eb69c37540c",
+    "term": "vandale",
+    "kind": "nom masculin ou féminin",
+    "definition": "Personne qui détruit ou dégrade des œuvres, des monuments ou des biens."
+  },
+  {
+    "id": "fr-327cc724de809647",
+    "term": "vannure",
+    "kind": "nom féminin",
+    "definition": "Résidu séparé du grain lors du vannage."
+  },
+  {
+    "id": "fr-445476c50b125535",
+    "term": "vasistas",
+    "kind": "nom masculin",
+    "definition": "Petit châssis mobile ou petite fenêtre qui permet d’aérer."
+  },
+  {
+    "id": "fr-8e13442d6ea7271b",
+    "term": "vaticiner",
+    "kind": "verbe",
+    "definition": "Prophétiser, souvent sur un ton solennel ou emphatique."
+  },
+  {
+    "id": "fr-d3bd0725d3e1a750",
+    "term": "vélarium",
+    "kind": "nom masculin",
+    "definition": "Grande toile tendue pour protéger une assemblée du soleil."
+  },
+  {
+    "id": "fr-38037749c2597b20",
+    "term": "véniel",
+    "kind": "adjectif",
+    "definition": "De peu de gravité et aisément pardonnable."
+  },
+  {
+    "id": "fr-79f4d328a2477e93",
+    "term": "venette",
+    "kind": "nom féminin",
+    "definition": "Grande peur, dite de façon familière ou plaisante."
+  },
+  {
+    "id": "fr-7e366c18ba5da54b",
+    "term": "venvole",
+    "kind": "nom féminin",
+    "definition": "Dans « à la venvole », manière légère, précipitée ou peu attentive d’accomplir quelque chose."
+  },
+  {
+    "id": "fr-d4d87aa838310d0d",
+    "term": "véraison",
+    "kind": "nom féminin",
+    "definition": "Moment où les grains de raisin prennent leur couleur de maturité."
+  },
+  {
+    "id": "fr-5783732a954d0872",
+    "term": "verbeux",
+    "kind": "adjectif",
+    "definition": "Qui use de trop de mots par rapport à ce qu’il a à dire."
+  },
+  {
+    "id": "fr-f5568d46f43459d3",
+    "term": "verdurier",
+    "kind": "nom masculin",
+    "definition": "Personne qui préparait ou vendait des légumes et des herbes."
+  },
+  {
+    "id": "fr-316f3bdd91ed20f6",
+    "term": "vergeté",
+    "kind": "adjectif",
+    "definition": "Marqué de lignes étroites et souvent parallèles."
+  },
+  {
+    "id": "fr-49ecc6e1729d3e47",
+    "term": "vernaculaire",
+    "kind": "adjectif",
+    "definition": "Propre à une région ou à une communauté locale, notamment en parlant d’une langue."
+  },
+  {
+    "id": "fr-89f968fc271a1fd4",
+    "term": "verve",
+    "kind": "nom féminin",
+    "definition": "Élan vif et inventif dans la parole ou l’écriture."
+  },
+  {
+    "id": "fr-e9edd7d39ac8b499",
+    "term": "vespéral",
+    "kind": "adjectif",
+    "definition": "Qui se rapporte au soir ou à la tombée du jour.",
+    "example": "Une lumière vespérale adoucissait les murs de pierre."
+  },
+  {
+    "id": "fr-3888eab9bd54b2c5",
+    "term": "vétille",
+    "kind": "nom féminin",
+    "definition": "Détail sans importance auquel on peut accorder trop d’attention."
+  },
+  {
+    "id": "fr-e952c58dc5573445",
+    "term": "vexatoire",
+    "kind": "adjectif",
+    "definition": "Qui humilie ou crée des difficultés injustifiées."
+  },
+  {
+    "id": "fr-c516a6a173739722",
+    "term": "viatique",
+    "kind": "nom masculin",
+    "definition": "Ressources données à un voyageur, ou secours moral pour affronter une épreuve.",
+    "example": "Le guide leur confia une carte et quelques pièces pour tout viatique."
+  },
+  {
+    "id": "fr-ecfdaff03b7f0528",
+    "term": "vicinal",
+    "kind": "adjectif",
+    "definition": "Qui relie des lieux voisins ou dessert une localité."
+  },
+  {
+    "id": "fr-80044e70dbb4fb3e",
+    "term": "vicissitude",
+    "kind": "nom féminin",
+    "definition": "Changement imprévu de situation, souvent présenté comme une épreuve."
+  },
+  {
+    "id": "fr-5df1b6f642ad1b1c",
+    "term": "villanelle",
+    "kind": "nom féminin",
+    "definition": "Poème de forme fixe qui fait revenir certains vers comme des refrains."
+  },
+  {
+    "id": "fr-b721ef3ddccbdf57",
+    "term": "viridité",
+    "kind": "nom féminin",
+    "definition": "Verdeur, souvent comprise comme la fraîcheur propre à la végétation."
+  },
+  {
+    "id": "fr-de2d3eae76d0e959",
+    "term": "virevolte",
+    "kind": "nom féminin",
+    "definition": "Tour rapide sur soi-même ou changement brusque de direction."
+  },
+  {
+    "id": "fr-c5392c372599de31",
+    "term": "vitupérer",
+    "kind": "verbe",
+    "definition": "Dénoncer ou attaquer avec des paroles très violentes."
+  },
+  {
+    "id": "fr-00f1fb0e501159a2",
+    "term": "vociférer",
+    "kind": "verbe",
+    "definition": "Crier avec colère ou violence."
+  },
+  {
+    "id": "fr-a2b0c792a8eb6836",
+    "term": "volige",
+    "kind": "nom féminin",
+    "definition": "Planche mince employée notamment sous les éléments d’une couverture."
+  },
+  {
+    "id": "fr-f69fe478ddcd86c9",
+    "term": "volubile",
+    "kind": "adjectif",
+    "definition": "Qui parle rapidement et sans peine ou, en botanique, s’enroule autour d’un support."
+  },
+  {
+    "id": "fr-8ae378d5d4c874cc",
+    "term": "vulnéraire",
+    "kind": "adjectif",
+    "definition": "Destiné traditionnellement à soigner les blessures."
+  },
+  {
+    "id": "fr-1d07f759728be38f",
+    "term": "xérophile",
+    "kind": "adjectif",
+    "definition": "Adapté aux milieux où l’eau est rare."
+  },
+  {
+    "id": "fr-56041f9fd2df0dbb",
+    "term": "xylophage",
+    "kind": "adjectif",
+    "definition": "Qui se nourrit de bois."
+  },
+  {
+    "id": "fr-9a0ba7090a6fea2f",
+    "term": "yole",
+    "kind": "nom féminin",
+    "definition": "Petite embarcation légère, généralement propulsée à l’aviron."
+  },
+  {
+    "id": "fr-5511234a2d53e132",
+    "term": "zéphyr",
+    "kind": "nom masculin",
+    "definition": "Vent doux et léger, ou vent d’ouest dans la mythologie antique."
+  },
+  {
+    "id": "fr-28a99fc08a29c347",
+    "term": "zeugme",
+    "kind": "nom masculin",
+    "definition": "Construction qui fait dépendre d’un même mot deux éléments employés dans des sens différents."
+  },
+  {
+    "id": "fr-452332ac7b3fae36",
+    "term": "zonure",
+    "kind": "nom féminin",
+    "definition": "Ensemble de bandes ou de zones qui dessinent un motif sur une surface."
+  },
+  {
+    "id": "fr-a5ac3e5cb2d49fc3",
+    "term": "à bâtons rompus",
+    "kind": "locution adverbiale",
+    "definition": "Sans suivre un ordre précis, en passant librement d’un sujet à l’autre.",
+    "example": "Ils ont parlé à bâtons rompus jusqu’à la fermeture du café."
+  },
+  {
+    "id": "fr-a9f7aa164b77d671",
+    "term": "à bride abattue",
+    "kind": "locution adverbiale",
+    "definition": "À pleine vitesse et sans prendre le temps de se retenir."
+  },
+  {
+    "id": "fr-21b66a0036d00ff7",
+    "term": "à brûle-pourpoint",
+    "kind": "locution adverbiale",
+    "definition": "De manière soudaine et directe, sans préparer son interlocuteur."
+  },
+  {
+    "id": "fr-92459ac5707907e7",
+    "term": "à boulets rouges",
+    "kind": "locution adverbiale",
+    "definition": "Avec une grande violence, en parlant d’une attaque ou d’une critique."
+  },
+  {
+    "id": "fr-c3ed223b8fefe8f6",
+    "term": "à contre-jour",
+    "kind": "locution adverbiale",
+    "definition": "Face à la source de lumière, de sorte que le sujet se détache dans l’ombre."
+  },
+  {
+    "id": "fr-4bd81f8ab82ae9c5",
+    "term": "à corps perdu",
+    "kind": "locution adverbiale",
+    "definition": "Avec un élan entier qui fait oublier toute prudence."
+  },
+  {
+    "id": "fr-dde7d15da85dbaa1",
+    "term": "à cor et à cri",
+    "kind": "locution adverbiale",
+    "definition": "Avec une insistance bruyante et répétée."
+  },
+  {
+    "id": "fr-7f547fc53cddcea4",
+    "term": "à couvert",
+    "kind": "locution adverbiale",
+    "definition": "Protégé de ce qui menace ou de ce qui pourrait dévoiler une présence."
+  },
+  {
+    "id": "fr-1caffdd825c3b211",
+    "term": "à cœur joie",
+    "kind": "locution adverbiale",
+    "definition": "Avec un plaisir libre et sans retenue."
+  },
+  {
+    "id": "fr-132d16c9a0e38a0d",
+    "term": "à deniers comptants",
+    "kind": "locution adverbiale",
+    "definition": "En réglant sur-le-champ et avec l’argent disponible."
+  },
+  {
+    "id": "fr-1cc4a909145a4bf0",
+    "term": "à fleur de peau",
+    "kind": "locution adverbiale",
+    "definition": "Tout près d’affleurer, en parlant d’une émotion ou d’une sensibilité vive."
+  },
+  {
+    "id": "fr-3a6de99c525bbb6d",
+    "term": "à huis clos",
+    "kind": "locution adverbiale",
+    "definition": "Derrière des portes fermées, sans public."
+  },
+  {
+    "id": "fr-4cd0ec7db9f68455",
+    "term": "à hue et à dia",
+    "kind": "locution adverbiale",
+    "definition": "En tirant dans des directions opposées, sans s’accorder."
+  },
+  {
+    "id": "fr-876509f235173379",
+    "term": "à la bonne franquette",
+    "kind": "locution adverbiale",
+    "definition": "Avec simplicité et familiarité, sans cérémonie."
+  },
+  {
+    "id": "fr-82a0e0179d22b461",
+    "term": "à la croque au sel",
+    "kind": "locution adverbiale",
+    "definition": "Cru et simplement accompagné de sel."
+  },
+  {
+    "id": "fr-e0d3dd9d50c432e3",
+    "term": "à la dérobée",
+    "kind": "locution adverbiale",
+    "definition": "En profitant de l’inattention des autres pour agir discrètement.",
+    "example": "Il regardait à la dérobée le tableau qu’on venait d’accrocher."
+  },
+  {
+    "id": "fr-ee8c602c995ee49a",
+    "term": "à la faveur de",
+    "kind": "locution prépositive",
+    "definition": "En profitant d’une circonstance qui facilite l’action."
+  },
+  {
+    "id": "fr-f2918987d8778637",
+    "term": "à la godille",
+    "kind": "locution adverbiale",
+    "definition": "En manœuvrant avec un aviron unique placé à l’arrière d’une embarcation."
+  },
+  {
+    "id": "fr-ba1f785c7d8d6d21",
+    "term": "à la hussarde",
+    "kind": "locution adverbiale",
+    "definition": "D’une manière énergique, brusque et peu soucieuse des formes."
+  },
+  {
+    "id": "fr-7ff3345245da238f",
+    "term": "à la nuit tombée",
+    "kind": "locution adverbiale",
+    "definition": "Au moment où la nuit vient de s’installer."
+  },
+  {
+    "id": "fr-717b48c90858e9a9",
+    "term": "à la papa",
+    "kind": "locution adverbiale",
+    "definition": "Avec une simplicité tranquille qui rappelle des habitudes anciennes."
+  },
+  {
+    "id": "fr-c42cbc8e26e0222e",
+    "term": "à la queue leu leu",
+    "kind": "locution adverbiale",
+    "definition": "Les uns derrière les autres, sur une même file."
+  },
+  {
+    "id": "fr-0b3eb319fcb70161",
+    "term": "à la revoyure",
+    "kind": "locution interjective",
+    "definition": "Formule familière qui tient lieu d’au revoir."
+  },
+  {
+    "id": "fr-6a2a8112adc7f7e6",
+    "term": "à la six-quatre-deux",
+    "kind": "locution adverbiale",
+    "definition": "Avec précipitation, sans apporter le soin qui conviendrait."
+  },
+  {
+    "id": "fr-94f21f11a9d18270",
+    "term": "à la va-comme-je-te-pousse",
+    "kind": "locution adverbiale",
+    "definition": "D’une façon désordonnée, en s’en remettant largement au hasard."
+  },
+  {
+    "id": "fr-89da6d23089f7ff9",
+    "term": "à la volée",
+    "kind": "locution adverbiale",
+    "definition": "Sans interruption ni arrêt préalable, ou en saisissant ce qui passe."
+  },
+  {
+    "id": "fr-3795d9cca75c0ff4",
+    "term": "à l’aune de",
+    "kind": "locution prépositive",
+    "definition": "En considérant une chose d’après le critère indiqué."
+  },
+  {
+    "id": "fr-10a421f07192f959",
+    "term": "à l’envi",
+    "kind": "locution adverbiale",
+    "definition": "En rivalisant les uns avec les autres pour faire davantage.",
+    "example": "Chacun louait à l’envi la douceur du soir."
+  },
+  {
+    "id": "fr-334b49db8bd69535",
+    "term": "à l’esbroufe",
+    "kind": "locution adverbiale",
+    "definition": "En cherchant à impressionner par de grands airs ou une assurance affichée."
+  },
+  {
+    "id": "fr-16a2df91386ce92c",
+    "term": "à l’étourdie",
+    "kind": "locution adverbiale",
+    "definition": "Sans avoir pris le temps de réfléchir."
+  },
+  {
+    "id": "fr-f151e6de6e6e6c88",
+    "term": "à l’impromptu",
+    "kind": "locution adverbiale",
+    "definition": "Sur le moment, sans préparation ni annonce."
+  },
+  {
+    "id": "fr-4f510233a6c96356",
+    "term": "à l’instar de",
+    "kind": "locution prépositive",
+    "definition": "En prenant quelqu’un ou quelque chose pour exemple."
+  },
+  {
+    "id": "fr-100abb1ca6a47347",
+    "term": "à l’orée de",
+    "kind": "locution prépositive",
+    "definition": "Au bord d’un lieu, ou au début d’une période qui s’ouvre.",
+    "example": "La maison se dressait à l’orée du bois."
+  },
+  {
+    "id": "fr-269be3088f64b0c0",
+    "term": "à marche forcée",
+    "kind": "locution adverbiale",
+    "definition": "À un rythme soutenu que les circonstances imposent."
+  },
+  {
+    "id": "fr-59ca0ed20436e5df",
+    "term": "à mots couverts",
+    "kind": "locution adverbiale",
+    "definition": "Par allusions, en évitant les termes trop explicites."
+  },
+  {
+    "id": "fr-65daafb476030736",
+    "term": "à pas comptés",
+    "kind": "locution adverbiale",
+    "definition": "En avançant lentement, avec des pas mesurés."
+  },
+  {
+    "id": "fr-d4957303bf29d185",
+    "term": "à pas de loup",
+    "kind": "locution adverbiale",
+    "definition": "En marchant sans bruit pour passer inaperçu."
+  },
+  {
+    "id": "fr-3a15525653d06883",
+    "term": "à perte de vue",
+    "kind": "locution adverbiale",
+    "definition": "Aussi loin que le regard peut porter."
+  },
+  {
+    "id": "fr-08064868214953bb",
+    "term": "à pied d’œuvre",
+    "kind": "locution adverbiale",
+    "definition": "Sur place et prêt à commencer le travail."
+  },
+  {
+    "id": "fr-e5fd0bb33108b940",
+    "term": "à quelque chose malheur est bon",
+    "kind": "proverbe",
+    "definition": "Un événement fâcheux peut avoir une conséquence heureuse."
+  },
+  {
+    "id": "fr-002e9a226a78a479",
+    "term": "à qui mieux mieux",
+    "kind": "locution adverbiale",
+    "definition": "En cherchant chacun à en faire davantage que les autres."
+  },
+  {
+    "id": "fr-7e23a2200348f078",
+    "term": "à rebours",
+    "kind": "locution adverbiale",
+    "definition": "En sens inverse, ou dans une direction opposée à l’usage."
+  },
+  {
+    "id": "fr-8cd20093df0ad199",
+    "term": "à sa guise",
+    "kind": "locution adverbiale",
+    "definition": "Comme il lui plaît, selon ses propres préférences."
+  },
+  {
+    "id": "fr-4d9f905cba22e493",
+    "term": "à satiété",
+    "kind": "locution adverbiale",
+    "definition": "En quantité suffisante pour ne plus en désirer, parfois jusqu’au dégoût."
+  },
+  {
+    "id": "fr-00622bcd1a907520",
+    "term": "à seule fin de",
+    "kind": "locution prépositive",
+    "definition": "Dans l’unique but de."
+  },
+  {
+    "id": "fr-93cd511285088cbb",
+    "term": "à tambour battant",
+    "kind": "locution adverbiale",
+    "definition": "À un rythme rapide et avec beaucoup d’énergie."
+  },
+  {
+    "id": "fr-0611a12fc9e3d807",
+    "term": "à tâtons",
+    "kind": "locution adverbiale",
+    "definition": "En avançant avec les mains ou en procédant par essais faute de repères suffisants."
+  },
+  {
+    "id": "fr-4aec120c845b81f9",
+    "term": "à tire-d’aile",
+    "kind": "locution adverbiale",
+    "definition": "En volant rapidement, avec de grands battements d’ailes."
+  },
+  {
+    "id": "fr-c1155a139da8670a",
+    "term": "à tire-larigot",
+    "kind": "locution adverbiale",
+    "definition": "En très grande quantité, souvent en parlant de boisson.",
+    "example": "Après la moisson, les histoires allaient bon train et l’on riait à tire-larigot."
+  },
+  {
+    "id": "fr-87e9b79208049bd4",
+    "term": "à tombeau ouvert",
+    "kind": "locution adverbiale",
+    "definition": "À une vitesse si élevée qu’elle expose au danger."
+  },
+  {
+    "id": "fr-fa50aa4147fa9a27",
+    "term": "à toutes fins utiles",
+    "kind": "locution adverbiale",
+    "definition": "Pour que l’information ou la pièce soit disponible si elle peut servir."
+  },
+  {
+    "id": "fr-64f9bf07ede7377f",
+    "term": "aller au diable vauvert",
+    "kind": "locution verbale",
+    "definition": "Aller dans un endroit jugé très éloigné ou difficile à atteindre."
+  },
+  {
+    "id": "fr-6c3a320e81590095",
+    "term": "aller de Charybde en Scylla",
+    "kind": "locution verbale",
+    "definition": "Échapper à un danger pour en rencontrer un autre, souvent pire."
+  },
+  {
+    "id": "fr-e14c88e3cf93b96b",
+    "term": "avoir beau jeu",
+    "kind": "locution verbale",
+    "definition": "Pouvoir agir ou avancer un argument avec une facilité due aux circonstances."
+  },
+  {
+    "id": "fr-45175e7816fa8acf",
+    "term": "avoir de l’entregent",
+    "kind": "locution verbale",
+    "definition": "Savoir se faire des relations et les mettre à profit avec aisance."
+  },
+  {
+    "id": "fr-3defdc58324ded66",
+    "term": "avoir la berlue",
+    "kind": "locution verbale",
+    "definition": "Croire voir quelque chose qui n’est pas là.",
+    "example": "Je croyais avoir la berlue en apercevant une barque sur la route inondée."
+  },
+  {
+    "id": "fr-f1b772141b77f670",
+    "term": "avoir les coudées franches",
+    "kind": "locution verbale",
+    "definition": "Disposer de la liberté et des moyens nécessaires pour agir à sa façon."
+  },
+  {
+    "id": "fr-94b46106338f1eba",
+    "term": "avoir pignon sur rue",
+    "kind": "locution verbale",
+    "definition": "Jouir d’une position publique et bien établie, notamment dans le commerce."
+  },
+  {
+    "id": "fr-cac7325ced7f2a0f",
+    "term": "battre la campagne",
+    "kind": "locution verbale",
+    "definition": "Parcourir la campagne ou, au figuré, s’égarer dans ses pensées et ses propos."
+  },
+  {
+    "id": "fr-ab69019ed372ec48",
+    "term": "battre sa coulpe",
+    "kind": "locution verbale",
+    "definition": "Reconnaître sa faute avec contrition."
+  },
+  {
+    "id": "fr-bfc48a30af4f968f",
+    "term": "bayer aux corneilles",
+    "kind": "locution verbale",
+    "definition": "Regarder d’un air distrait en laissant son attention vagabonder.",
+    "example": "À bayer aux corneilles, il manqua le début du spectacle."
+  },
+  {
+    "id": "fr-b5b01182a951f5de",
+    "term": "boire la tasse",
+    "kind": "locution verbale",
+    "definition": "Avaler de l’eau par mégarde en nageant."
+  },
+  {
+    "id": "fr-4cf47a9ed027cd4d",
+    "term": "boire le calice jusqu’à la lie",
+    "kind": "locution verbale",
+    "definition": "Subir une épreuve jusqu’à son terme, y compris dans ses moments les plus pénibles."
+  },
+  {
+    "id": "fr-a9400eec15188f13",
+    "term": "brûler ses vaisseaux",
+    "kind": "locution verbale",
+    "definition": "S’engager dans une entreprise en se privant volontairement de toute possibilité de retour."
+  },
+  {
+    "id": "fr-511e5f0e460245ed",
+    "term": "chercher noise",
+    "kind": "locution verbale",
+    "definition": "Chercher querelle à quelqu’un."
+  },
+  {
+    "id": "fr-1b86ac5c3aa8808e",
+    "term": "clouer le bec",
+    "kind": "locution verbale",
+    "definition": "Réduire quelqu’un au silence par une réponse vive et difficile à contester."
+  },
+  {
+    "id": "fr-152976705366a13a",
+    "term": "courir le guilledou",
+    "kind": "locution verbale",
+    "definition": "Partir à la recherche d’aventures galantes."
+  },
+  {
+    "id": "fr-b822155c69d3ae01",
+    "term": "cousu de fil blanc",
+    "kind": "locution adjectivale",
+    "definition": "Si grossièrement arrangé qu’on en devine facilement l’artifice."
+  },
+  {
+    "id": "fr-7d54b1d11b436ea9",
+    "term": "damer le pion",
+    "kind": "locution verbale",
+    "definition": "Prendre le dessus sur quelqu’un ou le devancer avec adresse."
+  },
+  {
+    "id": "fr-5c2a3d3309aed508",
+    "term": "de bon aloi",
+    "kind": "locution adjectivale",
+    "definition": "De qualité sûre ou de bon goût."
+  },
+  {
+    "id": "fr-ba6fd2468d4d1f89",
+    "term": "de but en blanc",
+    "kind": "locution adverbiale",
+    "definition": "Brusquement, sans préparer ce que l’on va dire ou faire."
+  },
+  {
+    "id": "fr-a1ff4bb4e2dcc206",
+    "term": "de bric et de broc",
+    "kind": "locution adverbiale",
+    "definition": "Avec des éléments disparates, rassemblés au gré de ce que l’on trouve."
+  },
+  {
+    "id": "fr-a15441ca60e45c0d",
+    "term": "de concert",
+    "kind": "locution adverbiale",
+    "definition": "D’un commun accord, en coordonnant les actions."
+  },
+  {
+    "id": "fr-0c03659d3d1e6d2d",
+    "term": "de derrière les fagots",
+    "kind": "locution adjectivale",
+    "definition": "Précieusement gardé pour une occasion, en parlant à l’origine d’une bouteille."
+  },
+  {
+    "id": "fr-15ed209cc195eda6",
+    "term": "de guingois",
+    "kind": "locution adverbiale",
+    "definition": "De travers, selon un équilibre irrégulier ou mal assuré."
+  },
+  {
+    "id": "fr-b4706ab60a007ef4",
+    "term": "de l’eau a coulé sous les ponts",
+    "kind": "expression",
+    "definition": "Beaucoup de temps a passé, avec les changements qu’il emporte."
+  },
+  {
+    "id": "fr-36448047eee93f7e",
+    "term": "de longue main",
+    "kind": "locution adverbiale",
+    "definition": "Depuis longtemps et avec une préparation progressive."
+  },
+  {
+    "id": "fr-3a2103825ee98353",
+    "term": "de guerre lasse",
+    "kind": "locution adverbiale",
+    "definition": "Par fatigue d’avoir longtemps résisté ou insisté."
+  },
+  {
+    "id": "fr-cd3cdba070776033",
+    "term": "de pied ferme",
+    "kind": "locution adverbiale",
+    "definition": "Sans fuir ni céder lorsqu’on attend quelqu’un ou que l’on affronte une situation."
+  },
+  {
+    "id": "fr-fa1dc34c6670915c",
+    "term": "donner du grain à moudre",
+    "kind": "locution verbale",
+    "definition": "Fournir matière à penser, à discuter ou à critiquer."
+  },
+  {
+    "id": "fr-901ed64156a1262c",
+    "term": "donner le change",
+    "kind": "locution verbale",
+    "definition": "Détourner l’attention pour tromper sur le but ou la réalité d’une action."
+  },
+  {
+    "id": "fr-f2fdf0624380f450",
+    "term": "donner quitus",
+    "kind": "locution verbale",
+    "definition": "Reconnaître formellement que la gestion d’une personne est approuvée."
+  },
+  {
+    "id": "fr-09bbf3f8e6125bae",
+    "term": "dormir à poings fermés",
+    "kind": "locution verbale",
+    "definition": "Dormir profondément."
+  },
+  {
+    "id": "fr-f5071c1837f9e25f",
+    "term": "éclairer la lanterne de quelqu’un",
+    "kind": "locution verbale",
+    "definition": "Fournir l’explication qui manquait pour comprendre une affaire."
+  },
+  {
+    "id": "fr-07579f73c0a0ec3f",
+    "term": "emboucher la trompette",
+    "kind": "locution verbale",
+    "definition": "Prendre un ton éclatant pour célébrer quelqu’un ou proclamer une nouvelle."
+  },
+  {
+    "id": "fr-b722b636c5ca2658",
+    "term": "en avoir gros sur le cœur",
+    "kind": "locution verbale",
+    "definition": "Éprouver un chagrin ou un ressentiment difficile à garder pour soi."
+  },
+  {
+    "id": "fr-8ec4b6d4f33f5834",
+    "term": "en catimini",
+    "kind": "locution adverbiale",
+    "definition": "En cachette, en prenant soin de ne pas attirer l’attention.",
+    "example": "Les enfants préparèrent la surprise en catimini."
+  },
+  {
+    "id": "fr-c781c583d7327eb9",
+    "term": "en faire accroire",
+    "kind": "locution verbale",
+    "definition": "Tromper quelqu’un en lui faisant croire ce qui n’est pas vrai."
+  },
+  {
+    "id": "fr-13a83a7f7dc4df9c",
+    "term": "en for intérieur",
+    "kind": "locution adverbiale",
+    "definition": "Dans le secret de sa propre conscience."
+  },
+  {
+    "id": "fr-61c73aecf1a8fc97",
+    "term": "en l’occurrence",
+    "kind": "locution adverbiale",
+    "definition": "Dans le cas précis dont il est question."
+  },
+  {
+    "id": "fr-f6a96fb7c5a211e0",
+    "term": "en lettres de feu",
+    "kind": "locution adverbiale",
+    "definition": "D’une manière si frappante qu’elle reste inscrite dans le souvenir."
+  },
+  {
+    "id": "fr-f2accedc8a6dd87f",
+    "term": "en odeur de sainteté",
+    "kind": "locution adjectivale",
+    "definition": "Bien considéré auprès de quelqu’un ou au sein d’un groupe."
+  },
+  {
+    "id": "fr-9d595256680f635c",
+    "term": "en tapinois",
+    "kind": "locution adverbiale",
+    "definition": "En se cachant et en attendant le moment opportun pour agir."
+  },
+  {
+    "id": "fr-f0185c27afd71639",
+    "term": "est-il besoin de le dire",
+    "kind": "expression",
+    "definition": "Formule qui souligne qu’une précision paraît évidente ou superflue."
+  },
+  {
+    "id": "fr-d75815284a9a8bcc",
+    "term": "être au fait de",
+    "kind": "locution verbale",
+    "definition": "Connaître suffisamment une question ou une situation pour la comprendre."
+  },
+  {
+    "id": "fr-bb5e86b854bcacd9",
+    "term": "être aux abois",
+    "kind": "locution verbale",
+    "definition": "Être dans une situation critique, après avoir presque épuisé ses ressources."
+  },
+  {
+    "id": "fr-9dd2e70da00c7f0f",
+    "term": "être Gros-Jean comme devant",
+    "kind": "locution verbale",
+    "definition": "Se retrouver dans sa situation de départ après avoir nourri de grands espoirs."
+  },
+  {
+    "id": "fr-4032b3198499b339",
+    "term": "être en butte à",
+    "kind": "locution verbale",
+    "definition": "Être exposé de manière répétée à des attaques ou à des difficultés."
+  },
+  {
+    "id": "fr-3a120597bb6e6597",
+    "term": "être le dindon de la farce",
+    "kind": "locution verbale",
+    "definition": "Supporter les conséquences d’une manœuvre dont d’autres tirent profit."
+  },
+  {
+    "id": "fr-661af4754637cfff",
+    "term": "être sur la sellette",
+    "kind": "locution verbale",
+    "definition": "Se trouver dans une position où l’on doit répondre de ses actes ou se justifier."
+  },
+  {
+    "id": "fr-2784fd8d275a2e14",
+    "term": "faire amende honorable",
+    "kind": "locution verbale",
+    "definition": "Reconnaître publiquement son tort et chercher à le réparer."
+  },
+  {
+    "id": "fr-108e2dcb1dedadda",
+    "term": "faire assaut de",
+    "kind": "locution verbale",
+    "definition": "Rivaliser pour montrer une qualité, un talent ou un trait d’esprit."
+  },
+  {
+    "id": "fr-c5a95fe4f288f234",
+    "term": "faire contre mauvaise fortune bon cœur",
+    "kind": "locution verbale",
+    "definition": "Accueillir les revers avec courage et sans se laisser abattre."
+  },
+  {
+    "id": "fr-026f0e8bb01a41cb",
+    "term": "faire fi de",
+    "kind": "locution verbale",
+    "definition": "Traiter une chose comme indigne de considération."
+  },
+  {
+    "id": "fr-24442a00135bca49",
+    "term": "faire flèche de tout bois",
+    "kind": "locution verbale",
+    "definition": "Employer tous les moyens disponibles pour parvenir à ses fins."
+  },
+  {
+    "id": "fr-5eaec8699df6bce5",
+    "term": "faire florès",
+    "kind": "locution verbale",
+    "definition": "Connaître un grand succès, parfois suivi de nombreuses imitations."
+  },
+  {
+    "id": "fr-38aed75cfe3a1560",
+    "term": "faire gorges chaudes",
+    "kind": "locution verbale",
+    "definition": "Se réjouir avec malveillance d’un incident dont on fait un sujet de moquerie."
+  },
+  {
+    "id": "fr-939b1c035a4bf7fb",
+    "term": "faire la pluie et le beau temps",
+    "kind": "locution verbale",
+    "definition": "Exercer une influence assez forte pour décider largement de ce qui arrive."
+  },
+  {
+    "id": "fr-975553837b65d891",
+    "term": "faire le pied de grue",
+    "kind": "locution verbale",
+    "definition": "Attendre debout et longtemps, souvent en vain."
+  },
+  {
+    "id": "fr-5b060772bf553860",
+    "term": "faire montre de",
+    "kind": "locution verbale",
+    "definition": "Faire voir clairement une qualité ou un comportement."
+  },
+  {
+    "id": "fr-ea6b44e62daba8a3",
+    "term": "faire ouïr",
+    "kind": "locution verbale",
+    "definition": "Faire entendre un bruit, une voix ou un discours, dans un emploi littéraire ou ancien."
+  },
+  {
+    "id": "fr-f2eb7f5e5bd2b36d",
+    "term": "faire parler la poudre",
+    "kind": "locution verbale",
+    "definition": "Déclencher un affrontement armé en ouvrant le feu."
+  },
+  {
+    "id": "fr-3f0aa680cb68e1f5",
+    "term": "faire patte de velours",
+    "kind": "locution verbale",
+    "definition": "Dissimuler sa force ou sa malveillance sous des manières douces."
+  },
+  {
+    "id": "fr-a56db2367c4932ea",
+    "term": "faire table rase",
+    "kind": "locution verbale",
+    "definition": "Écarter ce qui était établi pour repartir sur de nouvelles bases."
+  },
+  {
+    "id": "fr-40f3e96c2288859e",
+    "term": "faire tintin",
+    "kind": "locution verbale",
+    "definition": "Devoir se passer de ce que l’on espérait obtenir, dans un registre familier."
+  },
+  {
+    "id": "fr-3a868dac0af18ee4",
+    "term": "faire son miel de",
+    "kind": "locution verbale",
+    "definition": "Tirer parti d’informations ou d’expériences diverses pour nourrir son travail ou sa pensée."
+  },
+  {
+    "id": "fr-cc3aaec1564738ee",
+    "term": "filer à l’anglaise",
+    "kind": "locution verbale",
+    "definition": "Partir discrètement, sans prendre congé."
+  },
+  {
+    "id": "fr-a828388734d24d2c",
+    "term": "filer doux",
+    "kind": "locution verbale",
+    "definition": "Se montrer docile, surtout après avoir été confronté à une autorité plus forte."
+  },
+  {
+    "id": "fr-a5892d148b10e20b",
+    "term": "finir en eau de boudin",
+    "kind": "locution verbale",
+    "definition": "Tourner court et se terminer sans résultat, dans un registre familier."
+  },
+  {
+    "id": "fr-359568e8863125bf",
+    "term": "flamberge au vent",
+    "kind": "locution adverbiale",
+    "definition": "L’épée brandie, avec une posture résolue ou belliqueuse."
+  },
+  {
+    "id": "fr-6271a57e489daf33",
+    "term": "fondre comme neige au soleil",
+    "kind": "locution verbale",
+    "definition": "Disparaître rapidement sous l’effet de circonstances qui emportent tout."
+  },
+  {
+    "id": "fr-d1c0401747ccb7e7",
+    "term": "graisser la patte",
+    "kind": "locution verbale",
+    "definition": "Remettre de l’argent à quelqu’un pour en obtenir une faveur illicite."
+  },
+  {
+    "id": "fr-26b70449798632d8",
+    "term": "gros comme le bras",
+    "kind": "locution adverbiale",
+    "definition": "De façon si visible ou si exagérée qu’on la remarque aisément."
+  },
+  {
+    "id": "fr-d315da9a02112b15",
+    "term": "il n’y a pas loin du Capitole à la roche Tarpéienne",
+    "kind": "proverbe",
+    "definition": "Une chute brutale peut suivre de près un grand succès."
+  },
+  {
+    "id": "fr-066bdee948aa7693",
+    "term": "il y a belle lurette",
+    "kind": "expression",
+    "definition": "Il s’est écoulé une très longue période depuis ce dont on parle."
+  },
+  {
+    "id": "fr-3880b203c108d8e8",
+    "term": "jeter de la poudre aux yeux",
+    "kind": "locution verbale",
+    "definition": "Éblouir par une apparence flatteuse qui cache une réalité moins brillante."
+  },
+  {
+    "id": "fr-b00e8e49da7d33ce",
+    "term": "jeter l’opprobre",
+    "kind": "locution verbale",
+    "definition": "Déshonorer publiquement une personne ou une action par sa condamnation."
+  },
+  {
+    "id": "fr-a409f645c4ecc3ba",
+    "term": "jeter sa gourme",
+    "kind": "locution verbale",
+    "definition": "Vivre des excès de jeunesse avant d’acquérir de la maturité."
+  },
+  {
+    "id": "fr-9852f70f7716cfc6",
+    "term": "jouer les Cassandre",
+    "kind": "locution verbale",
+    "definition": "Annoncer des malheurs que les autres refusent d’écouter."
+  },
+  {
+    "id": "fr-f0b88bbce081e9c5",
+    "term": "jouer sur du velours",
+    "kind": "locution verbale",
+    "definition": "Entreprendre une action dans des conditions très favorables, avec peu de risque."
+  },
+  {
+    "id": "fr-405ec4bac2bf9618",
+    "term": "la part du lion",
+    "kind": "expression",
+    "definition": "La portion la plus importante ou la plus avantageuse d’un partage."
+  },
+  {
+    "id": "fr-5e0feada22b80ee0",
+    "term": "lâcher la bride",
+    "kind": "locution verbale",
+    "definition": "Laisser à quelqu’un ou à quelque chose davantage de liberté."
+  },
+  {
+    "id": "fr-eb731928a86fe822",
+    "term": "laisser en plan",
+    "kind": "locution verbale",
+    "definition": "Abandonner une personne ou un travail sans aller jusqu’au bout."
+  },
+  {
+    "id": "fr-acbf63f04f4c1923",
+    "term": "lancer un pavé dans la mare",
+    "kind": "locution verbale",
+    "definition": "Provoquer une vive réaction en abordant un sujet dérangeant."
+  },
+  {
+    "id": "fr-f5c40c5e4da2f133",
+    "term": "le jeu n’en vaut pas la chandelle",
+    "kind": "expression",
+    "definition": "Le bénéfice attendu ne justifie pas la dépense ou l’effort nécessaire."
+  },
+  {
+    "id": "fr-a2af64c79560b104",
+    "term": "lever un lièvre",
+    "kind": "locution verbale",
+    "definition": "Faire apparaître un problème jusque-là caché ou négligé."
+  },
+  {
+    "id": "fr-79559fb0d6546a38",
+    "term": "lire entre les lignes",
+    "kind": "locution verbale",
+    "definition": "Percevoir ce qu’un texte suggère sans le dire directement."
+  },
+  {
+    "id": "fr-24982dbc07679551",
+    "term": "manger son blé en herbe",
+    "kind": "locution verbale",
+    "definition": "Dépenser à l’avance des ressources que l’on n’a pas encore reçues."
+  },
+  {
+    "id": "fr-c9ca0666244652cd",
+    "term": "mener grand train",
+    "kind": "locution verbale",
+    "definition": "Vivre dans un luxe qui entraîne beaucoup de dépenses."
+  },
+  {
+    "id": "fr-66857149a5b738af",
+    "term": "mener quelqu’un en bateau",
+    "kind": "locution verbale",
+    "definition": "Tromper quelqu’un à l’aide d’un récit ou de promesses mensongères."
+  },
+  {
+    "id": "fr-0537a58e7d316c14",
+    "term": "mettre en coupe réglée",
+    "kind": "locution verbale",
+    "definition": "Exploiter systématiquement une personne, un lieu ou des ressources."
+  },
+  {
+    "id": "fr-e6fff408c78a3703",
+    "term": "mettre la charrue avant les bœufs",
+    "kind": "locution verbale",
+    "definition": "Commencer par une étape qui devrait venir plus tard."
+  },
+  {
+    "id": "fr-400c6379d5bfbaa5",
+    "term": "mettre la puce à l’oreille",
+    "kind": "locution verbale",
+    "definition": "Éveiller un soupçon ou attirer l’attention sur un indice."
+  },
+  {
+    "id": "fr-9767ced5bd4a960b",
+    "term": "mettre les bouchées doubles",
+    "kind": "locution verbale",
+    "definition": "Redoubler d’efforts pour avancer plus vite."
+  },
+  {
+    "id": "fr-5153332788e9b316",
+    "term": "mettre les voiles",
+    "kind": "locution verbale",
+    "definition": "Quitter rapidement un lieu, dans un registre familier."
+  },
+  {
+    "id": "fr-aebcdd989a4f2a4e",
+    "term": "mettre sous le boisseau",
+    "kind": "locution verbale",
+    "definition": "Dissimuler ou empêcher de se manifester."
+  },
+  {
+    "id": "fr-c98e8165a6e48c84",
+    "term": "monter sur ses grands chevaux",
+    "kind": "locution verbale",
+    "definition": "S’emporter en prenant un ton indigné ou hautain."
+  },
+  {
+    "id": "fr-406a902892b0c9cb",
+    "term": "mordre la poussière",
+    "kind": "locution verbale",
+    "definition": "Subir une défaite nette ou tomber rudement."
+  },
+  {
+    "id": "fr-7f9282ed355e8062",
+    "term": "motus et bouche cousue",
+    "kind": "expression",
+    "definition": "Invitation ou engagement à ne rien révéler."
+  },
+  {
+    "id": "fr-4ba71fbbeb6dfab4",
+    "term": "n’avoir cure de",
+    "kind": "locution verbale",
+    "definition": "Ne se soucier aucunement de quelque chose ou de quelqu’un."
+  },
+  {
+    "id": "fr-e9625f7c22589826",
+    "term": "n’avoir pas froid aux yeux",
+    "kind": "locution verbale",
+    "definition": "Faire preuve de hardiesse, parfois jusqu’à l’insolence."
+  },
+  {
+    "id": "fr-21eb39760efdec11",
+    "term": "ne pas y aller de main morte",
+    "kind": "locution verbale",
+    "definition": "Agir avec une grande fermeté, en frappant ou en critiquant rudement."
+  },
+  {
+    "id": "fr-fe99708c2d87b3a3",
+    "term": "ne tenir qu’à un fil",
+    "kind": "locution verbale",
+    "definition": "Dépendre d’une condition fragile qui pourrait disparaître à tout moment."
+  },
+  {
+    "id": "fr-938c0ab43fe9a6f8",
+    "term": "ni chair ni poisson",
+    "kind": "locution adjectivale",
+    "definition": "Qui reste indécis ou difficile à ranger dans une catégorie."
+  },
+  {
+    "id": "fr-a648df9367e0c424",
+    "term": "ôter le pain de la bouche",
+    "kind": "locution verbale",
+    "definition": "Priver quelqu’un des ressources nécessaires pour vivre."
+  },
+  {
+    "id": "fr-2cfa77fd429d99de",
+    "term": "ouï-dire",
+    "kind": "nom masculin",
+    "definition": "Information rapportée que l’on connaît seulement par ce que d’autres en disent."
+  },
+  {
+    "id": "fr-04a849fd06104d95",
+    "term": "par monts et par vaux",
+    "kind": "locution adverbiale",
+    "definition": "En parcourant de nombreux lieux, sans demeurer longtemps au même endroit."
+  },
+  {
+    "id": "fr-a150148f9fdf282e",
+    "term": "par acquit de conscience",
+    "kind": "locution adverbiale",
+    "definition": "Pour avoir la certitude d’avoir fait ce que son devoir demandait."
+  },
+  {
+    "id": "fr-701e018300776191",
+    "term": "par les chemins de traverse",
+    "kind": "expression",
+    "definition": "En suivant des chemins secondaires ou en empruntant des moyens détournés."
+  },
+  {
+    "id": "fr-2d34aabe1a01b206",
+    "term": "parler d’or",
+    "kind": "locution verbale",
+    "definition": "Exprimer avec justesse un avis jugé plein de sagesse."
+  },
+  {
+    "id": "fr-974eb9f12ceceeb0",
+    "term": "parler à la cantonade",
+    "kind": "locution verbale",
+    "definition": "S’adresser sans désigner un interlocuteur précis, comme si tous pouvaient répondre."
+  },
+  {
+    "id": "fr-bb40d24f5474d044",
+    "term": "passer au crible",
+    "kind": "locution verbale",
+    "definition": "Examiner avec minutie pour détecter les défauts ou trier les éléments."
+  },
+  {
+    "id": "fr-d7cb6b7c07d4907f",
+    "term": "passer l’arme à gauche",
+    "kind": "locution verbale",
+    "definition": "Mourir, dans un registre familier."
+  },
+  {
+    "id": "fr-58d11d933a9368f8",
+    "term": "passer l’éponge",
+    "kind": "locution verbale",
+    "definition": "Décider d’oublier une faute et de ne plus en tenir rigueur à son auteur."
+  },
+  {
+    "id": "fr-9330ce97d8dea397",
+    "term": "payer de sa personne",
+    "kind": "locution verbale",
+    "definition": "S’engager soi-même activement, quitte à y laisser du temps ou des forces."
+  },
+  {
+    "id": "fr-a9787b82cf9790cc",
+    "term": "peigner la girafe",
+    "kind": "locution verbale",
+    "definition": "Consacrer son temps à une occupation longue et peu utile."
+  },
+  {
+    "id": "fr-1c4f3b088fa6bccf",
+    "term": "pendre la crémaillère",
+    "kind": "locution verbale",
+    "definition": "Fêter son installation dans un nouveau logement."
+  },
+  {
+    "id": "fr-b9f91a95aab1b36f",
+    "term": "penser pis que pendre",
+    "kind": "locution verbale",
+    "definition": "Avoir une opinion extrêmement défavorable d’une personne ou d’une chose."
+  },
+  {
+    "id": "fr-94f8241e20578bb9",
+    "term": "planter là",
+    "kind": "locution verbale",
+    "definition": "Abandonner brusquement une personne à l’endroit où elle se trouve."
+  },
+  {
+    "id": "fr-5103973813d8bab3",
+    "term": "poireauter",
+    "kind": "verbe",
+    "definition": "Attendre longtemps, souvent sans savoir quand l’attente prendra fin."
+  },
+  {
+    "id": "fr-50611a8f34e777b3",
+    "term": "porter le fer dans la plaie",
+    "kind": "locution verbale",
+    "definition": "Aborder franchement la cause d’un mal, malgré la douleur que cela peut provoquer."
+  },
+  {
+    "id": "fr-0805a976f6b52eaa",
+    "term": "prendre des vessies pour des lanternes",
+    "kind": "locution verbale",
+    "definition": "Se laisser tromper en prenant une chose sans valeur pour ce qu’on lui fait miroiter."
+  },
+  {
+    "id": "fr-ea218775cef0a2ca",
+    "term": "prendre la clé des champs",
+    "kind": "locution verbale",
+    "definition": "Partir librement, souvent en profitant d’une occasion de s’échapper."
+  },
+  {
+    "id": "fr-d134ab812ae84568",
+    "term": "prendre langue",
+    "kind": "locution verbale",
+    "definition": "Entrer en contact pour échanger des renseignements ou préparer une démarche."
+  },
+  {
+    "id": "fr-358534d838f32dfc",
+    "term": "prendre ombrage",
+    "kind": "locution verbale",
+    "definition": "Se sentir menacé ou blessé par ce que fait quelqu’un."
+  },
+  {
+    "id": "fr-35179f9c92f4b7cc",
+    "term": "prendre ses jambes à son cou",
+    "kind": "locution verbale",
+    "definition": "Se mettre à courir très vite pour s’enfuir."
+  },
+  {
+    "id": "fr-50d353e0b357c0d0",
+    "term": "prendre son mal en patience",
+    "kind": "locution verbale",
+    "definition": "Supporter une contrariété qu’on ne peut faire disparaître aussitôt."
+  },
+  {
+    "id": "fr-550858b5a7a7046f",
+    "term": "prêcher dans le désert",
+    "kind": "locution verbale",
+    "definition": "Parler avec conviction sans trouver de personne prête à écouter."
+  },
+  {
+    "id": "fr-bd55ace2db14c945",
+    "term": "prêcher pour sa paroisse",
+    "kind": "locution verbale",
+    "definition": "Défendre une idée en servant surtout les intérêts de son propre groupe."
+  },
+  {
+    "id": "fr-9a6caa5d41152bb2",
+    "term": "quelque chose cloche",
+    "kind": "expression",
+    "definition": "Un détail ou un ensemble de faits paraît incohérent."
+  },
+  {
+    "id": "fr-27b274722e62cdbb",
+    "term": "qui ne dit mot consent",
+    "kind": "proverbe",
+    "definition": "Le silence est interprété comme une approbation dans certaines situations."
+  },
+  {
+    "id": "fr-e2aa208c78d51a65",
+    "term": "quitter le navire",
+    "kind": "locution verbale",
+    "definition": "Abandonner un groupe ou une entreprise que l’on croit en danger."
+  },
+  {
+    "id": "fr-7bc58e463bb82876",
+    "term": "rabattre le caquet",
+    "kind": "locution verbale",
+    "definition": "Faire perdre à quelqu’un son ton supérieur par une réplique ou un revers."
+  },
+  {
+    "id": "fr-c381830ba8c05d84",
+    "term": "ramener sa fraise",
+    "kind": "locution verbale",
+    "definition": "Intervenir en se faisant remarquer, dans un registre familier."
+  },
+  {
+    "id": "fr-eedb5017204435f5",
+    "term": "rendre gorge",
+    "kind": "locution verbale",
+    "definition": "Restituer, souvent sous la contrainte, ce que l’on avait obtenu indûment."
+  },
+  {
+    "id": "fr-879996f6724217f9",
+    "term": "rentrer dans sa coquille",
+    "kind": "locution verbale",
+    "definition": "Se replier sur soi et éviter de prendre la parole ou de se faire remarquer."
+  },
+  {
+    "id": "fr-14bae2db8be47464",
+    "term": "reprendre du poil de la bête",
+    "kind": "locution verbale",
+    "definition": "Retrouver sa vigueur après s’être affaibli."
+  },
+  {
+    "id": "fr-c38dd77011ec7713",
+    "term": "rester coi",
+    "kind": "locution verbale",
+    "definition": "Rester silencieux, souvent sous l’effet de la surprise.",
+    "example": "Elle resta coite devant l’ampleur du paysage."
+  },
+  {
+    "id": "fr-0e7605c7b85579e0",
+    "term": "rester en carafe",
+    "kind": "locution verbale",
+    "definition": "Être laissé sans suite, sans moyen de poursuivre ou avec un objet en panne."
+  },
+  {
+    "id": "fr-a52a3d2fcd4269d8",
+    "term": "rester sur sa faim",
+    "kind": "locution verbale",
+    "definition": "Éprouver une déception parce que l’on attendait davantage."
+  },
+  {
+    "id": "fr-18a00deebb0d5f60",
+    "term": "retourner sa veste",
+    "kind": "locution verbale",
+    "definition": "Changer de camp ou d’opinion par intérêt."
+  },
+  {
+    "id": "fr-1aaf2349858af4da",
+    "term": "revenir à ses moutons",
+    "kind": "locution verbale",
+    "definition": "Reprendre le fil du sujet principal après une digression."
+  },
+  {
+    "id": "fr-4cc8c29e12b181cf",
+    "term": "revenir bredouille",
+    "kind": "locution verbale",
+    "definition": "Revenir sans avoir rapporté ou obtenu ce que l’on cherchait."
+  },
+  {
+    "id": "fr-64bc6f3572282cca",
+    "term": "rire à gorge déployée",
+    "kind": "locution verbale",
+    "definition": "Rire largement et très fort."
+  },
+  {
+    "id": "fr-e9be1be8a8fb3ecd",
+    "term": "rompre une lance",
+    "kind": "locution verbale",
+    "definition": "Prendre publiquement la défense de quelqu’un ou d’une cause."
+  },
+  {
+    "id": "fr-9ae8a310056c4494",
+    "term": "rouler carrosse",
+    "kind": "locution verbale",
+    "definition": "Mener une vie qui affiche beaucoup de richesse."
+  },
+  {
+    "id": "fr-babf89725d16dede",
+    "term": "rouler quelqu’un dans la farine",
+    "kind": "locution verbale",
+    "definition": "Tromper quelqu’un par ruse, dans un registre familier."
+  },
+  {
+    "id": "fr-6dc0aba73869849a",
+    "term": "sans coup férir",
+    "kind": "locution adverbiale",
+    "definition": "Sans avoir à livrer combat, ou sans rencontrer de résistance.",
+    "example": "Les négociateurs obtinrent cet accord sans coup férir."
+  },
+  {
+    "id": "fr-76ec8d10aeb87e76",
+    "term": "sans crier gare",
+    "kind": "locution adverbiale",
+    "definition": "De façon soudaine, sans avertissement."
+  },
+  {
+    "id": "fr-4e947f6e9ddbf301",
+    "term": "sans tambour ni trompette",
+    "kind": "locution adverbiale",
+    "definition": "Sans attirer l’attention ni entourer l’événement de cérémonies."
+  },
+  {
+    "id": "fr-5209937f0a30e20c",
+    "term": "sauter du coq à l’âne",
+    "kind": "locution verbale",
+    "definition": "Passer brusquement d’un sujet à un autre sans transition."
+  },
+  {
+    "id": "fr-9a2d52dc642c2bc1",
+    "term": "se bercer d’illusions",
+    "kind": "locution verbale",
+    "definition": "Entretenir en soi de doux espoirs que les faits ne justifient guère."
+  },
+  {
+    "id": "fr-44c788d91fb7065a",
+    "term": "se faire du mouron",
+    "kind": "locution verbale",
+    "definition": "Se faire beaucoup de soucis."
+  },
+  {
+    "id": "fr-e3a3b7110dabb4a9",
+    "term": "se faire tirer l’oreille",
+    "kind": "locution verbale",
+    "definition": "Se laisser prier longtemps avant d’accepter ou d’agir."
+  },
+  {
+    "id": "fr-9fa5e3096417e894",
+    "term": "se mettre martel en tête",
+    "kind": "locution verbale",
+    "definition": "S’alarmer ou se tourmenter au sujet d’un problème réel ou supposé.",
+    "example": "Ne te mets pas martel en tête pour une lettre qui tarde."
+  },
+  {
+    "id": "fr-d9a3c57659c418df",
+    "term": "se monter le bourrichon",
+    "kind": "locution verbale",
+    "definition": "Se donner à soi-même des idées excessives qui entretiennent un emballement."
+  },
+  {
+    "id": "fr-7d4249d4684efaa8",
+    "term": "se payer de mots",
+    "kind": "locution verbale",
+    "definition": "Se satisfaire d’un discours flatteur sans obtenir de résultats."
+  },
+  {
+    "id": "fr-14414accdc235adb",
+    "term": "se prendre les pieds dans le tapis",
+    "kind": "locution verbale",
+    "definition": "Se tromper de manière visible alors qu’on affrontait une difficulté ordinaire."
+  },
+  {
+    "id": "fr-df855eec88b975a0",
+    "term": "se réduire comme peau de chagrin",
+    "kind": "locution verbale",
+    "definition": "Diminuer progressivement jusqu’à devenir très petit."
+  },
+  {
+    "id": "fr-07f0aa035a56c351",
+    "term": "se tenir à carreau",
+    "kind": "locution verbale",
+    "definition": "Se tenir tranquille et éviter de donner prise à des reproches."
+  },
+  {
+    "id": "fr-52d6f61c59d71644",
+    "term": "se tenir coi",
+    "kind": "locution verbale",
+    "definition": "Rester silencieux et discret."
+  },
+  {
+    "id": "fr-f5107298cfad2770",
+    "term": "se trouver bec dans l’eau",
+    "kind": "locution verbale",
+    "definition": "Être pris au dépourvu ou échouer au dernier moment."
+  },
+  {
+    "id": "fr-fec21a7aad25fdf6",
+    "term": "s’en donner à cœur joie",
+    "kind": "locution verbale",
+    "definition": "Profiter librement et pleinement d’un plaisir."
+  },
+  {
+    "id": "fr-560c659dbd9c618d",
+    "term": "s’endormir sur ses lauriers",
+    "kind": "locution verbale",
+    "definition": "Cesser de faire des efforts après avoir connu un succès."
+  },
+  {
+    "id": "fr-6f8e9c79bcb2a274",
+    "term": "s’évaporer dans la nature",
+    "kind": "locution verbale",
+    "definition": "Disparaître sans laisser de trace."
+  },
+  {
+    "id": "fr-1576be468903fa7a",
+    "term": "sous des dehors",
+    "kind": "locution prépositive",
+    "definition": "Derrière une apparence qui peut dissimuler une autre disposition."
+  },
+  {
+    "id": "fr-b5c2b1761c0433fd",
+    "term": "sous les auspices de",
+    "kind": "locution prépositive",
+    "definition": "Sous la protection, avec l’appui ou sous le patronage de."
+  },
+  {
+    "id": "fr-8cc273dabdcadc6a",
+    "term": "sous le manteau",
+    "kind": "locution adverbiale",
+    "definition": "De façon clandestine et discrète, notamment pour la vente ou la diffusion."
+  },
+  {
+    "id": "fr-0974b6e72db71254",
+    "term": "soutenir mordicus",
+    "kind": "locution verbale",
+    "definition": "Défendre une affirmation avec obstination."
+  },
+  {
+    "id": "fr-96fa3febd173464a",
+    "term": "tailler des croupières",
+    "kind": "locution verbale",
+    "definition": "Mettre quelqu’un en difficulté ou lui faire perdre un avantage."
+  },
+  {
+    "id": "fr-2e82d70e3d852c6f",
+    "term": "tenir la bride haute",
+    "kind": "locution verbale",
+    "definition": "Surveiller étroitement quelqu’un en limitant sa liberté d’action."
+  },
+  {
+    "id": "fr-909241e926088884",
+    "term": "tenir le haut du pavé",
+    "kind": "locution verbale",
+    "definition": "Occuper une position sociale éminente et donner le ton."
+  },
+  {
+    "id": "fr-e66f19d52ee033ca",
+    "term": "tenir quelqu’un en haleine",
+    "kind": "locution verbale",
+    "definition": "Maintenir l’attention d’une personne en lui faisant attendre la suite."
+  },
+  {
+    "id": "fr-0ae89674d18138bf",
+    "term": "tirer à hue et à dia",
+    "kind": "locution verbale",
+    "definition": "Vouloir chacun imposer une direction contraire à celle des autres."
+  },
+  {
+    "id": "fr-d65556b74bdcce54",
+    "term": "tirer les marrons du feu",
+    "kind": "locution verbale",
+    "definition": "Courir un risque ou prendre une peine dont un autre reçoit le profit."
+  },
+  {
+    "id": "fr-bc8759fed9c5fdc7",
+    "term": "tirer son épingle du jeu",
+    "kind": "locution verbale",
+    "definition": "Se dégager avec habileté d’une situation dont l’issue pourrait être fâcheuse."
+  },
+  {
+    "id": "fr-7151018cbca2c3ba",
+    "term": "tirer sur l’ambulance",
+    "kind": "locution verbale",
+    "definition": "S’en prendre à quelqu’un qui est déjà très affaibli."
+  },
+  {
+    "id": "fr-e785dfbabbca4ddb",
+    "term": "tisser sa toile",
+    "kind": "locution verbale",
+    "definition": "Établir progressivement un réseau de relations ou de moyens d’action."
+  },
+  {
+    "id": "fr-8e7bb94159bd8ef9",
+    "term": "tomber dans les pommes",
+    "kind": "locution verbale",
+    "definition": "Perdre connaissance, dans un registre familier."
+  },
+  {
+    "id": "fr-436ee4d673057377",
+    "term": "tomber en pâmoison",
+    "kind": "locution verbale",
+    "definition": "Perdre connaissance ou éprouver une admiration exagérément démonstrative."
+  },
+  {
+    "id": "fr-47f9f6b405e7b96a",
+    "term": "toucher le pactole",
+    "kind": "locution verbale",
+    "definition": "Recevoir une très grosse somme d’argent."
+  },
+  {
+    "id": "fr-66a67158a155488f",
+    "term": "tourner autour du pot",
+    "kind": "locution verbale",
+    "definition": "Aborder une question par des détours sans se résoudre à parler directement."
+  },
+  {
+    "id": "fr-90ad60b925dd4556",
+    "term": "tourner casaque",
+    "kind": "locution verbale",
+    "definition": "Quitter un parti ou un camp pour se rallier à un autre."
+  },
+  {
+    "id": "fr-483f8727d998d9b3",
+    "term": "tourner court",
+    "kind": "locution verbale",
+    "definition": "Se terminer brusquement, avant le résultat espéré."
+  },
+  {
+    "id": "fr-40bdd081eaf03bca",
+    "term": "traîner la savate",
+    "kind": "locution verbale",
+    "definition": "Mener une vie pauvre, ou marcher sans élan."
+  },
+  {
+    "id": "fr-a372b7b80f6caf4e",
+    "term": "travailler du chapeau",
+    "kind": "locution verbale",
+    "definition": "Avoir des idées extravagantes, dans un registre familier et moqueur."
+  },
+  {
+    "id": "fr-66f4ca29eb741a14",
+    "term": "traverser le Rubicon",
+    "kind": "locution verbale",
+    "definition": "Prendre une décision irrévocable dont on doit ensuite accepter les conséquences."
+  },
+  {
+    "id": "fr-6f22fb49e8d72bfc",
+    "term": "trembler comme une feuille",
+    "kind": "locution verbale",
+    "definition": "Être agité de tremblements très visibles sous l’effet d’une vive émotion."
+  },
+  {
+    "id": "fr-69be1e5c90453cd2",
+    "term": "trouver chaussure à son pied",
+    "kind": "locution verbale",
+    "definition": "Trouver une personne ou une chose qui convient particulièrement bien."
+  },
+  {
+    "id": "fr-f7bd5711e9fc2a8a",
+    "term": "tuer la poule aux œufs d’or",
+    "kind": "locution verbale",
+    "definition": "Sacrifier une source de profits durables pour un gain immédiat."
+  },
+  {
+    "id": "fr-c4b26496a645055e",
+    "term": "un feu de paille",
+    "kind": "expression",
+    "definition": "Enthousiasme ou réussite qui se manifeste vivement mais ne dure guère."
+  },
+  {
+    "id": "fr-44b34174b552983f",
+    "term": "une épée de Damoclès",
+    "kind": "expression",
+    "definition": "Menace toujours présente dont on ne sait quand elle se réalisera."
+  },
+  {
+    "id": "fr-d3fff8e2fe92ce73",
+    "term": "une ombre au tableau",
+    "kind": "expression",
+    "definition": "Défaut ou contrariété qui ternit un ensemble par ailleurs satisfaisant."
+  },
+  {
+    "id": "fr-1aeb7f25155ac2df",
+    "term": "user de circonlocutions",
+    "kind": "locution verbale",
+    "definition": "Multiplier les détours de langage pour éviter une formulation directe."
+  },
+  {
+    "id": "fr-da1a538500378f26",
+    "term": "vendre la mèche",
+    "kind": "locution verbale",
+    "definition": "Révéler un secret ou trahir ce qui devait rester caché."
+  },
+  {
+    "id": "fr-8e1952ea1a8978e8",
+    "term": "verser des larmes de crocodile",
+    "kind": "locution verbale",
+    "definition": "Feindre le chagrin pour attendrir ou tromper son entourage."
+  },
+  {
+    "id": "fr-69c362db5f919e43",
+    "term": "voir midi à sa porte",
+    "kind": "locution verbale",
+    "definition": "Juger une situation selon ses intérêts ou son point de vue."
+  },
+  {
+    "id": "fr-fd91681d0ed46d5f",
+    "term": "vouloir le beurre et l’argent du beurre",
+    "kind": "locution verbale",
+    "definition": "Chercher à cumuler deux avantages incompatibles."
+  },
+  {
+    "id": "fr-2d83c8e0b8996165",
+    "term": "y perdre son latin",
+    "kind": "locution verbale",
+    "definition": "Ne plus rien comprendre à une situation malgré ses efforts."
+  },
+  {
+    "id": "fr-d462091b18547d9c",
+    "term": "y laisser des plumes",
+    "kind": "locution verbale",
+    "definition": "Subir des pertes au cours d’une entreprise, même si on en sort."
+  },
+  {
+    "id": "fr-166a25bb898125c4",
+    "term": "à fleurets mouchetés",
+    "kind": "expression",
+    "definition": "Avec une retenue qui laisse deviner la vivacité du désaccord."
+  },
+  {
+    "id": "fr-b9b87439f32e56a9",
+    "term": "à front renversé",
+    "kind": "expression",
+    "definition": "En défendant chacun la position que l’on attendait de l’autre."
+  },
+  {
+    "id": "fr-5503231e49cb5aec",
+    "term": "à la cantonade",
+    "kind": "expression",
+    "definition": "À voix haute, sans s’adresser à personne en particulier."
+  },
+  {
+    "id": "fr-f975713368dbbeaa",
+    "term": "à son corps défendant",
+    "kind": "expression",
+    "definition": "Malgré soi, sous la pression des circonstances.",
+    "example": "Il participa à la cérémonie à son corps défendant."
+  },
+  {
+    "id": "fr-31ee0f57bbc3e95a",
+    "term": "à contretemps",
+    "kind": "expression",
+    "definition": "À un moment qui convient mal."
+  },
+  {
+    "id": "fr-0b3cdddd523ce630",
+    "term": "à grand-peine",
+    "kind": "expression",
+    "definition": "Au prix de beaucoup d’efforts."
+  },
+  {
+    "id": "fr-5e820bb8b2934b13",
+    "term": "à tout le moins",
+    "kind": "expression",
+    "definition": "Pour s’en tenir à ce que l’on peut affirmer avec certitude."
+  },
+  {
+    "id": "fr-e769d3b5b925bb63",
+    "term": "à peu de frais",
+    "kind": "expression",
+    "definition": "Sans engager beaucoup de ressources ou d’efforts."
+  },
+  {
+    "id": "fr-6c5dcceb56e3fb8b",
+    "term": "à la portion congrue",
+    "kind": "expression",
+    "definition": "Avec tout juste de quoi subsister."
+  },
+  {
+    "id": "fr-34e54c4d2a853921",
+    "term": "à l’avenant",
+    "kind": "expression",
+    "definition": "En accord avec ce qui précède, dans le même esprit."
+  },
+  {
+    "id": "fr-cef3ab9758548817",
+    "term": "à vau-de-route",
+    "kind": "expression",
+    "definition": "Dans une fuite désordonnée."
+  },
+  {
+    "id": "fr-fdc63ac4614a05df",
+    "term": "à vol d’oiseau",
+    "kind": "expression",
+    "definition": "En ligne droite, sans tenir compte des détours du chemin."
+  },
+  {
+    "id": "fr-fb76b712a8b2903d",
+    "term": "au débotté",
+    "kind": "expression",
+    "definition": "Dès l’arrivée de quelqu’un, sans lui laisser le temps de souffler."
+  },
+  {
+    "id": "fr-c8a4ab8940c84b29",
+    "term": "au demeurant",
+    "kind": "expression",
+    "definition": "Pour le reste, tout bien considéré."
+  },
+  {
+    "id": "fr-23d713cd686c6858",
+    "term": "au pied levé",
+    "kind": "expression",
+    "definition": "Sans avoir eu le temps de se préparer."
+  },
+  {
+    "id": "fr-a044261c45f7699f",
+    "term": "au grand dam de",
+    "kind": "expression",
+    "definition": "Au grand déplaisir de quelqu’un."
+  },
+  {
+    "id": "fr-4b5e6270856f9579",
+    "term": "au su de",
+    "kind": "expression",
+    "definition": "À la connaissance de quelqu’un."
+  },
+  {
+    "id": "fr-132cca8490bdf637",
+    "term": "au gré de",
+    "kind": "expression",
+    "definition": "Selon le désir de quelqu’un ou les caprices des circonstances."
+  },
+  {
+    "id": "fr-6714a0206a71b690",
+    "term": "aux abois",
+    "kind": "expression",
+    "definition": "Dans une situation désespérée, sans issue apparente."
+  },
+  {
+    "id": "fr-46ce3c293d9b9364",
+    "term": "aux antipodes",
+    "kind": "expression",
+    "definition": "À l’extrême opposé, par la distance ou par les idées."
+  },
+  {
+    "id": "fr-629c1d4fbdba9c10",
+    "term": "avoir maille à partir",
+    "kind": "expression",
+    "definition": "Avoir un différend avec quelqu’un."
+  },
+  {
+    "id": "fr-e304779222db674e",
+    "term": "avoir voix au chapitre",
+    "kind": "expression",
+    "definition": "Pouvoir donner son avis et peser sur une décision."
+  },
+  {
+    "id": "fr-062a476d14dc5251",
+    "term": "battre en brèche",
+    "kind": "expression",
+    "definition": "Attaquer méthodiquement une idée pour en ébranler le crédit."
+  },
+  {
+    "id": "fr-dde51e9b45b84bcc",
+    "term": "brûler la politesse",
+    "kind": "expression",
+    "definition": "Passer devant quelqu’un à qui la préséance revenait."
+  },
+  {
+    "id": "fr-00ac20451bb7c33c",
+    "term": "conter fleurette",
+    "kind": "expression",
+    "definition": "Courtiser quelqu’un par de tendres propos."
+  },
+  {
+    "id": "fr-c32e17d165b8b4e5",
+    "term": "couper court",
+    "kind": "expression",
+    "definition": "Mettre brusquement fin à une discussion ou à une situation."
+  },
+  {
+    "id": "fr-f6242c52330b333c",
+    "term": "de haute lutte",
+    "kind": "expression",
+    "definition": "Au prix d’une résistance acharnée ou de grands efforts."
+  },
+  {
+    "id": "fr-d55ffb45eac462dd",
+    "term": "de loin en loin",
+    "kind": "expression",
+    "definition": "À de longs intervalles de temps ou de distance."
+  },
+  {
+    "id": "fr-4825ca5a4fd5a2f3",
+    "term": "de prime abord",
+    "kind": "expression",
+    "definition": "À première vue, avant tout examen attentif."
+  },
+  {
+    "id": "fr-07f28ac0b7f14151",
+    "term": "de propos délibéré",
+    "kind": "expression",
+    "definition": "Avec une intention mûrement arrêtée."
+  },
+  {
+    "id": "fr-a76b12f6bbf82343",
+    "term": "de son propre chef",
+    "kind": "expression",
+    "definition": "De sa propre initiative, sans en avoir reçu l’ordre."
+  },
+  {
+    "id": "fr-2905da74deb3fbda",
+    "term": "de surcroît",
+    "kind": "expression",
+    "definition": "En plus de ce qui vient d’être dit."
+  },
+  {
+    "id": "fr-a7562aaa51a2a776",
+    "term": "en pure perte",
+    "kind": "expression",
+    "definition": "Sans retirer le moindre bénéfice de ses efforts."
+  },
+  {
+    "id": "fr-72ca032039876b26",
+    "term": "en sous-main",
+    "kind": "expression",
+    "definition": "Secrètement, par des moyens que l’on dissimule."
+  },
+  {
+    "id": "fr-65f9a3852111b7b9",
+    "term": "en tenir pour",
+    "kind": "expression",
+    "definition": "Accorder sa préférence ou son soutien à quelqu’un ou à une opinion."
+  },
+  {
+    "id": "fr-198b072c844262cc",
+    "term": "en un tournemain",
+    "kind": "expression",
+    "definition": "Aussi vite que l’on retourne la main."
+  },
+  {
+    "id": "fr-72fb5d2ea1affb95",
+    "term": "entre chien et loup",
+    "kind": "expression",
+    "definition": "Au crépuscule, quand la lumière ne permet plus de bien distinguer les formes."
+  },
+  {
+    "id": "fr-aebcf1e611dff274",
+    "term": "faire chorus",
+    "kind": "expression",
+    "definition": "Joindre sa voix à celles des autres pour approuver ou protester."
+  },
+  {
+    "id": "fr-5716e31714f91e02",
+    "term": "faire litière de",
+    "kind": "expression",
+    "definition": "Traiter avec mépris ce qui mériterait des égards."
+  },
+  {
+    "id": "fr-22c573275f8ea481",
+    "term": "faire pièce à",
+    "kind": "expression",
+    "definition": "Contrarier les projets de quelqu’un ou tenir tête à son influence."
+  },
+  {
+    "id": "fr-7fa25b1c133c3a2d",
+    "term": "faire ses choux gras de",
+    "kind": "expression",
+    "definition": "Tirer un avantage appréciable d’une situation."
+  },
+  {
+    "id": "fr-fcb83d0018fae542",
+    "term": "jeter son dévolu sur",
+    "kind": "expression",
+    "definition": "Arrêter son choix sur une personne ou une chose que l’on convoite."
+  },
+  {
+    "id": "fr-db3fb45a68e485e0",
+    "term": "laisser en déshérence",
+    "kind": "expression",
+    "definition": "Abandonner quelque chose faute de personne pour en prendre soin."
+  },
+  {
+    "id": "fr-1423df4d16e43492",
+    "term": "mettre à quia",
+    "kind": "expression",
+    "definition": "Réduire son interlocuteur au silence à force d’arguments."
+  },
+  {
+    "id": "fr-4ceaa497ca463cd0",
+    "term": "mettre en demeure",
+    "kind": "expression",
+    "definition": "Sommer formellement quelqu’un de remplir une obligation."
+  },
+  {
+    "id": "fr-2bfac651c6c910f2",
+    "term": "montrer patte blanche",
+    "kind": "expression",
+    "definition": "Donner les garanties nécessaires pour être admis."
+  },
+  {
+    "id": "fr-e56b7d2dbc0b6040",
+    "term": "ne pas laisser de",
+    "kind": "expression",
+    "definition": "Tout de même, malgré ce qui pourrait faire croire le contraire."
+  },
+  {
+    "id": "fr-4a363cc72d33a8c8",
+    "term": "par le menu",
+    "kind": "expression",
+    "definition": "Dans les moindres détails."
+  },
+  {
+    "id": "fr-cec7e82f4d6eedf6",
+    "term": "par-devers soi",
+    "kind": "expression",
+    "definition": "Auprès de soi, en sa possession."
+  },
+  {
+    "id": "fr-0103854cae862d13",
+    "term": "passer outre",
+    "kind": "expression",
+    "definition": "Poursuivre son action malgré une objection ou un obstacle."
+  },
+  {
+    "id": "fr-c01070c4694a262a",
+    "term": "prêter le flanc",
+    "kind": "expression",
+    "definition": "S’exposer par sa conduite à la critique ou à une attaque."
+  },
+  {
+    "id": "fr-6222c983b7360dc0",
+    "term": "sans désemparer",
+    "kind": "expression",
+    "definition": "Sans interrompre ce que l’on est en train de faire."
+  },
+  {
+    "id": "fr-068600a92ce66e40",
+    "term": "sans autre forme de procès",
+    "kind": "expression",
+    "definition": "Brusquement, sans examen ni formalité."
+  },
+  {
+    "id": "fr-161c6cdedfd81134",
+    "term": "se faire fort de",
+    "kind": "expression",
+    "definition": "S’engager avec assurance à réussir quelque chose."
+  },
+  {
+    "id": "fr-49821bfa72c813ae",
+    "term": "se piquer de",
+    "kind": "expression",
+    "definition": "Tirer quelque fierté d’un talent que l’on s’attribue."
+  },
+  {
+    "id": "fr-e3d3fa5d75ba3110",
+    "term": "sous bénéfice d’inventaire",
+    "kind": "expression",
+    "definition": "En se réservant le droit de réviser son jugement après examen."
+  },
+  {
+    "id": "fr-a3f9f06a0ffbed6b",
+    "term": "tenir la dragée haute",
+    "kind": "expression",
+    "definition": "Faire sentir sa supériorité en imposant des conditions difficiles."
+  },
+  {
+    "id": "fr-0e62f4c6fce5c9ff",
+    "term": "tomber en quenouille",
+    "kind": "expression",
+    "definition": "En parlant d’une affaire, péricliter faute de soins."
+  },
+  {
+    "id": "fr-0a1369d412836fa3",
+    "term": "apricité",
+    "kind": "nom féminin",
+    "definition": "Chaleur agréable du soleil ressentie par temps froid."
+  },
+  {
+    "id": "fr-a5fe8e0cff34b4e8",
+    "term": "aubère",
+    "kind": "adjectif",
+    "definition": "Dont la robe mêle des poils blancs à des poils fauves, en parlant d’un cheval."
+  },
+  {
+    "id": "fr-b23d3bd3eeb03615",
+    "term": "cagibi",
+    "kind": "nom masculin",
+    "definition": "Petit réduit où l’on entrepose des objets.",
+    "example": "Il rangea la malle dans le cagibi sous l’escalier."
+  },
+  {
+    "id": "fr-c03dc78e735a85e0",
+    "term": "lustral",
+    "kind": "adjectif",
+    "definition": "Qui sert à purifier dans un rite.",
+    "example": "Dans le rite ancien, l’eau lustrale servait à purifier les participants."
+  },
+  {
+    "id": "fr-59fa567194d501f3",
+    "term": "moribond",
+    "kind": "adjectif",
+    "definition": "Proche de la mort ou, au figuré, sur le point de disparaître."
+  },
+  {
+    "id": "fr-8de721391d675b8e",
+    "term": "sylvestre",
+    "kind": "adjectif",
+    "definition": "Qui appartient à la forêt ou s’y développe."
+  },
+  {
+    "id": "fr-8c71e7c7052f7a50",
+    "term": "térébrant",
+    "kind": "adjectif",
+    "definition": "Qui semble pénétrer en vrille, notamment pour qualifier une douleur."
+  },
+  {
+    "id": "fr-5bcee3fc8ddd984a",
+    "term": "tessiture",
+    "kind": "nom féminin",
+    "definition": "Ensemble des notes qu’une voix ou un instrument peut émettre avec aisance."
+  },
+  {
+    "id": "fr-f6adb0052023e0a3",
+    "term": "vélivole",
+    "kind": "adjectif",
+    "definition": "Qui se rapporte au vol à voile."
+  },
+  {
+    "id": "fr-1cf1d5e4ffba3076",
+    "term": "lustrine",
+    "kind": "nom féminin",
+    "definition": "Étoffe légère dont l’une des faces présente un aspect brillant."
+  }
+]

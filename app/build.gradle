@@ -1,0 +1,30 @@
+plugins {
+    id 'com.android.application'
+}
+
+def catalogUrl = providers.gradleProperty('catalogUrl')
+        .orElse('https://raw.githubusercontent.com/adrienorue/mot-et-toile/main/catalog/latest.json')
+        .get()
+
+android {
+    namespace 'fr.motettoile'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'fr.motettoile'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+        buildConfigField 'String', 'CATALOG_URL', groovy.json.JsonOutput.toJson(catalogUrl)
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

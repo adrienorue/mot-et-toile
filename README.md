@@ -1,2 +1,43 @@
-# mot-et-toile
-Fond d’écran Android pour découvrir des mots rares et des tableaux à chaque réveil.
+# Mot et Toile
+
+À chaque réveil de l’écran, découvrez un mot ou une tournure sur un tableau. Une définition courte accompagne le mot. Le titre du tableau et le nom de l’artiste figurent en gris italique au bas du cartouche.
+
+## Sur le téléphone
+
+1. Installez l’APK sur Android 8 ou ultérieur et ouvrez **Mot et Toile**.
+2. Conservez le changement à chaque réveil et la disposition pour le verrouillage.
+3. Lancez l’aperçu système du fond animé. Choisissez **Écran de verrouillage** si Android le propose, ou **Accueil et verrouillage**.
+4. Éteignez puis rallumez l’écran deux fois pour vérifier la rotation.
+
+Le téléphone décide des destinations disponibles. Certains modèles réservent les fonds animés à l’accueil. Si un carrousel du constructeur remplace le fond de verrouillage, désactivez ce carrousel. L’horloge et les notifications restent sous le contrôle du système et peuvent recouvrir une partie du texte.
+
+Le changement se fait lorsque le fond redevient visible après extinction. Le déverrouillage qui suit conserve la même association. Le mode quotidien et le passage manuel sont également disponibles.
+
+## Collections
+
+Les 912 mots et expressions embarqués ont des définitions rédigées pour cette application. Les ajouts automatiques proviennent du [Wiktionnaire](https://fr.wiktionary.org/wiki/Wiktionnaire:Licence) sous CC BY-SA 4.0. Leur fiche indique les crédits et la version source. Ces ajouts ne sont pas relus individuellement.
+
+La première version référence 4 482 œuvres, dont 41 reproductions intégrées.
+
+La sélection embarquée fonctionne dès la première ouverture en mode avion. Le téléphone conserve aussi des images téléchargées récemment. Il charge progressivement les reproductions pour limiter le stockage et éviter un téléchargement à chaque réveil.
+
+Le [catalogue](catalog/latest.json) contient les notices et les liens vers les reproductions. Les tableaux proviennent du [Met Open Access](https://www.metmuseum.org/policies/image-resources) et du [Cleveland Museum of Art](https://www.clevelandart.org/open-access). Les musées conservent leurs titres de catalogue, souvent en anglais. Le recadrage vertical peut couper les bords des compositions horizontales. Les mots et les tableaux sont tirés indépendamment.
+
+La tâche GitHub de renouvellement tente chaque jour d’enrichir les deux collections. Une source indisponible peut retarder les ajouts. La synchronisation du téléphone est distincte, selon le réseau et les contraintes de batterie. Une nouvelle notice ne nécessite aucune réinstallation.
+
+## Données et réseau
+
+Aucun compte dans l’application. Les préférences et la sélection restent sur le téléphone. Les requêtes HTTPS transmettent l’adresse IP aux hébergeurs contactés, notamment GitHub, Cleveland et le Met, ainsi qu’au serveur choisi si vous remplacez le flux. Par défaut, les téléchargements se font en Wi-Fi.
+
+## Compilation
+
+Avec JDK 17 et Android SDK 35, exécutez `./gradlew testDebugUnitTest lintDebug assembleDebug`. L’APK se trouve dans `app/build/outputs/apk/debug/`. Sous Windows, utilisez `gradlew.bat`.
+
+Dans [Actions](../../actions), le workflow Android fournit également une archive contenant un APK de test. Deux compilations de test peuvent utiliser des clés différentes. Android exige la même signature pour conserver une installation lors d’une mise à niveau. Pour une diffusion durable, utilisez une clé de publication sauvegardée et les quatre secrets décrits dans [le workflow](.github/workflows/android.yml). Ne publiez jamais la clé.
+
+## Vérification sur appareil
+
+- Tester la première ouverture sans réseau et le passage manuel.
+- Vérifier le cadrage avec l’heure, une notification et le lecteur d’empreintes.
+- Vérifier qu’un aller-retour dans une autre application ne change pas le mot.
+- Vérifier le passage verrouillage puis accueil, la reprise après redémarrage et la conservation du catalogue hors connexion.

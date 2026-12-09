@@ -1,0 +1,104 @@
+name: Vérifier et construire l’application Android
+
+on:
+  push:
+    paths:
+      - 'app/**'
+      - '*.gradle'
+      - 'gradle.properties'
+      - 'gradle/**'
+      - 'gradlew*'
+      - 'scripts/verify_apk.py'
+      - '.github/workflows/android.yml'
+  pull_request:
+    paths:
+      - 'app/**'
+      - '*.gradle'
+      - 'gradle.properties'
+      - 'gradle/**'
+      - 'gradlew*'
+      - 'scripts/verify_apk.py'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+    inputs:
+      catalog_url:
+        description: URL HTTPS du catalogue, si hébergé séparément
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Installer le SDK Android
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Compiler et vérifier
+        env:
+          CATALOG_URL: ${{ inputs.catalog_url || vars.CATALOG_URL }}
+          CATALOG_PUBLIC_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.event.repository.default_branch }}/catalog/latest.json
+          REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          catalog_url="$CATALOG_URL"
+          if [[ -z "$catalog_url" && "$REPOSITORY_PRIVATE" == 'false' ]]; then
+            catalog_url="$CATALOG_PUBLIC_URL"
+          fi
+          ./gradlew --no-daemon "-PcatalogUrl=$catalog_url" testDebugUnitTest lintDebug assembleDebug assembleRelease
+      - name: Vérifier l’APK de test
+        run: |
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          "$tools/apksigner" verify --verbose "$apk"
+          "$tools/zipalign" -c -P 16 4 "$apk"
+          manifest=$("$tools/aapt" dump xmltree "$apk" AndroidManifest.xml)
+          grep -Fq 'fr.motettoile.MotEtToileService' <<< "$manifest"
+          grep -Fq 'android.permission.BIND_WALLPAPER' <<< "$manifest"
+          python3 scripts/verify_apk.py "$apk"
+          cp "$apk" Mot-et-Toile-test.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mot-et-Toile-test
+          path: Mot-et-Toile-test.apk
+          if-no-files-found: error
+      - name: Créer un APK avec la clé de publication
+        if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch
+        id: release
+        env:
+          APK_KEYSTORE_BASE64: ${{ secrets.APK_KEYSTORE_BASE64 }}
+          APK_KEYSTORE_PASSWORD: ${{ secrets.APK_KEYSTORE_PASSWORD }}
+          APK_KEY_ALIAS: ${{ secrets.APK_KEY_ALIAS }}
+          APK_KEY_PASSWORD: ${{ secrets.APK_KEY_PASSWORD }}
+        run: |
+          if [[ -z "$APK_KEYSTORE_BASE64" ]]; then
+            exit 0
+          fi
+          : "${APK_KEYSTORE_PASSWORD:?Mot de passe du fichier de clés requis}"
+          : "${APK_KEY_ALIAS:?Alias de la clé requis}"
+          : "${APK_KEY_PASSWORD:?Mot de passe de la clé requis}"
+          umask 077
+          keystore=$(mktemp "$RUNNER_TEMP/mot-et-toile.XXXXXXXX")
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$APK_KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign \
+            --ks "$keystore" --ks-key-alias "$APK_KEY_ALIAS" \
+            --ks-pass env:APK_KEYSTORE_PASSWORD --key-pass env:APK_KEY_PASSWORD \
+            --out Mot-et-Toile.apk app/build/outputs/apk/release/app-release-unsigned.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose Mot-et-Toile.apk
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 4 Mot-et-Toile.apk
+          python3 scripts/verify_apk.py Mot-et-Toile.apk
+          echo 'signed=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.release.outputs.signed == 'true'
+        with:
+          name: Mot-et-Toile
+          path: Mot-et-Toile.apk
+          if-no-files-found: error

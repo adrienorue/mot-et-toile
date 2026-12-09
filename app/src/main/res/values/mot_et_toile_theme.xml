@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MotEtToile.Base" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#4D5C45</item>
+        <item name="android:windowBackground">#F5F0E7</item>
+        <item name="android:statusBarColor">#F5F0E7</item>
+        <item name="android:navigationBarColor">#27342B</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="Theme.MotEtToile" parent="Theme.MotEtToile.Base" />
+    <string name="catalog_update">Actualiser le catalogue</string>
+    <string name="catalog_updating">Actualisation en cours…</string>
+</resources>

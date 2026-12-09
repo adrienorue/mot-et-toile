@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MotEtToile" parent="Theme.MotEtToile.Base">
+        <item name="android:navigationBarColor">#F5F0E7</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

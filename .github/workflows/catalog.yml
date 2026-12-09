@@ -1,0 +1,47 @@
+name: Enrichir les mots et les tableaux
+on:
+  schedule:
+    - cron: '21 4 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/catalog.yml'
+      - 'app/src/main/assets/*.json'
+      - 'scripts/refresh_*.py'
+      - 'scripts/catalog.py'
+permissions:
+  contents: write
+concurrency:
+  group: catalogue
+  cancel-in-progress: false
+jobs:
+  enrich:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/test_catalog.py
+      - run: python scripts/test_words.py
+      - run: python scripts/catalog.py prepare "$RUNNER_TEMP/feed"
+      - name: Vocabulaire
+        id: words
+        continue-on-error: true
+        run: python scripts/refresh_words.py --previous "$RUNNER_TEMP/feed/words.json" --output "$RUNNER_TEMP/feed/words.json" --contact https://github.com/adrienorue/mot-et-toile --add 40
+      - name: Peintures
+        id: art
+        continue-on-error: true
+        run: python scripts/refresh_art.py --output "$RUNNER_TEMP/feed/artworks.json" --limit 24
+      - name: Valider et publier les ajouts disponibles
+        run: |
+          python scripts/catalog.py publish "$RUNNER_TEMP/feed"
+          git add catalog/latest.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Actualiser les collections de Mot et Toile'
+            git push
+          fi
+      - name: Signaler une source indisponible
+        if: steps.words.outcome == 'failure' || steps.art.outcome == 'failure'
+        run: exit 1
