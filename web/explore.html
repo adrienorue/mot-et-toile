@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f0e7">
+  <meta name="description" content="Parcours les mots, les expressions et les tableaux du catalogue Mot & Toile.">
+  <title>Le catalogue — Mot &amp; Toile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f0e7;
+      --ink: #25332b;
+      --muted: #545d4d;
+      --rule: #cec4b3;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--sans) }
+    main { max-width: 1056px; margin: auto; padding: 48px max(24px, env(safe-area-inset-right)) 48px max(24px, env(safe-area-inset-left)) }
+    h1, h2, h3 { font-family: var(--serif); font-weight: normal; line-height: 1.1 }
+    h1 { margin: 24px 0 20px; font-size: clamp(42px, 7vw, 72px); letter-spacing: -.05em }
+    h2 { margin: 0 0 12px; font-size: clamp(32px, 5vw, 60px); letter-spacing: -.045em; overflow-wrap: anywhere }
+    h3 { margin: 0 0 5px; font-size: 24px; letter-spacing: -.025em; overflow-wrap: anywhere }
+    p { margin: 0 0 8px }
+    a { color: inherit; text-underline-offset: .2em }
+    :focus-visible { outline: 2px solid #996527; outline-offset: 4px }
+    nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5em 1.25em; font-size: 14px }
+    nav [aria-current=page] { font-weight: 650; text-decoration-thickness: .14em }
+    .tools { margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px }
+    .field { display: grid; flex: 1 1 180px; gap: 4px }
+    .field label { font-size: 14px; font-weight: 650 }
+    .action, input, select {
+      min-height: 44px;
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      padding: 10px 12px;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+    }
+    input, select { width: 100% }
+    .action { display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer }
+    .action:hover:not(:disabled) { text-decoration: underline }
+    .action:disabled { opacity: .48; cursor: default }
+    .primary { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+    .meta { color: var(--muted); font-size: 14px }
+    #status { min-height: 24px }
+    .results { list-style: none; margin: 12px 0 0; padding: 0 }
+    .results.words { border-top: 1px solid var(--rule) }
+    .words li { border-bottom: 1px solid var(--rule) }
+    .words li a { display: block; padding: 15px 0 }
+    .item-link { text-decoration: none }
+    .item-link:hover h3 { text-decoration: underline }
+    .word-summary { margin-top: 4px }
+    .results.paintings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 20px 14px }
+    .paintings .item-link { display: block }
+    .paintings h3 { margin: 8px 0 3px; font-size: 21px }
+    .thumbnail { display: grid; place-items: center; aspect-ratio: 4 / 3; background: #e7dfd1 }
+    .thumbnail img { width: 100%; height: 100%; object-fit: contain; display: block }
+    .thumbnail span { display: none; padding: 8px; text-align: center }
+    .thumbnail.unavailable span { display: block }
+    .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px }
+    .pagination p { margin: 0; }
+    .feature { margin: 24px 0 36px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 26px 0 }
+    .feature img { display: block; max-width: 100%; max-height: 65vh; margin: 0 auto 20px }
+    .definition { font: 24px/1.38 var(--serif); margin: 16px 0 }
+    .example { border-left: 1px solid var(--rule); margin: 14px 0; padding-left: 12px }
+    .feature .links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 18px }
+    footer { border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 16px; color: var(--muted); font-size: 13px }
+    [hidden] { display: none !important }
+    @media (max-width: 600px) {
+      main { padding-top: 24px }
+      .results.paintings { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+      .paintings h3 { font-size: 18px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Navigation">
+      <a href="./">Mot &amp; Toile</a>
+      <a id="words-link" href="?section=mots">Vocabulaire</a>
+      <a id="paintings-link" href="?section=tableaux">Tableaux</a>
+    </nav>
+    <h1 id="page-title">Vocabulaire</h1>
+    <section class="feature" id="detail" aria-label="Fiche" hidden></section>
+    <div class="tools" aria-label="Filtrer les résultats">
+      <div class="field">
+        <label for="query">Rechercher</label>
+        <input id="query" type="search" autocomplete="off" disabled>
+      </div>
+      <div class="field">
+        <label id="filter-label" for="filter">Type d’entrée</label>
+        <select id="filter" disabled><option value="">Tous les types</option></select>
+      </div>
+      <button class="action" id="random" type="button" disabled>Découvrir au hasard</button>
+    </div>
+    <p id="status" class="meta" role="status">Chargement du catalogue…</p>
+    <ul class="results" id="results"></ul>
+    <nav class="pagination" id="pagination" aria-label="Pagination" hidden>
+      <button class="action" type="button" id="previous">Précédent</button>
+      <p class="meta" id="page"></p>
+      <button class="action" type="button" id="next">Suivant</button>
+    </nav>
+    <footer><a href="./">Revenir au générateur de fonds d’écran</a></footer>
+  </main>
+  <script>
+    'use strict';
+
+    const repository = 'https://raw.githubusercontent.com/adrienorue/mot-et-toile/main/';
+    const localArt = new Set(["cma-95272", "met-437980", "cma-97514", "cma-159836", "met-49183", "met-436535", "cma-137924", "met-436575", "cma-136510", "cma-145425", "met-11979", "met-437310", "met-670949", "met-435809", "met-437881", "met-436528", "met-10159", "met-10497", "met-11130", "met-435703", "met-435882", "met-436141", "met-436155", "met-436451", "met-436524", "met-436551", "met-437314", "met-437331", "met-437420", "met-437854", "met-57193", "met-670934", "met-853218", "cma-150680", "cma-535124", "cma-138881", "cma-125234", "cma-152435", "cma-154766", "cma-97500", "cma-94672"]);
+    const parameters = new URLSearchParams(location.search);
+    const paintings = parameters.get('section') === 'tableaux';
+    const section = paintings ? 'tableaux' : 'mots';
+    const pageSize = paintings ? 12 : 20;
+    const collator = new Intl.Collator('fr', { sensitivity: 'base', numeric: true });
+    const number = new Intl.NumberFormat('fr');
+    const get = id => document.getElementById(id);
+    const status = get('status');
+    const results = get('results');
+    const query = get('query');
+    const filter = get('filter');
+    let allItems = [];
+    let matching = [];
+    let page = 1;
+
+    const heading = paintings ? 'Tableaux' : 'Vocabulaire';
+    document.title = heading + ' — Mot & Toile';
+    get('page-title').textContent = heading;
+    get(paintings ? 'paintings-link' : 'words-link').setAttribute('aria-current', 'page');
+    get('filter-label').textContent = paintings ? 'Artiste' : 'Type d’entrée';
+    query.placeholder = paintings ? 'Titre, artiste ou date' : 'Mot, expression ou définition';
+    results.classList.add(paintings ? 'paintings' : 'words');
+
+    function element(tag, value = '', className = '') {
+      const result = document.createElement(tag);
+      result.textContent = value;
+      result.className = className;
+      return result;
+    }
+
+    function secureUrl(input) {
+      try {
+        const url = new URL(input);
+        return url.protocol === 'https:' ? url.href : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function addSource(container, label, href) {
+      const safe = secureUrl(href);
+      if (!safe) return;
+      const link = element('a', label);
+      link.href = safe;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      container.append(link);
+    }
+
+    function normalize(value) {
+      return (value || '').normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('fr')
+        .replace(/[’'–-]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function cleanArtist(artist) {
+      return (artist || 'Artiste non renseigné').split(/\s+\((?:French|American|Dutch|British|Italian|Spanish|German|Japanese|Chinese|Austrian|Swiss|Belgian|Russian|Danish|Swedish|Norwegian|Finnish|Mexican|Canadian)[,)]/)[0];
+    }
+
+    function typeLabel(kind) {
+      const name = normalize(kind);
+      if (/^(locution|expression|exclamation|formule)/.test(name)) return 'Expressions et tournures';
+      if (/^(aphorisme|maxime|proverbe|dicton)/.test(name)) return 'Aphorismes, maximes et proverbes';
+      if (/^(verbe|participe)/.test(name)) return 'Verbes';
+      if (/^nom/.test(name)) return 'Noms';
+      if (/^adjectif/.test(name)) return 'Adjectifs';
+      if (/^adverbe/.test(name)) return 'Adverbes';
+      return 'Autres';
+    }
+
+    function detailHref(id) {
+      return '?' + new URLSearchParams({ section, id });
+    }
+
+    function paintingImage(item, isThumbnail) {
+      const image = element('img');
+      image.alt = isThumbnail ? '' : item.label;
+      image.loading = isThumbnail ? 'lazy' : 'eager';
+      const fallback = localArt.has(item.id)
+        ? repository + 'app/src/main/assets/artworks/' + item.id + '.webp'
+        : null;
+      image.addEventListener('error', () => {
+        if (fallback && image.src !== fallback) {
+          image.src = fallback;
+        } else {
+          image.hidden = true;
+          image.parentElement?.classList.add('unavailable');
+        }
+      });
+      const url = secureUrl(item.imageUrl) || fallback;
+      if (url) image.src = url;
+      else image.hidden = true;
+      return image;
+    }
+
+    function resultCard(item) {
+      const li = element('li');
+      const link = element('a', '', 'item-link');
+      link.href = detailHref(item.id);
+      if (paintings) {
+        const frame = element('div', '', 'thumbnail');
+        frame.append(paintingImage(item, true), element('span', 'Image indisponible', 'meta'));
+        link.append(frame);
+      }
+      link.append(element('h3', item.label), element('p', item.subtitle, 'meta'));
+      if (!paintings) link.append(element('p', item.definition, 'word-summary'));
+      li.append(link);
+      return li;
+    }
+
+    function openDetail(item) {
+      const detail = get('detail');
+      detail.replaceChildren();
+      detail.append(element('h2', item.label), element('p', item.subtitle, 'meta'));
+      if (paintings) {
+        detail.append(paintingImage(item, false));
+      } else {
+        detail.append(element('p', item.definition, 'definition'));
+        if (item.example) detail.append(element('p', item.example, 'example'));
+        if (item.attribution) {
+          const note = item.attribution + (item.license ? ' · ' + item.license : '') + (item.adapted ? ' · adaptation' : '');
+          detail.append(element('p', note, 'meta'));
+        }
+      }
+      const links = element('div', '', 'links');
+      const use = element('a', 'Utiliser sur un fond d’écran', 'action primary');
+      use.href = './?' + new URLSearchParams({ [paintings ? 'art' : 'word']: item.id });
+      links.append(use);
+      addSource(links, paintings ? 'Voir l’œuvre au musée' : 'Source du texte', item.sourceUrl);
+      if (!paintings) addSource(links, 'Licence du texte', item.licenseUrl);
+      detail.append(links);
+      detail.hidden = false;
+    }
+
+    function render() {
+      const first = (page - 1) * pageSize;
+      const pages = Math.ceil(matching.length / pageSize);
+      results.replaceChildren(...matching.slice(first, first + pageSize).map(resultCard));
+      const label = paintings
+        ? (matching.length === 1 ? 'tableau' : 'tableaux')
+        : (matching.length === 1 ? 'entrée' : 'entrées');
+      status.textContent = matching.length ? number.format(matching.length) + ' ' + label : 'Aucun résultat pour cette recherche.';
+      get('random').disabled = matching.length === 0;
+      get('pagination').hidden = pages <= 1;
+      get('page').textContent = 'Page ' + number.format(page) + ' sur ' + number.format(pages);
+      get('previous').disabled = page <= 1;
+      get('next').disabled = page >= pages;
+    }
+
+    function applyFilters() {
+      const keywords = normalize(query.value).split(' ').filter(Boolean);
+      matching = allItems.filter(item =>
+        (!filter.value || item.group === filter.value) && keywords.every(word => item.index.includes(word))
+      );
+      page = 1;
+      render();
+    }
+
+    let pendingFrame;
+    query.addEventListener('input', () => {
+      cancelAnimationFrame(pendingFrame);
+      pendingFrame = requestAnimationFrame(applyFilters);
+    });
+    filter.addEventListener('change', applyFilters);
+    get('random').addEventListener('click', () => {
+      const candidates = matching.length > 1
+        ? matching.filter(item => item.id !== parameters.get('id'))
+        : matching;
+      if (candidates.length) location.href = detailHref(candidates[Math.floor(Math.random() * candidates.length)].id);
+    });
+    for (const [id, delta] of [['previous', -1], ['next', 1]]) {
+      get(id).addEventListener('click', () => {
+        page += delta;
+        render();
+        query.focus({ preventScroll: true });
+        status.scrollIntoView({ block: 'center' });
+      });
+    }
+
+    async function read() {
+      const response = await fetch(repository + 'catalog/latest.json', { cache: 'no-cache' });
+      if (!response.ok) throw new Error('Catalogue indisponible');
+      const data = await response.json();
+      const items = paintings ? data.artworks : data.words;
+      return items.filter(item => item.id && (paintings ? item.title : item.term && item.definition)).map(item => {
+        const artist = paintings ? cleanArtist(item.artist) : '';
+        const label = paintings ? item.title : item.term;
+        const subtitle = paintings
+          ? [artist, item.date, item.license].filter(Boolean).join(' · ')
+          : item.kind || 'Vocabulaire';
+        const group = paintings ? artist : typeLabel(item.kind);
+        return { ...item, label, subtitle, group, index: normalize([label, subtitle, item.definition, item.example, group].filter(Boolean).join(' ')) };
+      }).sort((a, b) => collator.compare(a.label, b.label));
+    }
+
+    read().then(items => {
+      allItems = items;
+      filter.firstElementChild.textContent = paintings ? 'Tous les artistes' : 'Tous les types';
+      for (const group of [...new Set(items.map(item => item.group))].sort(collator.compare)) {
+        const option = element('option', group);
+        option.value = group;
+        filter.add(option);
+      }
+      query.disabled = false;
+      filter.disabled = false;
+      const selected = items.find(item => item.id === parameters.get('id'));
+      if (selected) openDetail(selected);
+      applyFilters();
+    }).catch(() => {
+      status.textContent = 'Le catalogue est momentanément indisponible. Recharge la page pour réessayer.';
+    });
+  </script>
+</body>
+</html>

@@ -1,26 +1,43 @@
 # Mot et Toile sur iPhone
 
-Ouvrir [la galerie](https://adrienorue.github.io/mot-et-toile/) dans Safari. Enregistrer plusieurs compositions dans Photos puis les réunir dans un album « Mot et Toile ». Dans Réglages → Fond d’écran → Ajouter un fond d’écran → Photos aléatoires, sélectionner cet album et choisir le changement au verrouillage.
+[Ouvrir la galerie](https://adrienorue.github.io/mot-et-toile/) · [Dictionnaire](https://adrienorue.github.io/mot-et-toile/explore.html) · [Crédits du jour](https://adrienorue.github.io/mot-et-toile/daily/sources.txt)
 
-## Alimenter l’album avec Raccourcis
+## Première installation
 
-Créer une automatisation personnelle quotidienne après 9 h, heure de Paris, et choisir l’exécution immédiate. Pour une seule image, utiliser les actions suivantes.
+1. Dans Photos, créer un album vide **Mot et Toile**.
+2. Dans Safari, télécharger [les 200 fonds](https://adrienorue.github.io/mot-et-toile/album.zip). Dans Fichiers → Téléchargements, toucher le ZIP pour le décompresser.
+3. Dans le dossier, sélectionner les JPEG uniquement et utiliser Partager → Enregistrer les images. Dans Photos, sélectionner ces images récentes et les ajouter à l’album.
+4. Dans Réglages → Fond d’écran → Ajouter un fond d’écran → Photos aléatoires, choisir cet album. Régler la fréquence sur **Au verrouillage**, puis valider. Ajuster le zoom si nécessaire.
 
-1. URL — https://adrienorue.github.io/mot-et-toile/daily.jpg
-2. Obtenir le contenu de l’URL.
-3. Enregistrer dans l’album photo « Mot et Toile ».
+## Ajouter automatiquement vingt images chaque matin
 
-Exécuter une première fois pour accorder les autorisations Photos et réseau. Pour douze images, remplacer l’adresse par https://adrienorue.github.io/mot-et-toile/daily.zip puis intercaler « Extraire l’archive » et un filtre sur l’extension jpg avant l’enregistrement. Les anciennes images restent dans Photos. Éviter de relancer plusieurs fois le même jour pour limiter les doublons.
+Dans Raccourcis, créer un raccourci nommé **Renouveler Mot et Toile** avec ces actions dans l’ordre. Le libellé peut varier selon iOS.
 
-[Crédits de la sélection du jour](https://adrienorue.github.io/mot-et-toile/daily/sources.txt). La galerie publie douze compositions chaque matin vers 06 h 12 UTC. Les images du lot utilisent les reproductions disponibles auprès des musées ou la sélection embarquée en secours.
+1. **URL** — copier exactement `https://adrienorue.github.io/mot-et-toile/daily.zip`.
+2. **Obtenir le contenu de l’URL** avec la méthode GET.
+3. **Extraire l’archive** reçue.
+4. **Répéter avec chaque élément** des fichiers extraits.
+5. Dans la boucle, **Obtenir les images de l’entrée** sur l’élément répété, puis **Enregistrer dans l’album photo** en choisissant **Mot et Toile**.
+6. Fermer la boucle. Autoriser l’accès au réseau et à Photos lors de la première exécution.
 
-Pour tester localement depuis la racine du dépôt, installer Node 22 et zip, puis lancer :
+Dans Automatisation → + → Heure de la journée, choisir 9 h, tous les jours, Exécuter immédiatement, puis sélectionner ce raccourci. Si tu as déjà importé les 200 fonds aujourd’hui, attends demain pour le premier essai. Le lot du jour est inclus dans les 200.
+
+Pour télécharger seulement un fond par jour, utiliser [daily.jpg](https://adrienorue.github.io/mot-et-toile/daily.jpg) et enregistrer directement l’image après l’étape 2.
+
+## Ce qui se renouvelle
+
+Le site conserve 200 fonds et en remplace 20 chaque matin vers 06 h 12 UTC. L’heure de publication peut varier. Une deuxième importation du même lot crée des doublons.
+
+L’album de l’iPhone s’enrichit indépendamment. Le site ne peut pas retirer des images de Photos. Pour garder environ 200 fonds, retirer périodiquement les plus anciens **de l’album uniquement**. Aucune suppression de la photothèque n’est programmée. iOS choisit l’ordre et peut répéter une image. Dans le générateur, l’historique des associations est propre au navigateur.
+
+## Hébergement local facultatif
+
+Avec Node 22 et zip, depuis la racine du dépôt, lancer les commandes suivantes puis ouvrir http://localhost:8000. Le catalogue et les musées nécessitent une connexion. Le partage natif peut nécessiter HTTPS.
 
 ```sh
 npm install --no-save sharp@0.34.5
 node scripts/iphone.cjs
-(cd web && zip -q daily.zip daily/*)
+(cd web/daily && zip -q ../daily.zip *.jpg)
+(cd web/album && zip -q ../album.zip *.jpg list.json history.json)
 python3 -m http.server 8000 --directory web
 ```
-
-Le catalogue distant nécessite Internet. Le partage natif du navigateur peut nécessiter HTTPS.

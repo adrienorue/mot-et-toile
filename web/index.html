@@ -27,6 +27,7 @@
     :focus-visible { outline: 2px solid #996527; outline-offset: 4px }
     .masthead { padding-bottom: 24px; border-bottom: 1px solid var(--rule) }
     .masthead p { margin: 0; color: var(--muted); font-size: 15px }
+    .masthead nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; font-size: 14px }
     .generator { display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, .75fr); gap: 48px; align-items: start; padding: 40px 0 }
     .preview { margin: 0; min-width: 0; display: grid; justify-items: center }
     .portrait { position: relative; width: min(100%, 304px); aspect-ratio: 1170 / 2532; overflow: hidden; border-radius: 22px; background: #222820; box-shadow: 0 0 0 1px #222820; isolation: isolate }
@@ -69,6 +70,10 @@
     <header class="masthead">
       <h1>Mot &amp; Toile</h1>
       <p>Un mot à découvrir, un tableau à regarder.</p>
+      <nav aria-label="Catalogue">
+        <a href="explore.html?section=mots">Vocabulaire</a>
+        <a href="explore.html?section=tableaux">Tableaux</a>
+      </nav>
     </header>
 
     <section class="generator" aria-labelledby="wallpaper-title">
@@ -94,6 +99,7 @@
         <p class="status" id="status" role="status">Préparation du premier fond…</p>
         <div class="info" id="info" hidden>
           <p id="credit"></p>
+          <p id="text-credit" hidden></p>
           <a id="painting-source" target="_blank" rel="noopener">Voir l’œuvre</a>
           <a id="word-source" target="_blank" rel="noopener" hidden>Source du texte</a>
           <a id="word-license" target="_blank" rel="noopener" hidden>Licence du texte</a>
@@ -110,8 +116,9 @@
       </ol>
       <p>Pour enregistrer une image dans Safari, utilise <strong>Enregistrer l’image</strong> dans le menu de partage. Si le navigateur la télécharge dans Fichiers, ouvre le JPEG puis partage-le vers Photos.</p>
       <h2>Sélection du jour</h2>
-      <p>Ouvre un fond puis enregistre-le dans Photos, ou télécharge les douze JPEG ensemble.</p>
-      <p><a class="action" href="daily.zip" download>Télécharger les 12 fonds</a></p>
+      <p>Ouvre un fond puis enregistre-le dans Photos, ou télécharge les vingt JPEG ensemble.</p>
+      <p><a class="action" href="daily.zip" download>Les 20 nouveautés</a> <a class="action" href="album.zip" download>Les 200 derniers fonds</a></p>
+      <p>La collection du site se renouvelle chaque matin. Sur iPhone, configure une fois <a href="https://github.com/adrienorue/mot-et-toile/blob/main/IPHONE.md">le raccourci d’import automatique</a>. <a href="daily/sources.txt">Crédits du jour</a></p>
       <ul class="daily" id="daily-collection" aria-label="Fonds d’écran du jour"></ul>
 
       <details>
@@ -137,6 +144,7 @@
       title: 'Irises',
       artist: 'Vincent van Gogh',
       sourceUrl: 'https://www.metmuseum.org/art/collection/search/436528',
+      imageUrl: 'https://images.metmuseum.org/CRDImages/ep/web-large/DP346474.jpg',
       license: 'CC0'
     };
     const bundledArtIds = new Set(["cma-95272", "met-437980", "cma-97514", "cma-159836", "met-49183", "met-436535", "cma-137924", "met-436575", "cma-136510", "cma-145425", "met-11979", "met-437310", "met-670949", "met-435809", "met-437881", "met-436528", "met-10159", "met-10497", "met-11130", "met-435703", "met-435882", "met-436141", "met-436155", "met-436451", "met-436524", "met-436551", "met-437314", "met-437331", "met-437420", "met-437854", "met-57193", "met-670934", "met-853218", "cma-150680", "cma-535124", "cma-138881", "cma-125234", "cma-152435", "cma-154766", "cma-97500", "cma-94672"]);
@@ -153,6 +161,11 @@
     let artDeck = [];
     const inaccessibleArt = new Set();
     let composing = false;
+    const requested = new URLSearchParams(location.search);
+    let historyIds;
+    try { historyIds = new Set(JSON.parse(localStorage.getItem('duos') || '[]')); }
+    catch { historyIds = new Set(); }
+    const pairKey = (w,a) => w.id + '/' + a.id;
 
     function secureUrl(input) {
       try {
@@ -277,8 +290,12 @@
       const title = wrap(word.term, 910, 98, 3, serif);
       const definition = wrap(word.definition, 886, 53, 5, serif);
       const credit = wrap(artwork.title + ' · ' + cleanArtist(artwork.artist), 900, 35, 3, serif, 'italic ');
+      const attribution = word.attribution && word.license
+        ? wrap(word.attribution + ' · ' + word.license + (word.adapted ? ' · adaptation' : ''), 900, 24, 2, 'Arial, sans-serif')
+        : null;
       const captionHeight = [kind, title, definition, credit].reduce((total, block) =>
-        total + block.lines.length * block.lineHeight, 0) + 171;
+        total + block.lines.length * block.lineHeight, 0) + 171
+        + (attribution ? 8 + attribution.lines.length * attribution.lineHeight : 0);
       const cardWidth = width - 160;
       const cardBottom = height * .84;
       const cardTop = cardBottom - captionHeight;
@@ -300,7 +317,8 @@
       y = paintText(definition, y + 21, ink);
       context.fillStyle = '#c9bea9';
       context.fillRect(width / 2 - 42, y + 22, 84, 2);
-      paintText(credit, y + 43, '#54554d');
+      y = paintText(credit, y + 43, '#54554d');
+      if (attribution) paintText(attribution, y + 8, '#54554d');
     }
 
     function generateFile() {
@@ -323,14 +341,30 @@
       status.textContent = 'Préparation du fond…';
 
       try {
-        const word = first || !catalog ? starterWord : nextWord();
-        const selection = first ? { artwork: starterArt, photo: await imageFor(starterArt) } : await nextPainting();
+        let word = catalog ? catalog.words.find(w=>w.id===requested.get("word")) || nextWord() : starterWord;
+        const chosen = catalog?.artworks.find(a=>a.id===requested.get("art"));
+        const selection = chosen ? {artwork:chosen,photo:await imageFor(chosen)} : await nextPainting(word);
+        if (!selection.photo && chosen) {
+          status.textContent = "Le musée ne permet pas cet export ou l’image est indisponible. Choisis une autre œuvre.";
+          requested.delete("art"); return;
+        }
+        if (catalog && historyIds.has(pairKey(word,selection.artwork))) {
+          if(requested.has("word")) throw Error("Déjà vu");
+          word=shuffle(catalog.words).find(w=>!historyIds.has(pairKey(w,selection.artwork)));
+          if(!word) throw Error("Combinaisons épuisées");
+        }
+        requested.delete("word"); requested.delete("art");
         if (!selection.photo) throw new Error('Pas de tableau disponible');
         paint(word, selection.artwork, selection.photo);
         imageFile = await generateFile();
+        historyIds.add(pairKey(word,selection.artwork));
+        try { localStorage.setItem('duos',JSON.stringify([...historyIds])); } catch {}
         const credits = cleanArtist(selection.artwork.artist) + ' · ' + selection.artwork.title;
         canvas.setAttribute('aria-label', word.term + '. ' + word.definition + ' ' + credits + '.');
         document.querySelector('#credit').textContent = credits + (selection.artwork.license ? ' · ' + selection.artwork.license : '');
+        const textCredit = document.querySelector('#text-credit');
+        textCredit.hidden = !word.attribution;
+        textCredit.textContent = word.attribution || '';
         updateLink('painting-source', selection.artwork.sourceUrl);
         updateLink('word-source', word.sourceUrl);
         updateLink('word-license', word.licenseUrl);
@@ -351,17 +385,17 @@
       return wordDeck.pop();
     }
 
-    async function nextPainting() {
+    async function nextPainting(word) {
       const available = catalog?.artworks || [starterArt];
       if (!artDeck.length) artDeck = shuffle(available);
       // A museum can allow visitors to view a file without authorizing browser export.
-      const attempts = [artDeck.pop(), artDeck.pop(), ...shuffle(available.filter(artwork => bundledArtIds.has(artwork.id))).slice(0, 2), starterArt];
+      const attempts = [artDeck.pop(), artDeck.pop(), ...shuffle(available.filter(artwork => bundledArtIds.has(artwork.id) && !historyIds.has(pairKey(word,artwork)))).slice(0, 2), starterArt];
       // Try concurrently to keep a single host timeout from delaying all fallbacks.
       const results = await Promise.all(attempts.map(async artwork => ({
         artwork,
         photo: artwork ? await imageFor(artwork) : null
       })));
-      return results.find(item => item.photo) || { artwork: starterArt, photo: null };
+      return results.find(item => item.photo && !historyIds.has(pairKey(word,item.artwork))) || results.find(item=>item.photo) || { artwork: starterArt, photo: null };
     }
 
     function download(file) {
@@ -408,7 +442,7 @@
     });
 
     const gallery = document.querySelector('#daily-collection');
-    for (let number = 1; number <= 12; number++) {
+    for (let number = 1; number <= 20; number++) {
       const li = document.createElement('li');
       const link = document.createElement('a');
       link.href = 'daily/' + String(number).padStart(2, '0') + '.jpg';
@@ -429,8 +463,9 @@
 
     context.fillStyle = '#222820';
     context.fillRect(0, 0, canvas.width, canvas.height);
-    compose(true);
-    readCatalog().then(result => { catalog = result; }).catch(() => {
+
+    readCatalog().then(result => { catalog = result; compose(); }).catch(() => {
+      compose(true);
       status.textContent = 'Catalogue complet indisponible. Le premier fond et la sélection du jour restent accessibles.';
     });
   </script>
