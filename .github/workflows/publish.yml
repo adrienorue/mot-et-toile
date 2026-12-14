@@ -45,4 +45,4 @@ jobs:
           grep -F "versionName='$version'" "$RUNNER_TEMP/manifest"
           python scripts/verify_apk.py Mot-et-Toile.apk
           sha256sum Mot-et-Toile.apk > SHA256SUMS.txt
-          gh release create "v$version" Mot-et-Toile.apk SHA256SUMS.txt --target "$GITHUB_SHA" --title "Mot et Toile $version" --notes "Sur Android, téléchargez Mot-et-Toile.apk dans Assets. La mise à jour conserve les réglages des versions signées avec la même clé."
+          gh release create "v$version" Mot-et-Toile.apk SHA256SUMS.txt --target "$GITHUB_SHA" --title "Mot et Toile $version" --notes "Cette version actualise le catalogue embarqué avec 80 nouvelles fiches de vocabulaire, leurs exemples et une sélection de tableaux débarrassée des pages de texte. Les 41 reproductions intégrées restent disponibles hors connexion. Téléchargez Mot-et-Toile.apk et installez-le par-dessus la version précédente pour conserver vos réglages."
