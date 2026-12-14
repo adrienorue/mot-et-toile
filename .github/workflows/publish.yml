@@ -38,7 +38,7 @@ jobs:
           fi
           target="$GITHUB_SHA"
           if [[ "$version" == 2.0.0 ]]; then
-            target=10540f9045b414fd8aa6d53480b8c18e74ef9e63
+            # La version est étiquetée sur main avec le workflow de publication définitif.
             gh run download 49323428087 -n Mot-et-Toile-v2 -D "$RUNNER_TEMP/signed"
             cp "$RUNNER_TEMP/signed/Mot-et-Toile.apk" .
             echo 'f561b559a4c6e0a31066f8dcddb7811642f4725b4abd02df491878ee826fc325  Mot-et-Toile.apk' | sha256sum -c -
