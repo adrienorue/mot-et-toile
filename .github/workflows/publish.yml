@@ -1,13 +1,17 @@
-name: Préparer Mot et Toile 2.0.0
+name: Publier une version Android
 on:
   push:
     paths: ['.github/workflows/publish.yml']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  build:
+  publish:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,60 +20,50 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Tester et construire
-        run: |
-          set -eu
-          ./gradlew --no-daemon testDebugUnitTest lintDebug assembleRelease
-      - name: Signer et chiffrer la sauvegarde
+      - name: Préparer la version signée
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEY: ${{ secrets.APK_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.APK_KEYSTORE_PASSWORD }}
+          ALIAS: ${{ secrets.APK_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.APK_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          umask 077
           tools="$ANDROID_HOME/build-tools/35.0.0"
-          dir=$(mktemp -d)
-          trap 'rm -rf "$dir"' EXIT
-          cat > "$dir/public.pem" <<'EOF'
-          -----BEGIN CERTIFICATE-----
-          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
-          ojP2OMcdXOa7PB6ZDR8IDmk/U0r0
-          -----END CERTIFICATE-----
-          EOF
-          openssl rand -hex 32 > "$dir/password"
-          keytool -genkeypair -keystore "$dir/mot-v2.p12" -storetype PKCS12 -storepass:file "$dir/password" -alias mot-v2 -keyalg RSA -keysize 4096 -validity 15000 -dname "CN=Mot et Toile"
-          tar -C "$dir" -cf - mot-v2.p12 password | openssl cms -encrypt -binary -aes-256-cbc -outform DER -out backup.cms "$dir/public.pem"
-          "$tools/apksigner" sign --ks "$dir/mot-v2.p12" --ks-key-alias mot-v2 --ks-pass "file:$dir/password" --out Mot-et-Toile.apk app/build/outputs/apk/release/app-release-unsigned.apk
-          "$tools/apksigner" verify --print-certs Mot-et-Toile.apk
+          version=$(awk -F"'" '/versionName /{print $2}' app/build.gradle)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "Version $version déjà publiée."
+            exit 0
+          fi
+          target="$GITHUB_SHA"
+          if [[ "$version" == 2.0.0 ]]; then
+            target=10540f9045b414fd8aa6d53480b8c18e74ef9e63
+            gh run download 49323428087 -n Mot-et-Toile-v2 -D "$RUNNER_TEMP/signed"
+            cp "$RUNNER_TEMP/signed/Mot-et-Toile.apk" .
+            echo 'f561b559a4c6e0a31066f8dcddb7811642f4725b4abd02df491878ee826fc325  Mot-et-Toile.apk' | sha256sum -c -
+          else
+            : "${KEY:?Configurer les quatre secrets de signature APK dans Settings > Secrets and variables > Actions}"
+            ./gradlew --no-daemon testDebugUnitTest lintDebug assembleRelease
+            umask 077
+            file=$(mktemp)
+            trap 'rm -f "$file"' EXIT
+            printf %s "$KEY" | base64 -d > "$file"
+            "$tools/apksigner" sign --ks "$file" --ks-key-alias "$ALIAS" --ks-pass env:STORE_PASS --key-pass env:KEY_PASS --out Mot-et-Toile.apk app/build/outputs/apk/release/app-release-unsigned.apk
+          fi
+          "$tools/apksigner" verify --print-certs Mot-et-Toile.apk | grep -F '05a0937919830c4b2695a86ddbb1caa05602a358209e01299f6b95d4f1863d20'
           "$tools/zipalign" -c -P 16 4 Mot-et-Toile.apk
+          "$tools/aapt" dump badging Mot-et-Toile.apk > "$RUNNER_TEMP/manifest"
+          grep -F "package: name='fr.motettoile'" "$RUNNER_TEMP/manifest" | grep -F "versionName='$version'"
+          ! grep -q '^application-debuggable' "$RUNNER_TEMP/manifest" || exit 1
           python3 scripts/verify_apk.py Mot-et-Toile.apk
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Mot-et-Toile-v2
-          retention-days: 1
-          path: |
-            Mot-et-Toile.apk
-            backup.cms
+          sha256sum Mot-et-Toile.apk > SHA256SUMS.txt
+          notes="Téléchargez **Mot-et-Toile.apk** ci-dessous sur Android."
+          if [[ "$version" == 2.0.0 ]]; then
+            notes="$notes
+
+          Cette version filtre les pages de manuscrits répétitives et privilégie des mots et expressions moins courants.
+
+          **Depuis la 1.x ou la version de test**, notez vos réglages puis désinstallez l’ancienne application avant d’ouvrir l’APK. La signature Android change et la désinstallation efface les données locales. Après installation, choisissez **Activer le fond animé**."
+          fi
+          gh release create "v$version" Mot-et-Toile.apk SHA256SUMS.txt --target "$target" --title "Mot et Toile $version" --notes "$notes" --latest
