@@ -3,7 +3,9 @@
  
 [Installer la dernière version Android](https://github.com/adrienorue/mot-et-toile/releases/latest/download/Mot-et-Toile.apk) · [Toutes les versions](https://github.com/adrienorue/mot-et-toile/releases)
 
-Pour une nouvelle publication, augmenter versionCode et versionName, configurer les quatre secrets APK avec la clé historique puis lancer Actions → Publier une version Android → Run workflow sur main. La version 1.0.4 utilise un APK déjà signé. Les mises à jour du catalogue sont indépendantes.
+**Passage de la 1.x ou d’une version de test à la 2.0.0** — Téléchargez l’APK, notez vos réglages puis désinstallez l’ancienne application. Cette opération efface les données locales. Installez l’APK et sélectionnez « Activer le fond animé ». La nouvelle signature permet les mises à jour suivantes avec la même clé.
+
+Pour publier après la 2.0.0, augmentez `versionCode` et `versionName`. Configurez les secrets GitHub Actions avec la clé de publication v2 sauvegardée en privé. Utilisez le fichier PKCS#12 encodé en base64 pour `APK_KEYSTORE_BASE64`, l’alias `mot-v2` pour `APK_KEY_ALIAS` et le même mot de passe pour `APK_KEYSTORE_PASSWORD` et `APK_KEY_PASSWORD`. Lancez ensuite Actions → Publier une version Android → Run workflow sur main. Le workflow vérifie l’empreinte du certificat avant publication. Les mises à jour du catalogue sont indépendantes.
 À chaque réveil de l’écran, découvrez un mot ou une tournure sur un tableau. Une définition courte accompagne le mot. Le titre du tableau et le nom de l’artiste figurent en gris italique au bas du cartouche.
 
 ## Sur le téléphone
