@@ -1,6 +1,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
+const {keys: artKeys, rounds} = require('../web/selection.js');
+
 const ALBUM_SIZE = 200;
 const DAILY_SIZE = 20;
 const LAYOUT_VERSION = 2;
@@ -31,6 +33,8 @@ function wordIdentity(word, credit, terms) {
 
 function planAlbum(previous, previousHistory, catalog, local, day, hasImage) {
   const terms = new Map(catalog.words.map(word => [word.id, word.term]));
+  const eligible = new Map(catalog.artworks.map(artwork => [artwork.id, artwork]));
+  const usedKeys = new Set();
   const artworkIds = new Map([...local, ...catalog.artworks].map(artwork => [artwork.sourceUrl, artwork.id]));
   const history = new Set(previousHistory);
   const historicalWords = new Set();
@@ -71,14 +75,19 @@ function planAlbum(previous, previousHistory, catalog, local, day, hasImage) {
     if (!word || !artwork || !validCredit || typeof entry.file !== 'string' || ALBUM_FILENAME.exec(entry.file)?.[1] !== entry.day) continue;
     if (target === retained && retained.length >= retainLimit) continue;
     if (keptWords.has(word) || keptArtworks.has(artwork) || keptFiles.has(entry.file)) continue;
+    // Keep retired entries in history only, even when the previous JPEG exists.
+    if (!terms.has(entry.word) || !eligible.has(artwork)) continue;
+    const keys = artKeys(eligible.get(artwork));
+    if (keys.some(key => usedKeys.has(key))) continue;
     if (entry.layoutVersion === LAYOUT_VERSION && !hasImage(entry.file)) continue;
+    keys.forEach(key => usedKeys.add(key));
     keptWords.add(word);
     keptArtworks.add(artwork);
     keptFiles.add(entry.file);
     target.push({...entry, artwork});
   }
 
-  return {daily, retained, history, historicalWords, historicalArtworks, previousWords, previousArtworks};
+  return {daily, retained, usedKeys, history, historicalWords, historicalArtworks, previousWords, previousArtworks};
 }
 
 function shuffle(items, seed) {
@@ -130,7 +139,7 @@ function artworkLoader(sharp, assetDirectory, local, request) {
   };
 }
 
-async function* availableArtworks(candidates, local, loadArtwork, remaining) {
+async function* availableArtworks(candidates, local, loadArtwork, remaining, allowed = () => true) {
   const localIds = new Set(local.map(artwork => artwork.id));
   const retry = [];
   for (const queue of [candidates, retry]) {
@@ -141,6 +150,7 @@ async function* availableArtworks(candidates, local, loadArtwork, remaining) {
       const batchSize = Math.min(DOWNLOADS_PER_BATCH, remaining());
       while (cursor < queue.length && batch.length < batchSize) {
         const artwork = queue[cursor++];
+        if (!allowed(artwork)) continue;
         const url = museumUrl(artwork);
         if (!localIds.has(artwork.id) && (!url || failures.get(url.hostname) >= SOURCE_FAILURE_LIMIT)) {
           if (url && queue === candidates) retry.push(artwork);
@@ -152,7 +162,7 @@ async function* availableArtworks(candidates, local, loadArtwork, remaining) {
       for (const [index, {artwork, url}] of batch.entries()) {
         const {image, offline} = results[index];
         if (url && offline !== undefined) failures.set(url.hostname, offline ? (failures.get(url.hostname) ?? 0) + 1 : 0);
-        if (image) yield {artwork, image};
+        if (image && allowed(artwork)) yield {artwork, image};
         else if (offline && queue === candidates) retry.push(artwork);
       }
     }
@@ -169,17 +179,23 @@ async function* newPairs(catalog, local, state, count, day, loadArtwork) {
     throw new Error(`L’album requiert ${count} mots distincts absents de l’album précédent.`);
   }
 
-  const allArtworks = new Map([...local, ...catalog.artworks].map(artwork => [artwork.id, artwork]));
-  const candidates = shuffle(allArtworks.values(), seed + 1).filter(artwork => !state.previousArtworks.has(artwork.id));
+  // Local copies only improve availability. Eligibility comes from the live feed.
+  const allowed = art => !artKeys(art).some(key => state.usedKeys.has(key));
+  const candidates = shuffle(catalog.artworks, seed + 1).filter(artwork => !state.previousArtworks.has(artwork.id));
   const selected = new Set();
   for (const previouslyUsed of [false, true]) {
-    const group = candidates.filter(artwork => state.historicalArtworks.has(artwork.id) === previouslyUsed);
-    for await (const {artwork, image} of availableArtworks(group, local, loadArtwork, () => count - selected.size)) {
+    const pool = candidates.filter(artwork => state.historicalArtworks.has(artwork.id) === previouslyUsed && allowed(artwork));
+    // Shuffle again after grouping. Otherwise the most prolific series would
+    // almost always win the first few slots. Subsequent rounds are backups.
+    const groups = rounds(pool);
+    const group = groups.length > 1 ? groups.flatMap((round, index) => shuffle(round, seed + 2 + index)) : pool;
+    for await (const {artwork, image} of availableArtworks(group, local, loadArtwork, () => count - selected.size, allowed)) {
       const match = availableWords.find(({word, key}) => !selected.has(key) && !state.history.has(pairKey(word.id, artwork.id)));
       if (!match) continue;
       const {word, key} = match;
       state.history.add(pairKey(word.id, artwork.id));
       selected.add(key);
+      artKeys(artwork).forEach(tag => state.usedKeys.add(tag));
       yield {word, artwork, image};
       if (selected.size === count) return;
     }

@@ -21,15 +21,17 @@ Le changement se fait lorsque le fond redevient visible après extinction. Le d�
 
 ## Collections
 
-Les 912 mots et expressions embarqués ont des définitions rédigées pour cette application. Les ajouts automatiques proviennent du [Wiktionnaire](https://fr.wiktionary.org/wiki/Wiktionnaire:Licence) sous CC BY-SA 4.0. Leur fiche indique les crédits et la version source. Ces ajouts ne sont pas relus individuellement.
+La collection embarquée comprend 910 fiches de vocabulaire et 3 528 œuvres, dont 41 reproductions intégrées. Les 80 nouvelles fiches comportent chacune une définition et un exemple d’emploi. Les entrées personnelles et les aphorismes restent dans la collection.
 
-La première version référence 4 482 œuvres, dont 41 reproductions intégrées.
+Les ajouts automatiques proviennent du [Wiktionnaire](https://fr.wiktionary.org/wiki/Wiktionnaire:Licence) sous CC BY-SA 4.0. Leur fiche indique les crédits et la version source. Le sens retenu doit porter une marque d’usage rare, littéraire, poétique ou vieillie. Ce critère reste une approximation de la rareté. Les ajouts automatiques ne sont pas relus individuellement. Le fichier `scripts/retired_words.txt` empêche la réintroduction des entrées écartées.
+
+Les titres fournis par les musées permettent d’écarter les pages de texte, les feuillets blancs et les colophons. La galerie conserve notamment les scènes peintes et les bordures illustrées. L’album iPhone limite les répétitions par artiste identifié, titre et numéro d’acquisition à Cleveland. Les œuvres anonymes restent indépendantes quand leurs titres et leurs numéros diffèrent.
 
 La sélection embarquée fonctionne dès la première ouverture en mode avion. Le téléphone conserve aussi des images téléchargées récemment. Il charge progressivement les reproductions pour limiter le stockage et éviter un téléchargement à chaque réveil.
 
 Le [catalogue](catalog/latest.json) contient les notices et les liens vers les reproductions. Les tableaux proviennent du [Met Open Access](https://www.metmuseum.org/policies/image-resources) et du [Cleveland Museum of Art](https://www.clevelandart.org/open-access). Les musées conservent leurs titres de catalogue, souvent en anglais. Par défaut, le tableau entier apparaît au-dessus du texte sur fond sombre. Désactivez « Afficher le tableau en entier » pour retrouver le plein écran recadré. Les mots et les tableaux sont tirés indépendamment.
 
-La tâche GitHub de renouvellement tente chaque jour d’enrichir les deux collections. Une source indisponible peut retarder les ajouts. La synchronisation du téléphone est distincte, selon le réseau et les contraintes de batterie. Une nouvelle notice ne nécessite aucune réinstallation.
+La tâche GitHub de renouvellement tente chaque jour d’enrichir les deux collections. Une source indisponible peut retarder les ajouts. La synchronisation du téléphone est distincte, selon le réseau et les contraintes de batterie. Une nouvelle notice ne nécessite aucune réinstallation. Une ancienne version Android conserve toutefois ses propres notices intégrées. Pour retirer celles-ci, il faut une version compilée avec les nouvelles collections.
 
 ## Données et réseau
 

@@ -3,6 +3,9 @@ import argparse
 import json
 from pathlib import Path
 
+from refresh_art import text_only
+from refresh_words import RETIRED, identity
+
 ASSETS = Path('app/src/main/assets')
 LIVE = Path('catalog/latest.json')
 
@@ -32,6 +35,7 @@ def validate(items, key):
     if not 0 < len(items) <= 15000:
         raise ValueError(f'Invalid {key} count')
     seen = set()
+    terms = set()
     for item in items:
         for field in fields:
             value = item.get(field)
@@ -39,6 +43,13 @@ def validate(items, key):
                 raise ValueError(f'Missing {field} in {item.get("id")}')
             if field.endswith('Url') and not value.startswith('https://'):
                 raise ValueError('HTTPS required')
+        if key == 'artworks' and text_only(item['title']):
+            raise ValueError(f'Text-only page {item["id"]}')
+        if key == 'words':
+            term = identity(item['term'])
+            if term in RETIRED or term in terms:
+                raise ValueError(f'Retired or duplicate term {item["term"]}')
+            terms.add(term)
         if item['id'] in seen:
             raise ValueError(f'Duplicate {key} ID {item["id"]}')
         seen.add(item['id'])

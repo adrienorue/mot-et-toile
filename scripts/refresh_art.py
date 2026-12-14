@@ -25,6 +25,23 @@ USER_AGENT = "MotEtToile/1.0 (Android wallpaper; museum open access)"
 CMA_CSV = "https://media.githubusercontent.com/media/ClevelandMuseumArt/openaccess/master/data.csv"
 JSON_LIMIT = 4_000_000
 SENSITIVITIES = re.compile(r"\b(nude|nudes|nudity|crucifixion|beheading|massacre)\b", re.I)
+# Match catalogue descriptions of the displayed face, not the mere mention of
+# a manuscript or text on the back of a painting. Retain decorated borders.
+TEXT_FACE = re.compile(
+    r"^(?:genealogical\s+)?text\b(?!\s+with\b)|"
+    r"^(?:colophon|blank (?:leaf|page|folio)|preface|persian verses)\b|"
+    r":\s*(?:music and )?(?:text(?: page)?|blank(?: page)?)"
+    r"(?:\s*\((?:recto|verso|blank)\))*\s*$|"
+    r"(?:,\s*colophon|\bunillustrated (?:leaf|page|folio))$",
+    re.I,
+)
+
+
+def text_only(title):
+    # Some records describe two faces, or a scene followed by a text page.
+    return all(TEXT_FACE.search(face.strip()) for face in title.split(';'))
+
+
 MET_REQUEST_PERIOD = 0.6
 met_rate_lock = threading.Lock()
 met_next_request = 0.0
@@ -68,7 +85,7 @@ def get_artwork(record):
 
     title = str(record.get("title") or "").strip()
     tags = " ".join(str(tag.get("term", "")) for tag in (record.get("tags") or []))
-    if not title or len(title) > 160 or SENSITIVITIES.search(f"{title} {tags}"):
+    if not title or len(title) > 160 or text_only(title) or SENSITIVITIES.search(f"{title} {tags}"):
         return None
 
     image_url = record.get("primaryImageSmall") or record.get("primaryImage") or ""
@@ -190,7 +207,7 @@ def cleveland_artwork(row):
     )
     if row["type"] not in {"Painting", "Portrait Miniature"} and not painted_manuscript:
         return None
-    if not title or len(title) > 160 or SENSITIVITIES.search(title):
+    if not title or len(title) > 160 or text_only(title) or SENSITIVITIES.search(title):
         return None
     image = urlparse(row["image_web"])
     source = urlparse(row["url"])

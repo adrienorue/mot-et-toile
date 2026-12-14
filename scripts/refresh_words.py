@@ -23,12 +23,12 @@ CATEGORIES = (
     'Termes littéraires en français',
     'Termes poétiques en français',
     'Termes rares en français',
-    'Expressions en français',
     'Termes vieillis en français',
 )
 REGISTERS = {'littéraire', 'poétique', 'rare', 'vieilli', 'désuet', 'anciennement'}
 EXCLUDED = {
     'injurieux', 'vulgaire', 'grossier', 'offensant', 'sexuel', 'péjoratif',
+    'familier', 'populaire', 'argot', 'argotique', 'anglicisme', 'néologisme',
     'raciste', 'ethnophobe', 'masculin équivalent', 'féminin équivalent',
 }
 QUALIFIERS = {'emploi', 'registre', 'term', 'label'}
@@ -54,6 +54,16 @@ def normalize(value):
 def is_headword(title):
     return (3 <= len(title) <= 68 and title[0].islower() and
             re.fullmatch(r"[^\W\d_]+(?:[ '’‑-][^\W\d_]+)*", title))
+
+
+def identity(term):
+    """Match spelling variants without changing the historical public IDs."""
+    text = unicodedata.normalize('NFKD', key(normalize(term))).replace('œ', 'oe')
+    return ''.join(char for char in text if char.isalnum())
+
+
+RETIRED = {identity(line) for line in Path(__file__).with_name('retired_words.txt')
+           .read_text(encoding='utf-8').splitlines() if line.strip()}
 
 
 class SourceUnavailable(Exception):
@@ -197,27 +207,23 @@ class FrenchSenses(HTMLParser):
 REVIEWED = {
     'lare': ('nom masculin · Antiquité', 'Divinité romaine qui veillait sur un foyer ou un lieu.'),
     'aqualique': ('nom · rare', 'Personne qui ne boit que de l’eau ou qui en boit en quantité excessive.'),
-    'boulonnabilité': ('nom féminin · technique', 'Aptitude d’une pièce à être assemblée au moyen de boulons.'),
-    'souvenir': ('verbe · littéraire', 'Dans « il me souvient de… », revenir à la mémoire.'),
-    'bord': ('nom masculin · poétique', 'Au pluriel, terres baignées par une mer ou un fleuve, comme dans « des bords lointains ».'),
-    'méduse': ('nom féminin · figuré, péjoratif', 'Personne dont l’apparence inspire de la répulsion.'),
-    'république': ('nom féminin · sens ancien', 'Communauté politique envisagée indépendamment de son mode de gouvernement.'),
-    'initiale': ('nom féminin', 'Première lettre d’un mot ou d’un nom.'),
-    'duochrome': ('adjectif', 'Qui présente deux couleurs.'),
-    'planète vagabonde': ('locution nominale', 'Planète qui voyage dans l’espace sans être liée à une étoile.'),
     'frimas': ('nom masculin', 'Brouillard qui gèle en se déposant. Au pluriel, les rigueurs de l’hiver.'),
-    'marcher': ('verbe · technique', 'Fouler aux pieds une matière malléable pour la pétrir.'),
-    'azur': ('nom masculin · poétique', 'Le ciel envisagé dans la pureté de son bleu.'),
     'guéret': ('nom masculin', 'Terre labourée qui attend les semailles. En poésie, champ cultivé.'),
     'compter ses abattis': ('locution verbale · familier', 'Vérifier après une épreuve que l’on est encore entier.'),
-    'avoir par-dessus la tête': ('locution verbale · familier', 'Dans « en avoir par-dessus la tête », ne plus pouvoir supporter une situation.'),
-    'billard électrique': ('locution nominale', 'Jeu aussi appelé flipper où l’on renvoie une bille sur un plateau incliné.'),
+    'songerie': ('nom féminin · littéraire', 'Rêverie dans laquelle on laisse vagabonder ses pensées.'),
+    'éperler': ('verbe · poétique', 'Disposer ou laisser tomber en une suite de petites perles.'),
+    'effleur': ('nom masculin · poétique', 'Contact si léger qu’il est à peine perceptible.'),
+    'muser': ('verbe · littéraire', 'Flâner en s’attardant à des riens.'),
+    'outreciel': ('adjectif · poétique', 'Qui se situe au-delà de l’atmosphère terrestre.'),
+    'menacer le ciel': ('locution verbale · poétique', 'S’élever si haut qu’on paraît toucher les nuages.'),
+    'nager comme un chien de plomb': ('locution verbale · vieilli', 'Nager si mal que l’on risque de couler.'),
+    'stagnance': ('nom féminin · littéraire', 'État de ce qui reste immobile ou cesse de progresser.'),
 }
 
 
 def make_word(entry, candidate):
     title, _, category = candidate
-    if entry.get('title') != title or not is_headword(title):
+    if entry.get('title') != title or not is_headword(title) or identity(title) in RETIRED:
         return None
 
     parser = FrenchSenses()
@@ -225,12 +231,14 @@ def make_word(entry, candidate):
     for kind, definition, tags in parser.senses:
         if tags & EXCLUDED:
             continue
-        if not (tags & REGISTERS or category == 'Expressions en français' and
-                (kind.startswith('locution') or kind in {'expression', 'proverbe'})):
-            continue
+        # A poetic secondary meaning of an everyday headword is not enough.
+        # A marked sense is required even for multi-word expressions.
+        if not tags & REGISTERS:
+            return None
         if definition.startswith('(') or re.search(
             r'définition manquante|à compléter|ajouter une|\(ajouter\)|ébauche|'
-            r'orthographe de|conjugaison de|synonyme de|voir aussi|https?://',
+            r'orthographe de|conjugaison de|synonyme de|voir aussi|https?://|'
+            r'référence nécessaire|résoudre le problème|^ou |^et |^variante |^altération de',
             definition, re.IGNORECASE
         ):
             continue
@@ -273,7 +281,8 @@ def read_words(path):
 def refresh(words, source, requested):
     if requested == 0:
         return [], None
-    examined = {key(word['term']) for word in words}
+    examined = RETIRED | {identity(word['term']) for word in words}
+    meanings = {identity(word['definition']) for word in words}
     additions = []
     remaining_requests = requested * 5 + 15
     groups = [source.candidates(category) for category in CATEGORIES]
@@ -282,7 +291,7 @@ def refresh(words, source, requested):
         for candidates in itertools.zip_longest(*groups):
             for candidate in filter(None, candidates):
                 title, page_id, _ = candidate
-                normalized = key(title)
+                normalized = identity(title)
                 if normalized in examined or not is_headword(title):
                     continue
                 examined.add(normalized)
@@ -292,7 +301,8 @@ def refresh(words, source, requested):
                 entry = source.entry(page_id)
                 if entry is not None:
                     word = make_word(entry, candidate)
-                    if word:
+                    if word and identity(word['definition']) not in meanings:
+                        meanings.add(identity(word['definition']))
                         additions.append(word)
                         if len(additions) >= requested:
                             return additions, None

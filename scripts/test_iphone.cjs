@@ -228,3 +228,35 @@ test('les JPEG iPhone contiennent les œuvres entières et la légende dans la z
     assert(Math.abs(width - height * sourceWidth / sourceHeight) < 4);
   }
 });
+
+test('les anciennes images ne réintroduisent ni les termes retirés, ni les feuillets écartés', async () => {
+  const full = fixture(230);
+  const local = full.artworks.slice(0, 3);
+  const catalog = {words: full.words.slice(1), artworks: full.artworks.slice(2)};
+  const previous = [0, 1, 2].map(i => ({...entry(full, i, yesterday), artwork: 'a' + i, layoutVersion: LAYOUT_VERSION}));
+  const state = planAlbum(previous, [], catalog, local, today, anyImage);
+  assert.deepEqual(state.retained, previous.slice(2));
+  assert(state.history.has('w0/a0') && state.history.has('w1/a1'));
+  const fresh = planAlbum([], [], catalog, local, today, anyImage);
+  const pairs = await collect(newPairs(catalog, local, fresh, 228, today, loaded));
+  assert(!pairs.some(({artwork}) => ['a0', 'a1'].includes(artwork.id)));
+});
+
+test('la diversité tient compte des feuillets conservés et des téléchargements simultanés', async () => {
+  const catalog = fixture(11);
+  const {keys, rounds} = require('../web/selection.js');
+  const arts = catalog.artworks;
+  arts.forEach((art, i) => {
+    art.artist = i < 3 ? 'Artiste anonyme' : i < 6 ? 'Monet (French, 1840–1926)' : i === 6 ? 'Monet' : 'Auteur ' + i;
+    art.title = i < 8 ? 'Titre ' + i : 'Landscape';
+    if (i < 2) art.sourceUrl = 'https://clevelandart.org/art/1962.279.' + i + '.a';
+  });
+  const state = planAlbum([entry(catalog, 0, yesterday),entry(catalog, 1, yesterday)], [], catalog, [], today, anyImage);
+  assert.equal(state.retained.length, 1);
+  const pairs = await collect(newPairs(catalog, [], state, 4, today, loaded));
+  const tags = [arts[0], ...pairs.map(p => p.artwork)].flatMap(keys);
+  assert.equal(new Set(tags).size, tags.length);
+  assert(pairs.some(pair => pair.artwork.id === 'a2'));
+  assert.equal(rounds(arts)[0].length, 5);
+  assert.equal(rounds(arts).flat().length, 11);
+});

@@ -446,6 +446,7 @@
   <footer>
     <div class="wrap"><a href="https://github.com/adrienorue/mot-et-toile/releases" target="_blank" rel="noopener">Application Android et versions</a></div>
   </footer>
+  <script src="selection.js"></script>
   <script>
     'use strict';
 
@@ -855,9 +856,16 @@
 
     async function nextPainting(word) {
       const available = catalog?.artworks || [starterArt];
-      if (!artDeck.length) artDeck = shuffle(available);
+      const seen = new Set([...historyIds].map(pair => pair.split('/')[1]));
+      const unseenFirst = (a,b) => Number(seen.has(a.id)) - Number(seen.has(b.id));
+      if (!artDeck.length) {
+        const pool = shuffle(available).sort(unseenFirst);
+        artDeck = ArtSelection.rounds(pool).flatMap(group => shuffle(group).sort(unseenFirst)).reverse();
+      }
       // A museum can allow visitors to view a file without authorizing browser export.
-      const attempts = [artDeck.pop(), artDeck.pop(), ...shuffle(available.filter(artwork => bundledArtIds.has(artwork.id) && !historyIds.has(pairKey(word,artwork)))).slice(0, 2), starterArt];
+      const local = available.filter(artwork => bundledArtIds.has(artwork.id) && !historyIds.has(pairKey(word,artwork)));
+      const backup = shuffle(local).sort(unseenFirst);
+      const attempts = [artDeck.pop(), artDeck.pop(), ...backup.slice(0, 2), starterArt];
       // Try concurrently to keep a single host timeout from delaying all fallbacks.
       const results = await Promise.all(attempts.map(async artwork => ({
         artwork,

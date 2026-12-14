@@ -1,7 +1,7 @@
 """Verifies the app seed and the dictionary importer without network access."""
 
 import unittest
-from refresh_words import SEED, SourceUnavailable, key, make_word, read_words, refresh
+from refresh_words import RETIRED, SEED, SourceUnavailable, identity, key, make_word, read_words, refresh
 
 
 DEFINITION = """
@@ -42,6 +42,37 @@ class WordsTest(unittest.TestCase):
         self.assertTrue(word['sourceUrl'].endswith('&oldid=314'))
         self.assertEqual(word['license'], 'CC BY-SA 4.0')
         self.assertTrue(word['adapted'])
+
+    def test_retired_terms_cannot_return_as_rare_senses(self):
+        self.assertFalse({identity(word['term']) for word in read_words(SEED)} & RETIRED)
+        for term in ('tomber dans les pommes', 'tourner autour du pot', 'lire entre les lignes',
+                     "mettre la puce à l'oreille", 'fumer à la chaine', 'semaine'):
+            candidate = (term, 1, 'Termes rares en français')
+            self.assertIsNone(make_word(dict(title=term, text=DEFINITION, revid=1), candidate))
+
+    def test_expressions_must_have_a_marked_sense(self):
+        term = 'faire chère lie'
+        candidate = (term, 271, 'Expressions en français')
+        html = DEFINITION.replace('Nom commun', 'Locution verbale')
+        def extract(source):
+            return make_word(dict(title=term, text=source, revid=314), candidate)
+        self.assertIn('littéraire', extract(html)['kind'])
+        self.assertIsNone(extract(html.replace('(Littéraire)', '')))
+        self.assertIsNone(extract(html.replace('Une ', 'Référence nécessaire. Une ')))
+        self.assertIsNone(extract(html.replace('(Vulgaire)', '')))
+
+    def test_import_avoids_variant_spellings_and_identical_glosses(self):
+        class Source:
+            def candidates(self, category):
+                for i, term in enumerate(('s’époumoner', "s'epoumoner", 'autre')):
+                    yield (term, i, category)
+
+            def entry(self, page):
+                return dict(title=('s’époumoner', "s'epoumoner", 'autre')[page], revid=1, text=DEFINITION)
+
+        words, error = refresh([], Source(), 5)
+        self.assertIsNone(error)
+        self.assertEqual([word['term'] for word in words], ['s’époumoner'])
 
     def test_source_failure_keeps_partial_additions(self):
         class Source:

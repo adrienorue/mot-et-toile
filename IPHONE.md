@@ -18,7 +18,9 @@ Pour plusieurs images, le menu **Cadrage du lot** permet de réduire toutes les 
 
 Dans [Un lot au hasard](https://adrienorue.github.io/mot-et-toile/#batch), choisis une quantité, touche **Préparer le lot** puis **Télécharger le ZIP**. Décompresse le fichier dans Fichiers et ajoute les JPEG à Photos. Les références figurent dans `sources.txt`.
 
-Le tirage utilise les 200 fonds de la galerie. Il écarte chaque mot et chaque tableau des lots déjà téléchargés depuis cette page dans ce navigateur. Quand le choix est épuisé, attends les nouveautés ou utilise **Effacer l’historique des lots**. Un téléchargement annulé après avoir touché le lien peut déjà être compté.
+Le tirage utilise les 200 fonds de la galerie. L’album comporte au maximum une œuvre par titre, par artiste identifié et par série repérée grâce au numéro d’acquisition du musée de Cleveland. Tu peux toujours choisir une autre illustration de la même série dans [Tableaux](https://adrienorue.github.io/mot-et-toile/explore.html?section=tableaux).
+
+Le tirage aléatoire écarte chaque mot et chaque tableau des lots déjà téléchargés depuis cette page dans ce navigateur. Quand le choix est épuisé, attends les nouveautés ou utilise **Effacer l’historique des lots**. Un téléchargement annulé après avoir touché le lien peut déjà être compté.
 
 Les deux archives fixes restent téléchargeables à l’identique. Leur ouverture depuis la page les inscrit dans l’historique du tirage aléatoire. Les téléchargements directs, les raccourcis iOS et les autres appareils ont un historique indépendant. Effacer les données du site supprime cet historique.
 

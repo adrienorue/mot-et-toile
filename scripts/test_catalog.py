@@ -4,6 +4,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import catalog
+from refresh_art import cleveland_artwork, get_artwork, text_only
 
 
 class Publication(unittest.TestCase):
@@ -24,6 +25,29 @@ class Publication(unittest.TestCase):
         catalog.prepare(self.folder)
         catalog.publish(self.folder)
 
+    def test_skip_written_faces_in_both_sources(self):
+        for title in ('Page from Tales of a Parrot (Tuti-nama): text page',
+                      'Page from Tales of a Parrot (Tuti-nama): text page (blank)',
+                      'Text, Folio 17 (recto), from a Kalpa-sutra',
+                      'Text: folio 2 (verso)', 'Blank leaf, folio 188',
+                      'Leaf from an Antiphonary: Text (verso)'):
+            self.assertTrue(text_only(title), title)
+            self.assertIsNone(get_artwork(dict(isPublicDomain=True, objectName='Painting', title=title)))
+            self.assertIsNone(cleveland_artwork(dict(share_license_status='CC0', type='Manuscript',
+                                                    technique='gouache', title=title)))
+        for title in ('Landscape with a lotus pool, from a Tuti-nama (Tales of a Parrot)',
+                      'Leaf from a Book of Hours: Text with Illustrated Border (verso)',
+                      'Text Page, Persian Prose (recto); A king hunting (verso)',
+                      'The Nativity (recto); Text (verso)', 'Album of Calligraphy and Paintings'):
+            self.assertFalse(text_only(title), title)
+
+    def test_reject_retired_and_duplicate_entries(self):
+        for term in ('tomber dans les pommes', '  LIE  ', 'fumer à la chaine'):
+            with self.assertRaises(ValueError):
+                catalog.validate([self.word, dict(self.word, id='w2', term=term)], 'words')
+        with self.assertRaises(ValueError):
+            catalog.validate([dict(self.art, title='Text, folio 32')], 'artworks')
+
     def test_roundtrip(self):
         first = catalog.LIVE.read_bytes()
         self.assertNotIn('assetPath', catalog.read(catalog.LIVE)['artworks'][0])
@@ -32,7 +56,7 @@ class Publication(unittest.TestCase):
         self.assertEqual(first, catalog.LIVE.read_bytes())
 
     def test_keep_remote_additions(self):
-        extra = dict(self.word, id='w2', term='azur')
+        extra = dict(self.word, id='w2', term='azuréen')
         catalog.write(self.folder / 'words.json', [self.word, extra])
         catalog.publish(self.folder)
         catalog.prepare(self.folder)
